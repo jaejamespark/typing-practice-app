@@ -54,6 +54,8 @@ const lessons = lang => async h => {
   for (let i = 1; i <= 12; i++) {
     const before = (await h.saved()).cakes || 0; await h.click(`#path button:nth-child(${i})`); const n = +(await h.text('#score')).split('/')[1]; await h.finish();
     const s = await h.saved(), id = lang[0] + i, room = await h.ev(`document.querySelector('#ttl').textContent`);
+    const seen = await h.ev(`[...document.querySelectorAll('.view')].map(u=>u.getAttribute('href')).filter(x=>document.querySelector(x))`);
+    h.check(`${lang} room ${i} has three different views`, new Set(seen).size === 3, seen);
     h.check(`${lang} room ${i} finishes`, (await h.text('#over')).includes('퇴원해요'), room);
     h.check(`${lang} room ${i} pays one pill per key`, s.cakes - before === n, [before, s.cakes, n]);
     if (await h.ev(`!document.querySelector('#party').hidden`)) { await h.wait(950); await h.click('#party .go') }
