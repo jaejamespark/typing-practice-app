@@ -263,7 +263,11 @@ function beep(f,t=.12,type='sine',v=.12,to){if(S.mute)return;try{ac??=new AudioC
   g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g).connect(ac.destination);o.start();o.stop(n+t)}catch{}}
 const NOTE=[523,587,659,784,880];let ni=0;
 const sOk=()=>{const f=NOTE[ni++%5];beep(f*.8,.13,'triangle',.16,f*1.25)},sBad=()=>beep(190,.18,'triangle',.14,120),sWin=()=>[0,2,3,4].forEach((n,i)=>setTimeout(()=>beep(NOTE[n],.25,'triangle',.16),i*110));
-function speak(t){if(S.mute)return;try{const u=new SpeechSynthesisUtterance(t);u.lang=S.lang==='ko'?'ko-KR':'en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch{}}
+/* soft two-note bell when a word is finished */
+function chime(){if(S.mute)return;try{ac??=new AudioContext();if(ac.state==='suspended')ac.resume();
+  [[784,.08],[1175,.2]].forEach(([f,at])=>[[1,.13],[2,.035]].forEach(([m,v])=>{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+at;
+    o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.015);g.gain.exponentialRampToValueAtTime(.0001,n+.7);
+    o.connect(g).connect(ac.destination);o.start(n);o.stop(n+.72)}))}catch{}}
 
 /* ---------- Dalkong ---------- */
 const WEAR={none:['기본 차림',0,''],
@@ -427,7 +431,7 @@ function showStep(){
 function lessonKey(hit,s,code){
   G.t0||=performance.now();
   if(hit){sOk();mood(buddy,'hop',300);const wi=s.wi,[w,m]=G.words[wi];G.i++;if(G.i%4===0)crumbs(...spot(),5);
-    if(m&&G.steps[G.i]?.wi!==wi)speak(w);showStep()}
+    if(m&&G.steps[G.i]&&G.steps[G.i].wi!==wi)chime();showStep()}
   else{G.miss++;G.bad[s.ch]=(G.bad[s.ch]||0)+1;sBad();flash(code,'bad',260);mood(buddy,'oops',420)}
 }
 function endLesson(){
@@ -470,7 +474,7 @@ function rainKey(match,code){
   if(it.i<it.steps.length){G.lock=it;label(it);aim();return}
   G.lock=null;G.items=G.items.filter(o=>o!==it);G.score++;G.combo++;$('#score').textContent=G.combo>2?`${G.score}개, ${G.combo}번 연속`:G.score;
   buddy.style.left=it.x+it.wd/2+'px';mood(buddy,'hop',320);it.el.classList.add('yum');it.el.style.transform=`translate(${it.x}px,${$('#stage').clientHeight-130}px) scale(.3)`;
-  setTimeout(()=>{it.el.remove();crumbs(it.x+it.wd/2,$('#stage').clientHeight-90)},220);if(it.steps.length>1)speak(it.w);aim();
+  setTimeout(()=>{it.el.remove();crumbs(it.x+it.wd/2,$('#stage').clientHeight-90)},220);if(it.steps.length>1)chime();aim();
 }
 function endRain(){
   G.over=true;const k=[S.lang,S.kind,S.speed].join('-'),old=S.best[k]||0,rec=G.score>old;if(rec)S.best[k]=G.score;const neu=award(G.score*(S.kind==='words'?3:1));
