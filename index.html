@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dalkong typing moon</title>
-<meta name="claude:search" content="A beginner typing game for Korean (Hangul, 2-beolsik) and English. An original blue moon bunny called Dalkong hops across rice cakes as you type, while animated hands over a colour-coded keyboard show which finger presses each key. Includes a hand position guide, step-by-step lessons, a falling rice cake game and outfits to unlock. Also: typing tutor, 타자 연습, touch typing practice.">
+<meta name="claude:search" content="A beginner typing game for Korean (Hangul, 2-beolsik) and English. A smiling grandma in a headscarf hops across rice cakes as you type, with an original blue moon bunny called Dalkong, while animated hands over a colour-coded keyboard show which finger presses each key. Includes a hand position guide, step-by-step lessons, a falling rice cake game and outfits to unlock. Also: typing tutor, 타자 연습, touch typing practice.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
 <style>
@@ -33,8 +33,9 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 .heroText h1{font-size:clamp(36px,6vw,52px);line-height:1.05;margin:16px 0 8px}
 .heroText p{max-width:30em}
 .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
-#heroBunny{position:absolute;z-index:1;right:max(6vw,8px);bottom:4%;width:clamp(170px,34vw,340px)}
-#say{position:absolute;z-index:2;right:calc(max(6vw,8px) + clamp(160px,30vw,310px));bottom:21%;background:var(--paper);padding:10px 18px;border-radius:20px 20px 4px 20px;max-width:230px}
+#cast{position:absolute;z-index:1;right:max(4vw,8px);bottom:4%;display:flex;align-items:flex-end}
+#cast>div{cursor:pointer}#heroDog{width:clamp(62px,10vw,112px);margin-right:-8px;z-index:1}#heroGran{width:clamp(140px,26vw,300px)}#heroBunny{width:clamp(130px,23vw,265px);margin-left:-6px}
+#say{position:absolute;bottom:calc(100% + 10px);left:12%;background:var(--paper);padding:10px 18px;border-radius:20px 20px 20px 4px;width:max-content;max-width:270px}
 .ground{background:var(--moon);padding:8px max(5vw,16px) 48px}
 .ground>div{max-width:1240px;margin:auto}
 .ground h2{font-size:32px;line-height:1.1;margin:28px 0 4px}
@@ -72,8 +73,11 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 .stone.cur{animation:glow .9s infinite alternate;outline:4px solid #fff}
 @keyframes glow{to{transform:translateY(-6px)}}
 #buddy{position:absolute;z-index:2;width:118px;bottom:58px;left:calc(max(90px,36%) - 113px)}
+#pal{position:absolute;z-index:1;width:96px;bottom:58px;left:calc(max(90px,36%) - 194px)}
+#play.rain #pal{left:auto;right:14px;bottom:20px;width:78px}
+#play.guide #pal{left:50%;margin-left:4px;width:84px;bottom:22px}
 #play.rain #buddy{bottom:26px;left:50%;margin-left:-59px;transition:left .22s cubic-bezier(.3,.8,.4,1)}
-#play.guide #buddy{left:50%;width:84px;margin-left:-42px;bottom:22px}
+#play.guide #buddy{left:50%;width:84px;margin-left:-88px;bottom:22px}
 .drop{position:absolute;top:0;left:0;padding:8px 18px 12px;border-radius:26px;text-align:center;font:28px/1.1 "Jua","Apple SD Gothic Neo",sans-serif;background:var(--c);box-shadow:inset 0 -8px 0 var(--c2),inset 0 5px 0 #fff8;white-space:nowrap;will-change:transform}
 .drop small{display:block;font-size:17px;letter-spacing:2px}
 .drop s{text-decoration:none;opacity:.3}
@@ -121,7 +125,10 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 @keyframes oops{25%{transform:translateX(-9px) rotate(-7deg)}60%{transform:translateX(9px) rotate(7deg)}}
 .party{animation:party .55s ease-in-out infinite}
 @keyframes party{50%{transform:translateY(-34px) rotate(7deg) scale(.96,1.06)}}
-@media(max-width:720px){.hero{height:760px}#heroBunny{width:200px;right:50%;margin-right:-150px}#say{right:auto;left:16px;bottom:230px;max-width:150px;font-size:15px}#tip{font-size:17px}}
+@media(max-width:720px){.hero{height:760px}#cast{right:50%;transform:translateX(50%)}#tip{font-size:17px}}
+@media(max-width:560px){#play.lesson #pal{display:none}}
+.wag{transform-origin:0 100%;animation:wag .4s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -140,16 +147,17 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
     <div class="heroText">
       <div class="seg" role="group" aria-label="Language to practise"><button id="lko">한국어 Korean</button><button id="len">영어 English</button></div>
       <h1>Dalkong typing moon</h1>
-      <p>Dalkong (달콩) the moon bunny hops one rice cake for every key you type. Coloured hands show you which finger to use.</p>
+      <p>Grandma (할머니) hops one rice cake for every key you type, and Dalkong (달콩) the moon bunny tags along. Coloured hands show you which finger to use.</p>
       <div class="cta"><button class="go" id="start"></button><button id="bGuide">Where do my fingers go?</button><button id="bRain">Play rice cake rain</button></div>
     </div>
-    <div id="say" class="jua" aria-live="polite"></div>
-    <div id="heroBunny"></div>
+    <div id="cast"><div id="say" class="jua" aria-live="polite"></div><div id="heroDog"></div><div id="heroGran"></div><div id="heroBunny"></div></div>
   </section>
   <section class="ground"><div>
     <h2>Lessons</h2><p>Go in order, or jump in anywhere.</p>
     <div id="path"></div>
-    <h2>Dalkong's closet</h2><p id="purse"></p>
+    <h2>Who hops?</h2><p>The other one follows and cheers.</p>
+    <div class="seg" role="group" aria-label="Who hops" style="background:#3d102799;margin-top:12px"><button data-hero="gran">Grandma</button><button data-hero="bun">Dalkong</button></div>
+    <h2>Closet</h2><p id="purse"></p>
     <div id="closet"></div>
   </div></section>
 </main>
@@ -157,7 +165,7 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 <main id="play" hidden>
   <div class="bar"><button class="plain" id="back">Home</button><span class="jua" id="ttl"></span><span id="hearts"></span><span class="jua" id="score" style="flex:none"></span><button class="plain" id="snd"></button></div>
   <div id="prog"><i></i></div>
-  <div id="stage"><div id="floor"></div><div id="track"></div><div id="drops"></div><div id="buddy"></div>
+  <div id="stage"><div id="floor"></div><div id="track"></div><div id="drops"></div><div id="pal"></div><div id="buddy"></div>
     <div id="card"><div class="big"></div><div id="made"></div><div class="sub"></div><div class="cta" id="gnav" style="justify-content:center;margin:8px 0" hidden><button id="gprev">Back</button><button id="gnext" class="go" style="font-size:18px">Next</button></div></div>
     <div id="over" hidden></div></div>
   <div id="tip" aria-live="polite"></div>
@@ -202,7 +210,7 @@ const stepsOf=(text,lang)=>[...text].flatMap((c,ci)=>keysOf(c).map((ch,ki)=>({ch
 /* ---------- lessons ---------- */
 const W=s=>s.split(',').map(p=>p.split('='));
 const WORDS={
- ko:W('토끼=rabbit,달=moon,떡=rice cake,별=star,나무=tree,바다=sea,하늘=sky,사랑=love,친구=friend,고양이=cat,강아지=puppy,우유=milk,커피=coffee,김치=kimchi,포도=grapes,사과=apple,구름=cloud,노래=song,학교=school,가족=family,행복=happiness,딸기=strawberry,꽃=flower,치즈=cheese,의자=chair,과자=snack,겨울=winter,여름=summer,책=book,잠=sleep'),
+ ko:W('토끼=rabbit,달=moon,떡=rice cake,별=star,나무=tree,바다=sea,하늘=sky,사랑=love,친구=friend,고양이=cat,강아지=puppy,우유=milk,커피=coffee,김치=kimchi,포도=grapes,사과=apple,구름=cloud,노래=song,학교=school,가족=family,행복=happiness,딸기=strawberry,꽃=flower,치즈=cheese,의자=chair,과자=snack,겨울=winter,여름=summer,책=book,잠=sleep,할머니=grandma,빵=bread,조끼=vest,콘서트=concert,미술관=art museum,영탁=Young Tak'),
  en:W('moon=달,bunny=토끼,star=별,cake=케이크,milk=우유,happy=행복한,jump=점프,cloud=구름,tree=나무,love=사랑,friend=친구,apple=사과,cat=고양이,music=음악,sleep=잠,school=학교,flower=꽃,summer=여름,book=책,bread=빵,water=물,smile=미소,river=강,snow=눈,quick=빠른,zebra=얼룩말,box=상자,sky=하늘')};
 const LESSONS={ko:[
  {id:'k1',n:'Left home keys',keys:'ㅁㄴㅇㄹ'},{id:'k2',n:'Right home keys',keys:'ㅓㅏㅣ'},{id:'k3',n:'Reach to the middle',keys:'ㅎㅗ'},
@@ -220,7 +228,7 @@ const TTEOK=[['#fff','#f0dcd3'],['#ffc2d1','#f093a9'],['#c9efc0','#96cf8b'],['#f
 const paint=i=>`--c:${TTEOK[i%5][0]};--c2:${TTEOK[i%5][1]}`;
 
 /* ---------- saved progress ---------- */
-let S={lang:'ko',stars:{},cakes:0,wear:'none',best:{},mute:false,speed:'slow',kind:'letters'};
+let S={lang:'ko',stars:{},cakes:0,wear:'none',best:{},mute:false,speed:'slow',kind:'letters',hero:'gran'};
 try{const o=JSON.parse(localStorage.getItem('dalkong')||'{}');if(o&&typeof o==='object')S={...S,...o}}catch{}
 const save=()=>{try{localStorage.setItem('dalkong',JSON.stringify(S))}catch{}};
 
@@ -234,7 +242,7 @@ const sOk=()=>{const f=NOTE[ni++%5];beep(f*.8,.13,'triangle',.16,f*1.25)},sBad=(
 function speak(t){if(S.mute)return;try{const u=new SpeechSynthesisUtterance(t);u.lang=S.lang==='ko'?'ko-KR':'en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch{}}
 
 /* ---------- Dalkong ---------- */
-const WEAR={none:['Just the sprout',0,''],
+const WEAR={none:['Nothing extra',0,''],
  ribbon:['Red ribbon',60,'<g transform="translate(100 48)"><path d="M0 0L-34-18q-8 18 0 36zM0 0l34-18q8 18 0 36z" fill="#ff5b4a"/><path d="M0 0l34 18q4-9 3-18z" fill="#c93226"/><circle r="9" fill="#ff8a7a"/></g>'],
  specs:['Star glasses',150,'<g fill="none" stroke="#ff5b4a" stroke-width="6" stroke-linejoin="round"><path id="sg" d="M70 78l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1z"/><path d="M130 78l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1zM89 95h22"/></g>'],
  gat:['Scholar hat (갓)',300,'<g><ellipse cx="100" cy="50" rx="70" ry="13" fill="#2a1c26"/><path d="M72 48l5-42h46l5 42q-28 10-56 0z" fill="#42303c"/><path d="M108 6h15l5 42q-8 4-18 5z" fill="#2a1c26"/><path d="M73 40q27 9 54 0" stroke="#ff5b4a" stroke-width="5" fill="none"/></g>'],
@@ -257,8 +265,37 @@ const bunny=()=>`<svg class="bun" viewBox="0 0 200 220" aria-label="Dalkong the 
 <ellipse cx="100" cy="122" rx="24" ry="17" fill="#e8f6fd"/><path d="M94 111h12l-6 7z" fill="#e0607c"/>
 <g fill="none" stroke="#33203a" stroke-width="3.5" stroke-linecap="round"><path class="smile" d="M88 121q6 8 12 0 6 8 12 0"/><path class="sad" d="M90 129q10-10 20 0"/></g><path class="joy" d="M87 121h26q-2 17-13 17t-13-17z" fill="#b52e4c"/>
 ${(WEAR[S.wear]||WEAR.none)[2]}</g></svg>`;
-const buddy=$('#buddy');let moodT;
-function mood(el,c,ms=360){el.classList.remove('hop','oops','party');void el.offsetWidth;el.classList.add(c);clearTimeout(moodT);if(ms)moodT=setTimeout(()=>el.classList.remove(c),ms)}
+const gran=()=>`<svg class="bun" viewBox="0 0 200 220" aria-label="Grandma in a white headscarf and blue vest" role="img">
+<ellipse cx="100" cy="213" rx="58" ry="8" fill="#3d1027" opacity=".18"/>
+<g class="body">
+<path d="M66 182h68l3 24H104l-4-10-4 10H63z" fill="#dcc49c"/><path d="M116 182h18l3 24h-16z" fill="#c5a97c"/>
+<path d="M58 212q-2-13 16-13 20 0 20 13zM106 212q0-13 20-13 18 0 16 13z" fill="#33293a"/>
+<path d="M62 146q-26 8-25 34 2 13 15 10l14-14zM138 146q26 8 25 34-2 13-15 10l-14-14z" fill="#fdf1d6"/><path d="M138 146q26 8 25 34-2 13-15 10l-5-5q10-20-5-39z" fill="#ead8b2"/>
+<circle cx="47" cy="188" r="9" fill="#ffcfa6"/><circle cx="153" cy="188" r="9" fill="#f3b88b"/>
+<path d="M60 144h80l5 46q-45 9-90 0z" fill="#fdf1d6"/><path d="M92 152q8 7 0 14t0 14 0 12M108 152q-8 7 0 14t0 14 0 12" fill="none" stroke="#e2cda2" stroke-width="3"/>
+<path d="M60 142q-10 26-8 50 16 5 34 5V150z" fill="#3a74cf"/><path d="M140 142q10 26 8 50-16 5-34 5V150z" fill="#2b5aa8"/>
+<path d="M55 166l30 26M54 184l31-28M145 166l-30 26M146 184l-31-28" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
+<circle cx="70" cy="172" r="9" fill="#fff"/><path d="M70 165l2 5 5 .4-4 3.300 1.400 5L70 176l-4.400 2.700 1.400-5-4-3.300 5-.4z" fill="#ff5b4a"/>
+<path d="M100 34C44 32 24 74 27 112c2 30 34 46 73 46s71-16 73-46c3-38-17-80-73-78z" fill="#fffdf6"/><path d="M132 40c30 12 43 42 41 72-2 30-34 46-73 46q66-34 32-118z" fill="#e6dccf"/>
+<g fill="#7fb2ea"><circle cx="58" cy="58" r="4"/><circle cx="86" cy="44" r="4"/><circle cx="118" cy="45" r="4"/><circle cx="145" cy="62" r="4"/><circle cx="38" cy="86" r="4"/><circle cx="162" cy="88" r="4"/><circle cx="38" cy="118" r="4"/><circle cx="162" cy="118" r="4"/></g>
+<ellipse cx="100" cy="105" rx="55" ry="47" fill="#ffcfa6"/><path d="M130 66a55 47 0 0 1-26 86q42-32 26-86z" fill="#f3b88b" opacity=".5"/>
+<path d="M99 58q-44 0-53 36 26-14 53-13zM101 58q44 0 53 36-26-14-53-13z" fill="#c3ccd6"/><path d="M92 63q-24 3-35 20M108 63q24 3 35 20" stroke="#98a5b3" stroke-width="2.500" fill="none"/>
+<path d="M100 156q-20-12-26 2 4 16 26 2 22 14 26-2-6-14-26-2z" fill="#fffdf6" stroke="#d8cabb" stroke-width="2"/><circle cx="100" cy="158" r="6" fill="#e6dccf"/>
+<g class="eyes"><path d="M62 104q10-11 20 0M118 104q10-11 20 0" fill="none" stroke="#33203a" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M53 99l-4-3M53 105l-5 1M147 99l4-3M147 105l5 1" stroke="#c98a60" stroke-width="2.500" stroke-linecap="round"/>
+<ellipse cx="63" cy="119" rx="10" ry="6.500" fill="#ff9d93"/><ellipse cx="137" cy="119" rx="10" ry="6.500" fill="#ff9d93"/><path d="M97 109q4 4 7 0" fill="none" stroke="#c98a60" stroke-width="3" stroke-linecap="round"/>
+<g class="smile"><path d="M82 121h36q-3 18-18 18t-18-18z" fill="#a32b45"/><path d="M87 121h10v7H87zM103 121h10v7h-10z" fill="#fff"/></g>
+<path class="sad" d="M90 132q10-10 20 0" fill="none" stroke="#33203a" stroke-width="4" stroke-linecap="round"/>
+<g class="joy"><path d="M78 118h44q-3 27-22 27t-22-27z" fill="#a32b45"/><path d="M85 118h12v9H85zM103 118h12v9h-12z" fill="#fff"/><ellipse cx="100" cy="139" rx="10" ry="5" fill="#ff8a94"/></g>
+${(WEAR[S.wear]||WEAR.none)[2]}</g></svg>`;
+const dog=()=>`<svg class="bun" viewBox="0 0 120 130" aria-label="A fluffy white puppy" role="img"><ellipse cx="60" cy="125" rx="40" ry="5" fill="#3d1027" opacity=".18"/><g class="wag"><path d="M88 104q24-4 20-32-20 2-24 24z" fill="#fff"/></g>
+<path d="M34 72h52q12 52-4 52H38q-16 0-4-52z" fill="#fff"/><path d="M72 72h14q12 52-4 52H70z" fill="#e8dfe4"/><path d="M34 74h52l3 24q-29 9-58 0z" fill="#ff5b4a"/><path d="M74 74h12l3 24q-8 3-14 3z" fill="#d23f30"/>
+<path d="M60 12c12-8 24 0 26 8 12 6 12 22 6 32-2 18-18 26-32 26S30 70 28 52c-6-10-6-26 6-32 2-8 14-16 26-8z" fill="#fff"/><path d="M30 24Q10 30 14 58q8 12 18 2zM90 24q20 6 16 34-8 12-18 2z" fill="#eadfd6"/>
+<circle cx="46" cy="44" r="5" fill="#33203a"/><circle cx="74" cy="44" r="5" fill="#33203a"/><path d="M53 52h14l-7 8z" fill="#33203a"/><path d="M52 62h16q-1 12-8 12t-8-12z" fill="#ff8a94"/></svg>`;
+const buddy=$('#buddy'),pal=$('#pal'),isGran=()=>S.hero!=='bun',who=()=>isGran()?'Grandma':'Dalkong';
+let palT;
+function mood(el,c,ms=360){el.classList.remove('hop','oops','party');void el.offsetWidth;el.classList.add(c);clearTimeout(el.moodT);if(ms)el.moodT=setTimeout(()=>el.classList.remove(c),ms);
+  if(el===buddy&&c!=='oops'){clearTimeout(palT);palT=setTimeout(()=>mood(pal,c,ms),c==='party'?200:90)}}
 function crumbs(x,y,n=9){if(calm.matches)return;for(let i=0;i<n;i++){const d=document.createElement('i');d.className='crumb';d.style.cssText=`left:${x}px;top:${y}px;background:${TTEOK[i%5][i%2]};--dx:${rnd(160)-80}px;--dy:${-rnd(110)}px`;$('#stage').append(d);setTimeout(()=>d.remove(),720)}}
 const spot=()=>{const a=buddy.getBoundingClientRect(),b=$('#stage').getBoundingClientRect();return[a.left-b.left+a.width/2,a.top-b.top+a.height*.7]};
 
@@ -307,7 +344,7 @@ const star=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6
 const stars=n=>`<span class="st" role="img" aria-label="${n} of 3 stars">${[1,2,3].map(i=>star(i<=n)).join('')}</span>`;
 function open(m,title){mode=m;G=null;$('#home').hidden=true;$('#play').hidden=false;$('#play').className=m;$('#ttl').textContent=title;$('#hearts').innerHTML='';$('#score').textContent='';
   over.hidden=true;track.innerHTML=drops.innerHTML='';track.hidden=m!=='lesson';card.hidden=m==='rain';$('#gnav').hidden=m!=='guide';made.hidden=m==='guide';$('#prog i').style.width='0';
-  buddy.className='';buddy.style.left='';buddy.innerHTML=bunny();drawKb();clearHint();$('#tip').textContent='';document.activeElement?.blur();scrollTo(0,0)}
+  buddy.className='';buddy.style.left='';buddy.innerHTML=isGran()?gran():bunny();clearTimeout(palT);pal.className='';pal.innerHTML=isGran()?bunny():gran();drawKb();clearHint();$('#tip').textContent='';document.activeElement?.blur();scrollTo(0,0)}
 function goHome(){mode='';G=null;clearTimeout(hintT);$('#play').hidden=true;$('#home').hidden=false;home();scrollTo(0,0)}
 function panel(html){panelAt=performance.now();over.innerHTML=`<div role="dialog" aria-label="Result">${html}</div>`;over.hidden=false;clearHint();$('#tip').textContent='Rest your fingers on the home keys';over.querySelector('.go')?.focus({preventScroll:true})}
 function award(n){const had=Object.keys(WEAR).filter(k=>WEAR[k][1]<=S.cakes).length;S.cakes+=n;const now=Object.keys(WEAR).filter(k=>WEAR[k][1]<=S.cakes);save();return now.length>had?`<p>New in the closet: <b>${WEAR[now[now.length-1]][0]}</b></p>`:''}
@@ -343,7 +380,7 @@ function endLesson(){
   const n=G.steps.length,acc=Math.round(n/(n+G.miss)*100),spd=Math.round(n/((performance.now()-G.t0)/60000)),st=acc>=95?3:acc>=82?2:1,L=G.L;
   S.stars[L.id]=Math.max(S.stars[L.id]||0,st);const neu=award(n),bad=Object.entries(G.bad).sort((a,b)=>b[1]-a[1])[0];
   const list=LESSONS[S.lang],nx=list[list.indexOf(L)+1];G.over=true;sWin();mood(buddy,'party',0);
-  panel(`${stars(st)}<h2>${['Good try!','Lovely hopping!','Perfect paws!'][st-1]}</h2><p>${acc}% correct, ${spd} keys a minute (타/분)</p><p>${n} rice cakes collected</p>${neu}${bad?`<p>Tricky key: <b class="jua">${bad[0]===' '?'Space':esc(bad[0])}</b>, ${FNAME[KEYS[REV[S.lang][bad[0]].code].f][0].toLowerCase()}</p>`:''}<div class="cta">${nx?`<button class="go" data-l="${nx.id}">Next: ${nx.n}</button>`:'<button class="go" data-r>Play rice cake rain</button>'}<button data-l="${L.id}">Again</button></div>`);
+  panel(`${stars(st)}<h2>${['Good try!','Lovely hopping!','Perfect typing!'][st-1]}</h2><p>${acc}% correct, ${spd} keys a minute (타/분)</p><p>${n} rice cakes collected</p>${neu}${bad?`<p>Tricky key: <b class="jua">${bad[0]===' '?'Space':esc(bad[0])}</b>, ${FNAME[KEYS[REV[S.lang][bad[0]].code].f][0].toLowerCase()}</p>`:''}<div class="cta">${nx?`<button class="go" data-l="${nx.id}">Next: ${nx.n}</button>`:'<button class="go" data-r>Play rice cake rain</button>'}<button data-l="${L.id}">Again</button></div>`);
 }
 
 /* ---------- rice cake rain ---------- */
@@ -351,7 +388,7 @@ const SPD={slow:15,normal:10.5,fast:7};
 function rainMenu(){
   open('rain','Rice cake rain');mode='menu';
   const seg=(key,opts)=>`<div class="seg" style="background:#3d102799;margin-top:10px">${opts.map(([v,t])=>`<button data-set="${key}:${v}" aria-pressed="${S[key]===v}">${t}</button>`).join('')}</div>`;
-  panel(`<h2>Rice cake rain</h2><p>Type what is on a rice cake and Dalkong catches it. Three can fall before the game ends.</p>${seg('kind',[['letters','Letters'],['words','Words']])}<br>${seg('speed',[['slow','Slow'],['normal','Normal'],['fast','Fast']])}<div class="cta"><button class="go" data-r2>Start</button></div>`);
+  panel(`<h2>Rice cake rain</h2><p>Type what is on a rice cake and ${who()} catches it. Three can fall before the game ends.</p>${seg('kind',[['letters','Letters'],['words','Words']])}<br>${seg('speed',[['slow','Slow'],['normal','Normal'],['fast','Fast']])}<div class="cta"><button class="go" data-r2>Start</button></div>`);
 }
 function startRain(){
   open('rain','Rice cake rain');
@@ -383,7 +420,7 @@ function rainKey(match,code){
 }
 function endRain(){
   G.over=true;const k=[S.lang,S.kind,S.speed].join('-'),old=S.best[k]||0,rec=G.score>old;if(rec)S.best[k]=G.score;const neu=award(G.score*(S.kind==='words'?3:1));
-  sWin();mood(buddy,'party',0);panel(`<h2>${rec?'New best!':'Yum, all done'}</h2><p>Dalkong caught <b class="jua">${G.score}</b>. Best is ${Math.max(old,G.score)}.</p>${neu}<div class="cta"><button class="go" data-r2>Play again</button><button data-r>Change speed</button></div>`);
+  sWin();mood(buddy,'party',0);panel(`<h2>${rec?'New best!':'Yum, all done'}</h2><p>${who()} caught <b class="jua">${G.score}</b>. Best is ${Math.max(old,G.score)}.</p>${neu}<div class="cta"><button class="go" data-r2>Play again</button><button data-r>Change speed</button></div>`);
 }
 function pause(on){if(mode!=='rain'||!G||G.over||!!G.pause===on)return;G.pause=on;if(on){G.key=null;panel('<h2>Paused</h2><p>The rice cakes will wait.</p><div class="cta"><button class="go" data-p>Keep playing</button></div>')}else{over.hidden=true;G.last=performance.now()}}
 
@@ -433,19 +470,21 @@ const sndText=()=>$('#snd').textContent=S.mute?'Sound off':'Sound on';
 $('#snd').onclick=e=>{S.mute=!S.mute;save();sndText();e.currentTarget.blur()};
 
 /* ---------- home ---------- */
-const LINES=['Hop hop, let\'s type!','안녕! I\'m Dalkong.','Rice cakes taste better after typing.','Slow paws are good paws.','Wrong key? Just hop again!'];
+const LINES=['안녕! Let\'s hop together!','할머니 최고! Grandma is the best!','Rice cakes taste better after typing.','천천히 해도 괜찮아요. Slow is fine.','Wrong key? Just hop again!'];
 function home(){
   const list=LESSONS[S.lang],nx=list.find(l=>!S.stars[l.id])||list[list.length-1];
   $('#lko').setAttribute('aria-pressed',S.lang==='ko');$('#len').setAttribute('aria-pressed',S.lang==='en');
-  $('#heroBunny').innerHTML=bunny();$('#say').textContent=pick(LINES);
+  $('#heroBunny').innerHTML=bunny();$('#heroGran').innerHTML=gran();$('#heroDog').innerHTML=dog();document.querySelectorAll('[data-hero]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.hero==='gran')===isGran()));$('#say').textContent=pick(LINES);
   $('#start').textContent=nx===list[0]?'Start lesson 1':`Lesson ${list.indexOf(nx)+1}: ${nx.n}`;$('#start').onclick=()=>startLesson(nx.id);
   $('#path').innerHTML=list.map((l,i)=>`<button data-l="${l.id}" class="${l===nx?'next':''}" style="${paint(i)}"><b>${i+1}. ${l.n}</b><span>${l.keys?[...l.keys].join(' '):l.words.slice(0,l.all?1:3).map(w=>w[0]).join(', ')}</span>${stars(S.stars[l.id]||0)}</button>`).join('');
   $('#purse').textContent=`You have collected ${S.cakes} rice cakes. Every key you type earns one.`;
   $('#closet').innerHTML=Object.entries(WEAR).map(([k,[n,c]])=>`<button data-w="${k}" aria-pressed="${S.wear===k}" ${S.cakes<c?'disabled':''}>${n}<small>${S.cakes<c?`at ${c} rice cakes`:S.wear===k?'wearing':'try it on'}</small></button>`).join('');
 }
 $('#path').onclick=e=>{const b=e.target.closest('button');if(b)startLesson(b.dataset.l)};
-$('#closet').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.wear=b.dataset.w;save();home();mood($('#heroBunny'),'party',1100)};
-$('#heroBunny').onclick=()=>{$('#say').textContent=pick(LINES);sOk();mood($('#heroBunny'),'party',1100)};
+$('#closet').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.wear=b.dataset.w;save();home();cheer()};
+const cheer=()=>['#heroGran','#heroBunny','#heroDog'].forEach((s,i)=>setTimeout(()=>mood($(s),'party',1100),i*130));
+$('#cast').onclick=()=>{$('#say').textContent=pick(LINES);sOk();cheer()};
+document.querySelectorAll('[data-hero]').forEach(b=>b.onclick=()=>{S.hero=b.dataset.hero;save();home();cheer()});
 for(const l of ['ko','en'])$('#l'+l).onclick=()=>{S.lang=l;save();home()};
 $('#bGuide').onclick=()=>guide(0);$('#bRain').onclick=rainMenu;
 sndText();home();
