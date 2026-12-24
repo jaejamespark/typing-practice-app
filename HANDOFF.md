@@ -55,8 +55,9 @@ Stored in the player's browser under the `localStorage` key `dalkong`. There is 
 
 ## Decisions to keep
 
-- Grandma is **할미**, the blue bunny is **총각**. Rounds are **라운딩**, points are **알약**, and finishing is **퇴원**.
+- Grandma is **할미**, the quokka is **총각** (saved as `bun`, from when this was a bunny; keep that id). Rounds are **라운딩**, points are **알약**, and finishing is **퇴원**.
 - Nurse theme throughout, large text, lavender scrubs, grey hair in a bun with a flower pin, no head scarf.
+- The ward windows look out on Busan: Gwangan Bridge, Haeundae towers and beach, Gamcheon houses.
 - The ward clock shows 6:30. The left ring finger wears a small, see-through gold ring.
 - All art is original. No licensed characters, brand logos or photos of real people.
 - Commit the current state before each round of changes.
