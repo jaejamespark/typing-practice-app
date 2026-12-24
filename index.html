@@ -35,7 +35,7 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
 #cast{position:absolute;z-index:1;right:max(4vw,8px);bottom:4%;display:flex;align-items:flex-end}
 #cast>div{cursor:pointer}#heroDog{width:clamp(62px,10vw,112px);margin-right:-8px;z-index:1}#heroGran{width:clamp(140px,26vw,300px)}#heroBunny{width:clamp(130px,23vw,265px);margin-left:-6px}
-#say{position:absolute;bottom:calc(100% + 10px);left:36%;background:var(--paper);padding:10px 18px;border-radius:20px 20px 20px 4px;width:max-content;max-width:270px}
+#say{position:absolute;bottom:calc(100% + 10px);right:0;background:var(--paper);padding:10px 18px;border-radius:20px 20px 4px 20px;width:max-content;max-width:270px}
 .ground{background:var(--moon);padding:8px max(5vw,16px) 48px}
 .ground>div{max-width:1240px;margin:auto}
 .ground h2{font-size:32px;line-height:1.1;margin:28px 0 4px}
@@ -133,7 +133,9 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 @keyframes oops{25%{transform:translateX(-9px) rotate(-7deg)}60%{transform:translateX(9px) rotate(7deg)}}
 .party{animation:party .55s ease-in-out infinite}
 @keyframes party{50%{transform:translateY(-34px) rotate(7deg) scale(.96,1.06)}}
-@media(max-width:720px){.hero{height:760px}#cast{right:50%;transform:translateX(50%)}#say{left:12%}#tip{font-size:22px}}
+@media(max-width:720px){.hero{height:760px}#cast{right:50%;transform:translateX(50%)}#say{right:auto;left:12%}#tip{font-size:22px}}
+@media(max-width:800px){.hero use[href="#cloud"]{display:none}}
+@media(max-height:760px) and (min-width:721px){#stage{min-height:250px}#kb{width:min(100%,900px,max(480px,calc((100vh - 396px)*2.57)))}#over{position:fixed;z-index:20}#play.guide #buddy,#play.guide #pal{display:none}}
 @media(max-width:560px){#play.lesson #pal{display:none}}
 .wag{transform-origin:0 100%;animation:wag .4s ease-in-out infinite alternate}
 @keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
@@ -234,20 +236,23 @@ const stepsOf=(text,lang)=>[...text].flatMap((c,ci)=>keysOf(c).map((ch,ki)=>({ch
 /* ---------- lessons ---------- */
 const W=s=>s.split(',').map(p=>p.split('='));
 const WORDS={
- ko:W('토끼=rabbit,달=moon,비타민=vitamin,별=star,나무=tree,바다=sea,하늘=sky,사랑=love,친구=friend,고양이=cat,강아지=puppy,우유=milk,커피=coffee,김치=kimchi,포도=grapes,사과=apple,구름=cloud,노래=song,학교=school,가족=family,행복=happiness,딸기=strawberry,꽃=flower,치즈=cheese,의자=chair,과자=snack,겨울=winter,여름=summer,책=book,잠=sleep,할머니=grandma,빵=bread,조끼=vest,콘서트=concert,미술관=art museum,영탁=Young Tak,간호사=nurse,병원=hospital,건강=health,체온계=thermometer,약국=pharmacy'),
- en:W('moon=달,bunny=토끼,star=별,vitamin=비타민,milk=우유,happy=행복한,jump=점프,cloud=구름,tree=나무,love=사랑,friend=친구,apple=사과,cat=고양이,music=음악,sleep=잠,school=학교,flower=꽃,summer=여름,book=책,bread=빵,water=물,smile=미소,river=강,snow=눈,quick=빠른,zebra=얼룩말,box=상자,sky=하늘,nurse=간호사,health=건강')};
+ ko:W('건강=health,병원=hospital,약국=pharmacy,비타민=vitamin,체온계=thermometer,의사=doctor,환자=patient,감기=cold,붕대=bandage,마스크=mask,혈압=blood pressure,구급차=ambulance,운동=exercise,휴식=rest,퇴원=going home from hospital,토끼=rabbit,나무=tree,하늘=sky,사랑=love,친구=friend,고양이=cat,우유=milk,사과=apple,구름=cloud,노래=song,가족=family,행복=happiness,꽃=flower,할머니=grandma,조끼=vest'),
+ en:W('doctor=의사,mask=마스크,medicine=약,patient=환자,bunny=토끼,star=별,vitamin=비타민,milk=우유,happy=행복한,jump=점프,cloud=구름,tree=나무,love=사랑,friend=친구,apple=사과,cat=고양이,music=음악,sleep=잠,school=학교,flower=꽃,summer=여름,book=책,bread=빵,water=물,smile=미소,river=강,snow=눈,quick=빠른,zebra=얼룩말,box=상자,sky=하늘,nurse=간호사,health=건강')};
+const FAV={
+ ko:W('두바이 초콜릿=Dubai chocolate,머랭빵=meringue bread,빙수=shaved ice dessert,소금빵=salt bread,딸기=strawberry,치킨=fried chicken,하리보=Haribo gummies,오렌지 주스=orange juice,영화 보기=watching movies,영탁=Young Tak,콘서트=concert,미술관=art museum,강아지=puppy,간호사=nurse,청진기=stethoscope,반창고=sticking plaster'),
+ en:W('chocolate=초콜릿,meringue=머랭,salt bread=소금빵,strawberry=딸기,chicken=치킨,gummies=젤리,orange juice=오렌지 주스,movie=영화,concert=콘서트,museum=미술관,puppy=강아지,nurse=간호사')};
 const LESSONS={ko:[
  {id:'k1',n:'왼손 기본 자리',keys:'ㅁㄴㅇㄹ'},{id:'k2',n:'오른손 기본 자리',keys:'ㅓㅏㅣ'},{id:'k3',n:'가운데로 뻗기',keys:'ㅎㅗ'},
  {id:'k4',n:'첫 낱말',words:W('나=me,너=you,아이=child,오리=duck,머리=head,하나=one,나라=country,이마=forehead,어머니=mother,호랑이=tiger')},
  {id:'k5',n:'왼손 윗줄',keys:'ㅂㅈㄷㄱㅅ'},{id:'k6',n:'오른손 윗줄',keys:'ㅛㅕㅑㅐㅔ'},{id:'k7',n:'왼손 아랫줄',keys:'ㅋㅌㅊㅍ'},{id:'k8',n:'아랫줄 모음',keys:'ㅠㅜㅡ'},
- {id:'k9',n:'시프트 쌍둥이 글자',keys:'ㅃㅉㄸㄲㅆㅒㅖ'},{id:'k10',n:'할머니 낱말',words:WORDS.ko},
- {id:'k11',n:'짧은 문장',words:W('할머니 최고예요=Grandma is the best,안녕 토끼야=Hi bunny,달이 밝아요=The moon is bright,약 먹고 푹 쉬어요=Take your medicine and rest,오늘도 건강하세요=Stay healthy today,같이 놀아요=Let us play together'),all:1}],
+ {id:'k9',n:'시프트 쌍둥이 글자',keys:'ㅃㅉㄸㄲㅆㅒㅖ'},{id:'k10',n:'보건소 낱말',words:WORDS.ko},{id:'k12',n:'할머니가 좋아하는 것',words:FAV.ko},
+ {id:'k11',n:'짧은 문장',words:W('할머니 최고예요=Grandma is the best,안녕 토끼야=Hi bunny,딸기 빙수 주세요=Strawberry shaved ice please,약 먹고 푹 쉬어요=Take your medicine and rest,오늘도 건강하세요=Stay healthy today,같이 놀아요=Let us play together'),all:1}],
 en:[
  {id:'e1',n:'왼손 기본 자리',keys:'asdf'},{id:'e2',n:'오른손 기본 자리',keys:'jkl;'},{id:'e3',n:'가운데로 뻗기',keys:'gh'},
  {id:'e4',n:'첫 낱말',words:W('sad=슬픈,ask=묻다,hall=복도,glass=유리,flag=깃발,salad=샐러드,half=절반,dad=아빠,gas=가스,flash=번쩍임')},
  {id:'e5',n:'왼손 윗줄',keys:'qwert'},{id:'e6',n:'오른손 윗줄',keys:'yuiop'},{id:'e7',n:'왼손 아랫줄',keys:'zxcvb'},{id:'e8',n:'오른손 아랫줄',keys:'nm,.'},
- {id:'e9',n:'할머니 낱말',words:WORDS.en},{id:'e10',n:'시프트로 대문자',keys:'AJSKDLFGH'},
- {id:'e11',n:'짧은 문장',words:W('Hello bunny.=안녕 토끼야,The moon is big.=달이 커요,I am a nurse.=나는 간호사예요,Jump up high.=높이 뛰어요,See you soon.=곧 만나요'),all:1}]};
+ {id:'e9',n:'보건소 낱말',words:WORDS.en},{id:'e12',n:'할머니가 좋아하는 것',words:FAV.en},{id:'e10',n:'시프트로 대문자',keys:'AJSKDLFGH'},
+ {id:'e11',n:'짧은 문장',words:W('Hello bunny.=안녕 토끼야,I like strawberries.=딸기를 좋아해요,I am a nurse.=나는 간호사예요,Jump up high.=높이 뛰어요,See you soon.=곧 만나요'),all:1}]};
 const VITA=[['#a9dcf8','#74b9e0'],['#ffc2d1','#f093a9'],['#c9efc0','#96cf8b'],['#ffdf8e','#efb84c'],['#dccbfa','#b79ce6']];
 const paint=i=>`--c:${VITA[i%5][0]};--c2:${VITA[i%5][1]}`;
 
@@ -330,7 +335,7 @@ function crumbs(x,y,n=9){if(calm.matches)return;for(let i=0;i<n;i++){const d=doc
 const spot=()=>{const a=buddy.getBoundingClientRect(),b=$('#stage').getBoundingClientRect();return[a.left-b.left+a.width/2,a.top-b.top+a.height*.7]};
 
 /* ---------- patients: one per lesson ---------- */
-const PATIENTS=[['아기 곰','감기에 걸렸어요','#c68d5e','#a66f45','round','therm'],['아기 고양이','머리를 콩 부딪혔어요','#f7b267','#dc8f41','point','head'],['병아리','목이 칼칼해요','#ffdf5e','#efbf35','tuft','scarf'],['아기 돼지','배가 아파요','#ffb7c6','#ec92a6','flop','sweat'],['아기 여우','열이 나요','#f08a4b','#cf6a2e','point','therm'],['아기 판다','잠을 못 잤어요','#ffffff','#dfe4ea','panda','sweat'],['개구리','목이 쉬었어요','#8ccf78','#69ae57','frog','scarf'],['생쥐','이마에 혹이 났어요','#b9c0cc','#98a1b0','big','head'],['아기 코끼리','코가 막혔어요','#9fb8d6','#7d99ba','elephant','scarf'],['아기 양','몸이 으슬으슬해요','#fff6e6','#e6d8bf','wool','therm'],['아기 호랑이','주사가 무서워요','#ffb347','#e2912a','tiger','sweat']];
+const PATIENTS=[['아기 곰','감기에 걸렸어요','#c68d5e','#a66f45','round','therm'],['아기 고양이','머리를 콩 부딪혔어요','#f7b267','#dc8f41','point','head'],['병아리','목이 칼칼해요','#ffdf5e','#efbf35','tuft','scarf'],['아기 돼지','배가 아파요','#ffb7c6','#ec92a6','flop','sweat'],['아기 여우','열이 나요','#f08a4b','#cf6a2e','point','therm'],['아기 판다','잠을 못 잤어요','#ffffff','#dfe4ea','panda','sweat'],['개구리','목이 쉬었어요','#8ccf78','#69ae57','frog','scarf'],['생쥐','이마에 혹이 났어요','#b9c0cc','#98a1b0','big','head'],['아기 코끼리','코가 막혔어요','#9fb8d6','#7d99ba','elephant','scarf'],['아기 양','몸이 으슬으슬해요','#fff6e6','#e6d8bf','wool','therm'],['아기 하마','이가 아파요','#bda8e0','#9a83c6','hippo','head'],['아기 호랑이','주사가 무서워요','#ffb347','#e2912a','tiger','sweat']];
 const EARS={round:(c,d)=>`<circle cx="30" cy="22" r="13" fill="${c}"/><circle cx="90" cy="22" r="13" fill="${d}"/><circle cx="30" cy="22" r="6" fill="#ffd9cf"/><circle cx="90" cy="22" r="6" fill="#ffd9cf"/>`,
  point:(c,d)=>`<path d="M24 42L24 4 54 22z" fill="${c}"/><path d="M96 42V4L66 22z" fill="${d}"/><path d="M30 30V14l13 8zM90 30V14l-13 8z" fill="#ffd9cf"/>`,
  tuft:(c,d)=>`<path d="M58 18q-14-12-6-18 6 2 8 10 4-10 12-8 4 8-10 16z" fill="${d}"/>`,
@@ -340,8 +345,8 @@ const EARS={round:(c,d)=>`<circle cx="30" cy="22" r="13" fill="${c}"/><circle cx
  big:(c,d)=>`<circle cx="24" cy="24" r="20" fill="${c}"/><circle cx="96" cy="24" r="20" fill="${d}"/><circle cx="24" cy="24" r="12" fill="#ffc9d2"/><circle cx="96" cy="24" r="12" fill="#ffc9d2"/>`,
  elephant:(c,d)=>`<ellipse cx="16" cy="50" rx="20" ry="26" fill="${c}"/><ellipse cx="104" cy="50" rx="20" ry="26" fill="${d}"/><ellipse cx="17" cy="51" rx="12" ry="17" fill="#ffc9d2"/><ellipse cx="103" cy="51" rx="12" ry="17" fill="#ffc9d2"/>`,
  wool:(c,d)=>[[24,34],[34,18],[52,10],[70,10],[88,18],[97,34],[22,54],[98,54]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="14" fill="${i%2?d:c}"/>`).join('')+'<ellipse cx="14" cy="58" rx="12" ry="7" fill="#f0c9a8"/><ellipse cx="106" cy="58" rx="12" ry="7" fill="#dcb08c"/>'};
-EARS.tiger=EARS.round;
-const NOSE={tuft:'<path d="M51 58h18l-9 11z" fill="#f28a2e"/>',flop:'<ellipse cx="60" cy="62" rx="13" ry="9" fill="#ec92a6"/><circle cx="55" cy="62" r="2.500" fill="#a24e64"/><circle cx="65" cy="62" r="2.500" fill="#a24e64"/>',elephant:'<path d="M52 54h16v26q0 12-12 12-8 0-8-6 6 0 6-6z" fill="#7d99ba"/>',frog:''};
+EARS.tiger=EARS.hippo=EARS.round;
+const NOSE={hippo:'<ellipse cx="60" cy="70" rx="27" ry="16" fill="#d6c8ef"/><circle cx="50" cy="62" r="3" fill="#6f5a9c"/><circle cx="70" cy="62" r="3" fill="#6f5a9c"/>',tuft:'<path d="M51 58h18l-9 11z" fill="#f28a2e"/>',flop:'<ellipse cx="60" cy="62" rx="13" ry="9" fill="#ec92a6"/><circle cx="55" cy="62" r="2.500" fill="#a24e64"/><circle cx="65" cy="62" r="2.500" fill="#a24e64"/>',elephant:'<path d="M52 54h16v26q0 12-12 12-8 0-8-6 6 0 6-6z" fill="#7d99ba"/>',frog:''};
 const ILL={therm:'<path d="M70 74l24-9" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M72 73l12-4.500" stroke="#ff5b4a" stroke-width="4" stroke-linecap="round"/>',
  head:'<path d="M23 38Q60 18 97 38l1 11Q60 29 22 49z" fill="#fff" stroke="#cfdcec" stroke-width="2"/><path d="M76 24v12M70 30h12" stroke="#ff5b4a" stroke-width="4"/>',
  scarf:'<path d="M28 82q32 16 64 0l2 12q-34 16-68 0z" fill="#ff8f86"/><path d="M76 92l14-4 4 22-14 3z" fill="#de655d"/>',sweat:'<path d="M94 22q9 12 0 16-9-4 0-16zM26 22q7 10 0 13-7-3 0-13z" fill="#5bb8f0"/>'};
@@ -403,6 +408,10 @@ const stars=n=>`<span class="st" role="img" aria-label="별 3개 중 ${n}개">${
 function open(m,title){mode=m;G=null;$('#home').hidden=true;$('#play').hidden=false;$('#play').className=m;$('#ttl').textContent=title;$('#hearts').innerHTML='';$('#score').textContent='';
   over.hidden=true;track.innerHTML=drops.innerHTML='';track.hidden=m!=='lesson';card.hidden=m==='rain';$('#gnav').hidden=m!=='guide';made.hidden=m==='guide';$('#prog i').style.width='0';
   buddy.className='';buddy.style.left='';buddy.innerHTML=isGran()?gran():bunny();clearTimeout(palT);$('#patient').innerHTML='';$('#patient').className='';pal.className='';pal.innerHTML=isGran()?bunny():gran();drawKb();clearHint();$('#tip').textContent='';document.activeElement?.blur();scrollTo(0,0)}
+function leave(){
+  if(mode!=='lesson'||!G||G.over||!G.i||!over.hidden)return goHome();
+  panel('<h2>그만할까요?</h2><p>지금 나가면 이번 연습은 처음부터 다시 해야 해요.</p><div class="cta"><button class="go" data-stay>계속하기</button><button data-home>처음으로</button></div>')}
+const stay=()=>{over.hidden=true;showStep()};
 function goHome(){mode='';G=null;clearTimeout(hintT);$('#play').hidden=true;$('#home').hidden=false;home();scrollTo(0,0)}
 function panel(html){panelAt=performance.now();over.innerHTML=`<div role="dialog" aria-label="결과">${html}</div>`;over.hidden=false;clearHint();$('#tip').textContent='손가락을 기본 자리에 올려 두세요';over.querySelector('.go')?.focus({preventScroll:true})}
 function award(n){const had=Object.keys(WEAR).filter(k=>WEAR[k][1]<=S.cakes).length;S.cakes+=n;const now=Object.keys(WEAR).filter(k=>WEAR[k][1]<=S.cakes);save();return now.length>had?`<p>옷장에 새 선물: <b>${WEAR[now[now.length-1]][0]}</b></p>`:''}
@@ -413,9 +422,9 @@ function startLesson(id){
   const L=LESSONS[S.lang].find(l=>l.id===id);open('lesson',L.n);let words;
   if(L.keys){const ks=[...L.keys],prev=LESSONS[S.lang].slice(0,LESSONS[S.lang].indexOf(L)).flatMap(l=>[...(l.keys||'')]),reps=ks.length>5?2:3;
     const mix=shuffle([...ks,...ks,...ks.slice(0,4),...shuffle(prev).slice(0,4)]);words=[...ks.flatMap(k=>Array(reps).fill([k])),...mix.map(k=>[k])]}
-  else words=L.all?L.words:shuffle(L.words).slice(0,8);
+  else words=shuffle(L.words).slice(0,L.all?3:8);
   const steps=words.flatMap((w,wi)=>stepsOf(w[0],S.lang).map(s=>({...s,wi})));
-  const pi=LESSONS[S.lang].indexOf(L);$('#patient').innerHTML=animal(pi);G={L,pi,words,steps,i:0,miss:0,bad:{},t0:0,clean:true};
+  const pi=LESSONS[S.lang].indexOf(L);$('#patient').innerHTML=animal(pi);G={L,pi,words,steps,i:0,miss:0,bad:{},t0:0,act:0,clean:true};
   track.innerHTML=steps.map((s,i)=>`<div class="stone" style="left:${i*92}px;${paint(s.wi)}">${s.ch===' '?'␣':esc(s.ch)}</div>`).join('');showStep();
 }
 function showStep(){
@@ -429,13 +438,13 @@ function showStep(){
   hint(s);
 }
 function lessonKey(hit,s,code){
-  G.t0||=performance.now();
+  const now=performance.now();if(G.t0)G.act+=Math.min(3000,now-G.t0);G.t0=now;
   if(hit){sOk();mood(buddy,'hop',300);const wi=s.wi,[w,m]=G.words[wi];G.i++;if(G.i%4===0)crumbs(...spot(),5);
     if(m&&G.steps[G.i]&&G.steps[G.i].wi!==wi)chime();showStep()}
   else{G.miss++;G.bad[s.ch]=(G.bad[s.ch]||0)+1;sBad();flash(code,'bad',260);mood(buddy,'oops',420)}
 }
 function endLesson(){
-  const n=G.steps.length,acc=Math.round(n/(n+G.miss)*100),spd=Math.round(n/((performance.now()-G.t0)/60000)),st=acc>=95?3:acc>=82?2:1,L=G.L;
+  const n=G.steps.length,acc=Math.round(n/(n+G.miss)*100),spd=Math.round(n/(Math.max(1,G.act)/60000)),st=acc>=95?3:acc>=82?2:1,L=G.L;
   S.stars[L.id]=Math.max(S.stars[L.id]||0,st);const neu=award(n),bad=Object.entries(G.bad).sort((a,b)=>b[1]-a[1])[0];
   const list=LESSONS[S.lang],nx=list[list.indexOf(L)+1];G.over=true;sWin();mood(buddy,'party',0);$('#patient').className='well';
   panel(`<div class="heal"><div class="pt well"><div class="party">${animal(G.pi)}</div></div><div><p class="jua">${ga(PATIENTS[G.pi][0])} 퇴원해요! “고마워요!”</p>${stars(st)}<h2>${['잘하셨어요!','아주 좋아요!','최고예요!'][st-1]}</h2></div></div><p>정확도 ${acc}%, 1분에 ${spd}타, 비타민 ${n}개</p>${neu}${bad?`<p>어려웠던 키: <b class="jua">${bad[0]===' '?'스페이스':esc(bad[0])}</b>, ${FNAME[KEYS[REV[S.lang][bad[0]].code].f][0]}</p>`:''}<div class="cta">${nx?`<button class="go" data-l="${nx.id}">다음: ${nx.n}</button>`:'<button class="go" data-r>비타민 받기</button>'}<button data-l="${L.id}">다시 하기</button></div>`);
@@ -451,10 +460,10 @@ function rainMenu(){
 function startRain(){
   open('rain','비타민 받기');
   const seen=LESSONS[S.lang].filter((l,i)=>l.keys&&(i<2||S.stars[l.id])).flatMap(l=>[...l.keys]);
-  G={pool:S.kind==='words'?WORDS[S.lang].map(w=>w[0]):seen,items:[],lives:3,score:0,combo:0,next:0,last:performance.now(),lock:null,n:0};hearts();$('#score').textContent='0';
+  G={pool:S.kind==='words'?[...WORDS[S.lang],...FAV[S.lang]].map(w=>w[0]):seen,items:[],lives:3,score:0,combo:0,next:0,last:performance.now(),lock:null,n:0};hearts();$('#score').textContent='0';
 }
 const hearts=()=>$('#hearts').innerHTML=`<span role="img" aria-label="남은 기회 ${G.lives}번">${[1,2,3].map(i=>`<svg viewBox="0 0 24 24"><path d="M12 21C-4 10 5 0 12 7c7-7 16 3 0 14z" fill="${i<=G.lives?'#ff5b4a':'#0004'}"/></svg>`).join('')}</span>`;
-function label(it){it.el.innerHTML=it.steps.length>1?`${esc(it.w)}<small>${it.steps.map((s,i)=>i<it.i?`<s>${s.ch}</s>`:s.ch).join('')}</small>`:esc(it.w)}
+function label(it){it.el.innerHTML=it.steps.length>1?`${esc(it.w)}<small>${it.steps.map((s,i)=>[s.ch===' '?'␣':esc(s.ch),i]).map(([c,i])=>i<it.i?`<s>${c}</s>`:c).join('')}</small>`:esc(it.w)}
 function aim(){const it=G.lock||[...G.items].sort((a,b)=>b.y-a.y)[0];G.items.forEach(o=>o.el.classList.toggle('aim',o===it));const key=it?it.w+it.i:'';if(key!==G.key){G.key=key;hint(it&&it.steps[it.i])}}
 function tickRain(now){
   const dt=Math.min(.05,(now-G.last)/1000);G.last=now;if(G.over||G.pause)return;
@@ -504,14 +513,14 @@ function guide(n){
 /* ---------- input ---------- */
 function press(code,shift,tap){
   if(!KEYS[code])return;flash(code,'down');if(KEYS[code].name)return;
-  const match=s=>s&&s.code===code&&(tap||!s.shift||shift);
+  const match=s=>s&&s.code===code&&(tap||s.shift===shift||(!s.shift&&!KEYS[code][S.lang][1]));
   if(mode==='lesson'&&G&&!G.over){const s=G.steps[G.i];lessonKey(match(s),s,code)}
   else if(mode==='rain'&&G&&!G.over&&!G.pause)rainKey(match,code);
   else if(mode==='guide'){sOk();if(gi===4){const k=KEYS[code];hint({ch:code==='Space'?' ':k[S.lang][S.lang==='en'&&/^Key/.test(code)?1:0],code});mood(buddy,'hop',300);clearTimeout(hintT);hintT=setTimeout(()=>mode==='guide'&&gi===4&&clearHint(),1300)}}
 }
 addEventListener('keydown',e=>{
   if($('#play').hidden||e.metaKey||e.ctrlKey||e.altKey)return;
-  if(e.code==='Escape'){if(mode==='rain'&&G&&!G.over)pause(!G.pause);else goHome();return}
+  if(e.code==='Escape'){if(mode==='rain'&&G&&!G.over)pause(!G.pause);else if(over.querySelector('[data-stay]')&&!over.hidden)stay();else leave();return}
   /* leftover typing must not press the button that just appeared */
   if(!over.hidden&&performance.now()-panelAt<600){e.preventDefault();return}
   if(!over.hidden||!KEYS[e.code])return;
@@ -520,9 +529,9 @@ addEventListener('keydown',e=>{
 kb.addEventListener('pointerdown',e=>{const k=e.target.closest('.k');if(k&&over.hidden)press(k.dataset.c,false,true)});
 addEventListener('blur',()=>pause(true));document.addEventListener('visibilitychange',()=>document.hidden&&pause(true));
 over.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if('l'in d)startLesson(d.l);else if('r'in d)rainMenu();else if('r2'in d)startRain();else if('p'in d)pause(false);
+  if('l'in d)startLesson(d.l);else if('r'in d)rainMenu();else if('r2'in d)startRain();else if('p'in d)pause(false);else if('stay'in d)stay();else if('home'in d)goHome();
   else if(d.set){const [k,v]=d.set.split(':');S[k]=v;save();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}});
-$('#back').onclick=goHome;$('#gprev').onclick=()=>guide(gi-1);
+$('#back').onclick=leave;$('#gprev').onclick=()=>guide(gi-1);
 $('#gnext').onclick=()=>gi===GUIDE.length-1?startLesson(LESSONS[S.lang][0].id):guide(gi+1);
 const sndText=()=>$('#snd').textContent=S.mute?'소리 꺼짐':'소리 켜짐';
 $('#snd').onclick=e=>{S.mute=!S.mute;save();sndText();e.currentTarget.blur()};
@@ -546,6 +555,8 @@ $('#cast').onclick=()=>{$('#say').textContent=pick(LINES);sOk();cheer()};
 document.querySelectorAll('[data-hero]').forEach(b=>b.onclick=()=>{S.hero=b.dataset.hero;save();home();cheer()});
 for(const l of ['ko','en'])$('#l'+l).onclick=()=>{S.lang=l;save();home()};
 $('#bGuide').onclick=()=>guide(0);$('#bRain').onclick=rainMenu;
+if(!LESSONS[S.lang])S.lang='ko';if(!WEAR[S.wear])S.wear='none';for(const k of ['stars','best'])if(!S[k]||typeof S[k]!=='object')S[k]={};S.cakes=Math.max(0,Math.floor(+S.cakes))||0;
+if(!['slow','normal','fast'].includes(S.speed))S.speed='slow';if(!['letters','words'].includes(S.kind))S.kind='letters';
 sndText();home();
 const loop=now=>{if(!$('#play').hidden){moveHands();if(mode==='rain'&&G)tickRain(now)}requestAnimationFrame(loop)};requestAnimationFrame(loop);
 }
