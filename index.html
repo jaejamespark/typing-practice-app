@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>할머니 타자 보건소</title>
-<meta name="claude:search" content="A beginner typing game with a Korean interface for Hangul (2-beolsik) and English. A smiling nurse grandma with curly silver hair hops along vitamins, one per key, to help poorly baby animals get well at a village clinic. Animated hands over a colour-coded keyboard show which finger presses each key. Includes a hand position guide, step-by-step lessons, a falling vitamin game and outfits to unlock. Also: typing tutor, 한글 타자 연습, touch typing practice.">
+<meta name="claude:search" content="A beginner typing game with a Korean interface for Hangul (2-beolsik) and English. A smiling nurse grandma with a silver hair bun and flower pin hops along vitamins, one per key, to help poorly baby animals get well at a village clinic. Animated hands over a colour-coded keyboard show which finger presses each key. Includes a hand position guide, step-by-step lessons, a falling vitamin game and outfits to unlock. Also: typing tutor, 한글 타자 연습, touch typing practice.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
 <style>
@@ -103,7 +103,6 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 #over{position:absolute;inset:0;z-index:5;background:#1d2b52b8;display:grid;place-items:center;padding:12px}
 #over>div{background:var(--paper);border-radius:30px;padding:18px 28px;text-align:center;max-width:600px;max-height:100%;overflow:auto;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
 #over h2{font-size:32px;line-height:1.15}
-#over .st svg{width:44px;height:44px}
 #over .cta{justify-content:center;margin-top:12px}
 #over .cta button:not(.go){background:var(--moon)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
@@ -113,7 +112,7 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 .pat .shiver{transform-origin:50% 100%;transform-box:fill-box;animation:shiver 1.8s ease-in-out infinite}.well .pat .shiver{animation:none}
 @keyframes shiver{0%,60%,100%{transform:none}70%,90%{transform:rotate(-2deg)}80%{transform:rotate(2deg)}}
 #path button{position:relative;padding-right:92px;min-height:158px}#path .pt{position:absolute;right:12px;bottom:12px;width:78px}
-#over .pt{width:96px;margin:0 auto 4px}
+#over .pt{width:96px;flex:none}.heal{display:flex;align-items:center;justify-content:center;gap:20px;text-align:left}.heal h2{display:inline-block;margin-left:10px;vertical-align:middle}.heal .st{display:inline-block;vertical-align:middle}#over .st svg{width:36px;height:36px}
 @media(max-width:560px){#patient{width:92px;right:12px;bottom:96px}}
 
 /* bunny */
@@ -301,9 +300,12 @@ const gran=()=>`<svg class="bun" viewBox="0 0 200 220" aria-label="파란 간호
 <path d="M60 142h80l7 50q-47 9-94 0z" fill="#6fb8ee"/><path d="M126 142h14l7 50q-12 3-24 4z" fill="#4a93d2"/><path d="M82 142l18 24 18-24z" fill="#fff"/>
 <path d="M76 146q-6 32 14 34 14 0 12-12M124 146q6 20-4 28" fill="none" stroke="#1d2b52" stroke-width="4" stroke-linecap="round"/><circle cx="119" cy="179" r="8" fill="#c9d4e2" stroke="#1d2b52" stroke-width="3"/>
 <rect x="60" y="164" width="20" height="13" rx="3" fill="#fff"/><path d="M64 169h12M64 173h8" stroke="#4a93d2" stroke-width="2"/>
-<path d="M88 140h24v14q-12 8-24 0z" fill="#f3b88b"/><ellipse cx="100" cy="88" rx="58" ry="48" fill="#c6cfda"/><circle cx="50" cy="118" r="18" fill="#dbe1e9"/><path d="M42 122a9.0 9.0 0 1 1 14 4" fill="none" stroke="#aeb9c7" stroke-width="2.500" stroke-linecap="round"/><circle cx="150" cy="118" r="18" fill="#b4bfcc"/><path d="M142 122a9.0 9.0 0 1 1 14 4" fill="none" stroke="#8f9db0" stroke-width="2.500" stroke-linecap="round"/><circle cx="42" cy="98" r="18" fill="#dbe1e9"/><path d="M34 102a9.0 9.0 0 1 1 14 4" fill="none" stroke="#aeb9c7" stroke-width="2.500" stroke-linecap="round"/><circle cx="158" cy="98" r="18" fill="#b4bfcc"/><path d="M150 102a9.0 9.0 0 1 1 14 4" fill="none" stroke="#8f9db0" stroke-width="2.500" stroke-linecap="round"/><circle cx="45" cy="78" r="18" fill="#dbe1e9"/><path d="M37 81a9.0 9.0 0 1 1 14 4" fill="none" stroke="#aeb9c7" stroke-width="2.500" stroke-linecap="round"/><circle cx="155" cy="78" r="18" fill="#b4bfcc"/><path d="M146 81a9.0 9.0 0 1 1 14 4" fill="none" stroke="#8f9db0" stroke-width="2.500" stroke-linecap="round"/><circle cx="59" cy="60" r="18" fill="#dbe1e9"/><path d="M51 64a9.0 9.0 0 1 1 14 4" fill="none" stroke="#aeb9c7" stroke-width="2.500" stroke-linecap="round"/><circle cx="141" cy="60" r="18" fill="#b4bfcc"/><path d="M133 64a9.0 9.0 0 1 1 14 4" fill="none" stroke="#8f9db0" stroke-width="2.500" stroke-linecap="round"/><circle cx="80" cy="49" r="18" fill="#dbe1e9"/><path d="M72 52a9.0 9.0 0 1 1 14 4" fill="none" stroke="#aeb9c7" stroke-width="2.500" stroke-linecap="round"/><circle cx="120" cy="49" r="18" fill="#dbe1e9"/><path d="M112 52a9.0 9.0 0 1 1 14 4" fill="none" stroke="#aeb9c7" stroke-width="2.500" stroke-linecap="round"/><circle cx="100" cy="46" r="18" fill="#dbe1e9"/><path d="M92 50a9.0 9.0 0 1 1 14 4" fill="none" stroke="#aeb9c7" stroke-width="2.500" stroke-linecap="round"/>
+<path d="M88 140h24v14q-12 8-24 0z" fill="#f3b88b"/><circle cx="158" cy="124" r="22" fill="#b4bfcc"/><circle cx="155" cy="121" r="17" fill="#cfd7e0"/><path d="M145 124q2-13 13-12 9 2 7 11-3 7-10 5" fill="none" stroke="#98a5b3" stroke-width="3" stroke-linecap="round"/>
+<path d="M100 42C54 40 36 76 41 116q8 14 20 16h78q12-2 20-16C164 76 146 40 100 42z" fill="#cfd7e0"/>
 <ellipse cx="100" cy="105" rx="55" ry="47" fill="#ffcfa6"/><path d="M130 66a55 47 0 0 1-26 86q42-32 26-86z" fill="#f3b88b" opacity=".5"/>
-<circle cx="56" cy="84" r="13" fill="#dbe1e9"/><path d="M50 87a6.5 6.5 0 1 1 10 3" fill="none" stroke="#aeb9c7" stroke-width="2.500" stroke-linecap="round"/><circle cx="144" cy="84" r="13" fill="#b4bfcc"/><path d="M138 87a6.5 6.5 0 1 1 10 3" fill="none" stroke="#8f9db0" stroke-width="2.500" stroke-linecap="round"/><circle cx="70" cy="70" r="13" fill="#dbe1e9"/><path d="M64 73a6.5 6.5 0 1 1 10 3" fill="none" stroke="#aeb9c7" stroke-width="2.500" stroke-linecap="round"/><circle cx="130" cy="70" r="13" fill="#b4bfcc"/><path d="M124 73a6.5 6.5 0 1 1 10 3" fill="none" stroke="#8f9db0" stroke-width="2.500" stroke-linecap="round"/><circle cx="87" cy="63" r="13" fill="#dbe1e9"/><path d="M81 66a6.5 6.5 0 1 1 10 3" fill="none" stroke="#aeb9c7" stroke-width="2.500" stroke-linecap="round"/><circle cx="113" cy="63" r="13" fill="#dbe1e9"/><path d="M107 66a6.5 6.5 0 1 1 10 3" fill="none" stroke="#aeb9c7" stroke-width="2.500" stroke-linecap="round"/><circle cx="47" cy="124" r="4" fill="#fff"/><circle cx="153" cy="124" r="4" fill="#fff"/>
+<path d="M100 48C62 46 42 70 42 106 58 94 82 84 100 60z" fill="#dbe1e9"/><path d="M100 48c38-2 58 22 58 58-16-12-40-22-58-46z" fill="#bcc7d3"/>
+<path d="M95 57Q66 64 50 90M98 63Q80 80 56 92M105 57q29 7 45 33M102 63q18 17 42 29" fill="none" stroke="#98a5b3" stroke-width="2.500" stroke-linecap="round"/><path d="M100 48v12" stroke="#98a5b3" stroke-width="2.500"/>
+<circle cx="47" cy="124" r="4" fill="#fff"/><g transform="translate(149 90)"><path d="M-14 11L14-9" stroke="#ffd34d" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-8" r="6.500" fill="#ff9db8"/><circle cx="7.6" cy="-2.5" r="6.500" fill="#ff9db8"/><circle cx="4.7" cy="6.5" r="6.500" fill="#ff9db8"/><circle cx="-4.7" cy="6.5" r="6.500" fill="#ff9db8"/><circle cx="-7.6" cy="-2.5" r="6.500" fill="#ff9db8"/><circle r="5" fill="#ffd34d"/></g>
 <g class="eyes"><path d="M62 104q10-11 20 0M118 104q10-11 20 0" fill="none" stroke="#33203a" stroke-width="4" stroke-linecap="round"/></g>
 <path d="M53 99l-4-3M53 105l-5 1M147 99l4-3M147 105l5 1" stroke="#c98a60" stroke-width="2.500" stroke-linecap="round"/>
 <ellipse cx="63" cy="119" rx="10" ry="6.500" fill="#ff9d93"/><ellipse cx="137" cy="119" rx="10" ry="6.500" fill="#ff9d93"/><path d="M97 109q4 4 7 0" fill="none" stroke="#c98a60" stroke-width="3" stroke-linecap="round"/>
@@ -432,7 +434,7 @@ function endLesson(){
   const n=G.steps.length,acc=Math.round(n/(n+G.miss)*100),spd=Math.round(n/((performance.now()-G.t0)/60000)),st=acc>=95?3:acc>=82?2:1,L=G.L;
   S.stars[L.id]=Math.max(S.stars[L.id]||0,st);const neu=award(n),bad=Object.entries(G.bad).sort((a,b)=>b[1]-a[1])[0];
   const list=LESSONS[S.lang],nx=list[list.indexOf(L)+1];G.over=true;sWin();mood(buddy,'party',0);$('#patient').className='well';
-  panel(`<div class="pt well"><div class="party">${animal(G.pi)}</div></div><p class="jua">${ga(PATIENTS[G.pi][0])} 다 나았어요! “고마워요!”</p>${stars(st)}<h2>${['잘하셨어요!','아주 좋아요!','최고예요!'][st-1]}</h2><p>정확도 ${acc}%, 1분에 ${spd}타</p><p>비타민 ${n}개를 모았어요</p>${neu}${bad?`<p>어려웠던 키: <b class="jua">${bad[0]===' '?'스페이스':esc(bad[0])}</b>, ${FNAME[KEYS[REV[S.lang][bad[0]].code].f][0]}</p>`:''}<div class="cta">${nx?`<button class="go" data-l="${nx.id}">다음: ${nx.n}</button>`:'<button class="go" data-r>비타민 받기</button>'}<button data-l="${L.id}">다시 하기</button></div>`);
+  panel(`<div class="heal"><div class="pt well"><div class="party">${animal(G.pi)}</div></div><div><p class="jua">${ga(PATIENTS[G.pi][0])} 다 나았어요! “고마워요!”</p>${stars(st)}<h2>${['잘하셨어요!','아주 좋아요!','최고예요!'][st-1]}</h2></div></div><p>정확도 ${acc}%, 1분에 ${spd}타, 비타민 ${n}개</p>${neu}${bad?`<p>어려웠던 키: <b class="jua">${bad[0]===' '?'스페이스':esc(bad[0])}</b>, ${FNAME[KEYS[REV[S.lang][bad[0]].code].f][0]}</p>`:''}<div class="cta">${nx?`<button class="go" data-l="${nx.id}">다음: ${nx.n}</button>`:'<button class="go" data-r>비타민 받기</button>'}<button data-l="${L.id}">다시 하기</button></div>`);
 }
 
 /* ---------- vitamin catch ---------- */
