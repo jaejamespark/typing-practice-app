@@ -64,7 +64,7 @@ Stored in the player's browser under the `localStorage` key `dalkong`. There is 
 
 ## Not verified / known limits
 
-- Safari has not been tested automatically (it needs Settings > Developer > Allow remote automation). Try one room by hand.
+- Safari was checked by hand by the owner (December 2026) and matched Chrome. Automatic Safari tests would need Settings > Developer > Allow remote automation.
 - How the sounds sound to a person, and typing with a real Korean input method on. The tests only imitate the latter.
 - Safari may erase a site's saved data after about a week of Safari use without a visit. Chrome or a backup code avoids losing progress.
 - On phones the patient's speech bubble covers part of the "할미 병동" sign.
