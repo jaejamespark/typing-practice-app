@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Dalkong typing moon</title>
-<meta name="claude:search" content="A beginner typing game for Korean (Hangul, 2-beolsik) and English. A smiling grandma in a headscarf hops across rice cakes as you type, with an original blue moon bunny called Dalkong, while animated hands over a colour-coded keyboard show which finger presses each key. Includes a hand position guide, step-by-step lessons, a falling rice cake game and outfits to unlock. Also: typing tutor, 타자 연습, touch typing practice.">
+<title>Grandma's typing yard</title>
+<meta name="claude:search" content="A beginner typing game for Korean (Hangul, 2-beolsik) and English. A smiling grandma in a headscarf and blue quilted vest hops across rice cakes as you type, through a sunny Korean yard with a hanok and persimmon tree. An original blue bunny called Dalkong tags along, and animated hands over a colour-coded keyboard show which finger presses each key. Includes a hand position guide, step-by-step lessons, a falling rice cake game and outfits to unlock. Also: typing tutor, 타자 연습, touch typing practice.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
 <style>
-:root{color-scheme:light;--sky:#8c2453;--sky2:#d9567a;--moon:#ffe698;--moon2:#f6cf6b;--ink:#3d1027;--paper:#fff9ec;--hot:#ff5b4a;
+:root{color-scheme:light;--sky:#7cc6f2;--sky2:#e2f4fb;--moon:#f8e4b4;--deep:#244c94;--quilt:#3a74cf;--ink:#1d2b52;--paper:#fff9ec;--hot:#ff8142;
 --f0:#ff9db0;--f1:#ffbe5c;--f2:#8fd694;--f3:#74c5f5;--f4:#d3bdf5}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.5 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--moon);color:var(--ink);font:17px/1.5 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
 h1,h2,h3,button,.jua{font-family:"Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400}
 h1,h2,h3,p{margin:0}
 [hidden]{display:none!important}
@@ -21,7 +21,7 @@ button:active{transform:translateY(4px);box-shadow:0 1px 0 #0003}
 button:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
 button.go{background:var(--hot);color:#2c0713;font-size:22px;padding:14px 26px}
 button.plain{background:#ffffff26;color:#fff;box-shadow:none}
-.seg{display:inline-flex;gap:4px;padding:4px;border-radius:18px;background:#0000002e}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:18px;background:var(--deep)}
 .seg button{background:none;color:#fff;box-shadow:none;min-height:44px;padding:8px 18px;border-radius:14px}
 .seg button[aria-pressed=true]{background:var(--moon);color:var(--ink)}
 
@@ -29,7 +29,7 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 #home{min-height:100%;background:linear-gradient(var(--sky),var(--sky2) 640px)}
 .hero{position:relative;height:min(660px,92vh);min-height:560px;overflow:hidden}
 .hero>svg.bg{position:absolute;inset:0;width:100%;height:100%}
-.heroText{position:relative;z-index:2;padding:clamp(20px,4vw,44px) max(5vw,16px);color:#fff;max-width:720px}
+.heroText{position:relative;z-index:2;padding:clamp(20px,4vw,44px) max(5vw,16px);color:var(--ink);max-width:720px}
 .heroText h1{font-size:clamp(36px,6vw,52px);line-height:1.05;margin:16px 0 8px}
 .heroText p{max-width:30em}
 .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
@@ -52,14 +52,14 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 #closet small{display:block;font:14px "Gowun Dodum",sans-serif}
 
 /* play */
-#play{min-height:100%;display:flex;flex-direction:column;background:var(--sky)}
+#play{min-height:100%;display:flex;flex-direction:column;background:var(--deep)}
 .bar{display:flex;align-items:center;gap:10px;padding:10px 16px;color:#fff;flex-wrap:wrap}
 .bar .jua{font-size:20px;flex:1}
 .bar button{min-height:44px;padding:8px 16px}
 #prog{height:8px;background:#0003}#prog i{display:block;height:100%;width:0;background:var(--moon);transition:width .25s}
 #stage{position:relative;flex:1;min-height:310px;overflow:hidden;background:linear-gradient(var(--sky),var(--sky2))}
-#stage::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff 1.5px,transparent 2px) 0 0/130px 90px,radial-gradient(circle,#ffd9e4 1px,transparent 1.6px) 50px 30px/90px 110px;opacity:.6}
-#floor{position:absolute;left:-10%;right:-10%;bottom:-60px;height:120px;border-radius:50% 50% 0 0/70% 70% 0 0;background:var(--moon);box-shadow:inset 0 10px 0 #fff3c4}
+#stage>svg.bg{position:absolute;inset:0;width:100%;height:100%}
+#floor{position:absolute;left:-10%;right:-10%;bottom:-60px;height:120px;border-radius:50% 50% 0 0/70% 70% 0 0;background:var(--moon);box-shadow:inset 0 10px 0 #fff6dc}
 #card{position:absolute;z-index:3;top:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);text-align:center;background:var(--paper);border-radius:24px;padding:8px 26px 10px;box-shadow:0 6px 0 #0002}
 #card .big{font:clamp(32px,5vw,46px)/1.15 "Jua","Apple SD Gothic Neo",sans-serif;white-space:pre-wrap}
 #card .big.long{font-size:clamp(24px,3.4vw,34px)}
@@ -89,9 +89,9 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 #hearts svg{width:26px;height:26px;vertical-align:middle}
 #tip{background:var(--ink);color:#fff;text-align:center;padding:8px 16px;font:20px/1.3 "Jua","Apple SD Gothic Neo",sans-serif}
 #tip i{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-3px;margin-right:8px}
-#kbWrap{background:var(--moon2);padding:12px 8px 0;display:flex;justify-content:center}
+#kbWrap{background:repeating-linear-gradient(45deg,#ffffff2b 0 2px,transparent 2px 44px),repeating-linear-gradient(-45deg,#ffffff2b 0 2px,transparent 2px 44px),var(--quilt);padding:12px 8px 0;display:flex;justify-content:center}
 #kb{width:min(100%,900px,max(560px,calc((100vh - 442px)*2.57)));height:auto;display:block;touch-action:manipulation}
-#kb .k rect{stroke:#3d102733;stroke-width:1.5;transition:fill .1s}
+#kb .k rect{stroke:#1d2b5233;stroke-width:1.5;transition:fill .1s}
 #kb .k,#kb .l{transition:transform .08s}
 #kb .k{cursor:pointer}
 #kb .down{transform:translateY(4px)}
@@ -99,7 +99,7 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 #kb .bad rect{fill:#ff4a3a}
 #kb text{font-family:"Jua","Apple SD Gothic Neo",sans-serif;text-anchor:middle;fill:var(--ink);pointer-events:none}
 #hands{pointer-events:none}
-#over{position:absolute;inset:0;z-index:5;background:#3d1027b8;display:grid;place-items:center;padding:12px}
+#over{position:absolute;inset:0;z-index:5;background:#1d2b52b8;display:grid;place-items:center;padding:12px}
 #over>div{background:var(--paper);border-radius:30px;padding:18px 28px;text-align:center;max-width:460px;max-height:100%;overflow:auto;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
 #over h2{font-size:32px;line-height:1.15}
 #over .st svg{width:44px;height:44px}
@@ -134,20 +134,36 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="house" viewBox="0 0 560 270" overflow="visible">
+<path d="M36 238h488l14 32H22z" fill="#b9b3a8"/><path d="M36 238h488l5 12H31z" fill="#d6d0c4"/>
+<path d="M60 96h440v132H60z" fill="#fff4dd"/><path d="M60 96h440v26Q280 100 60 122z" fill="#dcc7a0"/>
+<g fill="#8d5a38"><path d="M56 96h15v134H56zM196 96h15v134h-15zM349 96h15v134h-15zM489 96h15v134h-15z"/><path d="M40 222h480v18H40z" fill="#b47a4c"/><path d="M40 234h480v8H40z"/></g>
+<g fill="#fffdf4" stroke="#8d5a38" stroke-width="5"><path d="M222 126h55v92h-55zM283 126h55v92h-55zM96 134h76v56H96zM388 134h76v56h-76z"/></g>
+<path d="M240 126v92M258 126v92M301 126v92M319 126v92M222 156h55M222 188h55M283 156h55M283 188h55M121 134v56M147 134v56M96 162h76M413 134v56M439 134v56M388 162h76" stroke="#8d5a38" stroke-width="2.500"/>
+<path d="M-14 92Q62 78 112 14h336q50 64 126 78-12 22-34 18Q280 82 20 110q-22 4-34-18z" fill="#53627f"/><path d="M448 14q50 64 126 78-12 22-34 18-40-6-90-10Q440 60 400 14z" fill="#3f4c68"/>
+<path d="M150 18Q130 70 92 98M196 18Q186 66 160 94M242 18Q238 62 226 91M288 18v72M334 18q6 44 16 73M380 18q12 48 36 76" stroke="#7483a1" stroke-width="4" fill="none"/><path d="M100 8q180 12 360 0v14q-180 10-360 0z" fill="#3f4c68"/><path d="M12 109Q280 82 548 109" stroke="#c9b48c" stroke-width="5" fill="none"/></symbol>
+<symbol id="tree" viewBox="0 0 320 420" overflow="visible"><path d="M150 420q14-90-4-190l-54-60 14-10 46 44 4-90h16l0 96 60-50 10 12-58 70q-8 90 14 178z" fill="#84563a"/><path d="M176 236l66-64 6 8-58 70q-8 90 14 170h-22q10-90-6-184z" fill="#6a4230"/>
+<path d="M40 190C-20 180-4 100 46 100 40 40 110 10 150 40c40-40 120-10 116 50 60 10 60 90 6 100-30 30-80 24-100 0-30 30-100 30-132 0z" fill="#7dbb62"/><path d="M266 90c60 10 60 90 6 100-30 30-80 24-100 0 70 0 110-50 94-100z" fill="#5c9c4c"/><path d="M60 110q6-46 60-50M170 60q30-22 60 4" stroke="#a5d788" stroke-width="10" stroke-linecap="round" fill="none"/>
+<g fill="#ff8a3d"><circle cx="60" cy="150" r="13"/><path d="M53 140h14l-7 7z" fill="#3f7a3c"/><circle cx="108" cy="190" r="13"/><path d="M101 180h14l-7 7z" fill="#3f7a3c"/><circle cx="120" cy="110" r="13"/><path d="M113 100h14l-7 7z" fill="#3f7a3c"/><circle cx="170" cy="150" r="13"/><path d="M163 140h14l-7 7z" fill="#3f7a3c"/><circle cx="205" cy="96" r="13"/><path d="M198 86h14l-7 7z" fill="#3f7a3c"/><circle cx="232" cy="170" r="13"/><path d="M225 160h14l-7 7z" fill="#3f7a3c"/><circle cx="280" cy="140" r="13"/><path d="M273 130h14l-7 7z" fill="#3f7a3c"/></g></symbol>
+<symbol id="jar" viewBox="0 0 100 110" overflow="visible"><ellipse cx="52" cy="105" rx="46" ry="7" fill="#1d2b52" opacity=".16"/><path d="M26 24h48q24 22 18 48-4 24-18 32H26Q12 96 8 72 2 46 26 24z" fill="#9a5636"/><path d="M74 24q24 22 18 48-4 24-18 32H56q26-34 8-80z" fill="#733c27"/><path d="M22 42q-8 16-4 32" stroke="#cf8a62" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M12 60q40 12 80 0" stroke="#733c27" stroke-width="3" fill="none"/><path d="M20 18h60l-4 10H24z" fill="#733c27"/><path d="M26 10q24-10 48 0l6 10H20z" fill="#b06a45"/><circle cx="50" cy="5" r="6" fill="#9a5636"/></symbol>
+<symbol id="cloud" viewBox="0 0 160 60" overflow="visible"><path d="M24 56C-6 56-2 26 24 28 28 0 66-4 78 16c20-14 44 0 42 16 34-4 40 24 14 24z" fill="#fff"/></symbol>
+</defs></svg>
 <main id="home">
   <section class="hero">
     <svg class="bg" viewBox="0 0 1200 660" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <g fill="#ffd9e4"><circle cx="90" cy="70" r="3"/><circle cx="640" cy="60" r="4"/><circle cx="760" cy="190" r="3"/><circle cx="1130" cy="90" r="4"/><circle cx="560" cy="330" r="3"/><circle cx="1010" cy="250" r="3"/><circle cx="330" cy="30" r="2"/></g>
-      <g transform="translate(985 120)"><circle r="62" fill="#74c5f5"/><path d="M-52-34q30-10 42 8t-14 30-34 8zM6-60q34 4 48 32-22 10-34-4t-14-28zM8 22q22-10 36 4-8 24-28 30-14-18-8-34z" fill="#8fd694"/><path d="M20-59a62 62 0 0 1-38 118A72 72 0 0 0 20-59z" fill="#0b2a5a" opacity=".18"/></g>
-      <path d="M0 520Q300 400 640 470T1200 420V660H0z" fill="#b93a66"/>
-      <path d="M0 600Q340 470 720 520T1200 500V660H0z" fill="#ffe698"/><path d="M0 600Q340 470 720 520T1200 500v14Q960 510 720 536T0 616z" fill="#fff6d2"/>
-      <g fill="#f6cf6b"><ellipse cx="230" cy="600" rx="70" ry="16"/><ellipse cx="620" cy="590" rx="44" ry="11"/><ellipse cx="1090" cy="560" rx="52" ry="12"/></g>
-      <g transform="translate(330 462)"><ellipse cx="48" cy="100" rx="70" ry="12" fill="#d9a93f" opacity=".6"/><path d="M0 20h96l-14 40 12 38H2l12-38z" fill="#a8623a"/><path d="M60 20h36l-14 40 12 38H62z" fill="#7d4227"/><ellipse cx="48" cy="20" rx="48" ry="13" fill="#d08a58"/><ellipse cx="48" cy="19" rx="36" ry="9" fill="#fff"/></g>
+      <use href="#cloud" x="560" y="60" width="170" height="64"/><use href="#cloud" x="960" y="30" width="130" height="50"/><use href="#cloud" x="760" y="150" width="110" height="42"/>
+      <path d="M0 470Q180 360 400 430T820 400T1200 420V660H0z" fill="#b7dcb4"/><path d="M0 520Q260 440 560 490T1200 480V660H0z" fill="#93c78c"/>
+      <use href="#house" x="500" y="262" width="520" height="251"/><use href="#tree" x="960" y="150" width="290" height="380"/>
+      <path d="M0 540Q340 486 720 506T1200 510V660H0z" fill="#f8e4b4"/><path d="M0 540Q340 486 720 506T1200 510v10Q960 520 720 518T0 554z" fill="#fff6dc"/>
+      <g fill="#ecd096"><ellipse cx="230" cy="624" rx="60" ry="10"/><ellipse cx="480" cy="560" rx="36" ry="7"/><ellipse cx="1110" cy="610" rx="50" ry="9"/></g>
+      <use href="#jar" x="40" y="452" width="92" height="101"/><use href="#jar" x="122" y="476" width="78" height="86"/><use href="#jar" x="190" y="496" width="60" height="66"/>
+      <g transform="translate(300 478)"><ellipse cx="48" cy="100" rx="70" ry="12" fill="#d9a93f" opacity=".6"/><path d="M0 20h96l-14 40 12 38H2l12-38z" fill="#a8623a"/><path d="M60 20h36l-14 40 12 38H62z" fill="#7d4227"/><ellipse cx="48" cy="20" rx="48" ry="13" fill="#d08a58"/><ellipse cx="48" cy="19" rx="36" ry="9" fill="#fff"/></g>
     </svg>
     <div class="heroText">
       <div class="seg" role="group" aria-label="Language to practise"><button id="lko">한국어 Korean</button><button id="len">영어 English</button></div>
-      <h1>Dalkong typing moon</h1>
-      <p>Grandma (할머니) hops one rice cake for every key you type, and Dalkong (달콩) the moon bunny tags along. Coloured hands show you which finger to use.</p>
+      <h1>Grandma's typing yard</h1>
+      <p>Grandma (할머니) hops one rice cake for every key you type, and Dalkong (달콩) the bunny tags along. Coloured hands show you which finger to use.</p>
       <div class="cta"><button class="go" id="start"></button><button id="bGuide">Where do my fingers go?</button><button id="bRain">Play rice cake rain</button></div>
     </div>
     <div id="cast"><div id="say" class="jua" aria-live="polite"></div><div id="heroDog"></div><div id="heroGran"></div><div id="heroBunny"></div></div>
@@ -156,7 +172,7 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
     <h2>Lessons</h2><p>Go in order, or jump in anywhere.</p>
     <div id="path"></div>
     <h2>Who hops?</h2><p>The other one follows and cheers.</p>
-    <div class="seg" role="group" aria-label="Who hops" style="background:#3d102799;margin-top:12px"><button data-hero="gran">Grandma</button><button data-hero="bun">Dalkong</button></div>
+    <div class="seg" role="group" aria-label="Who hops" style="background:#1d2b5299;margin-top:12px"><button data-hero="gran">Grandma</button><button data-hero="bun">Dalkong</button></div>
     <h2>Closet</h2><p id="purse"></p>
     <div id="closet"></div>
   </div></section>
@@ -165,7 +181,7 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 <main id="play" hidden>
   <div class="bar"><button class="plain" id="back">Home</button><span class="jua" id="ttl"></span><span id="hearts"></span><span class="jua" id="score" style="flex:none"></span><button class="plain" id="snd"></button></div>
   <div id="prog"><i></i></div>
-  <div id="stage"><div id="floor"></div><div id="track"></div><div id="drops"></div><div id="pal"></div><div id="buddy"></div>
+  <div id="stage"><svg class="bg" viewBox="0 0 1200 310" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#cloud" x="90" y="40" width="150" height="56"/><use href="#cloud" x="330" y="96" width="90" height="34"/><use href="#cloud" x="860" y="36" width="120" height="45"/><path d="M0 230Q200 170 460 216T900 200T1200 216V310H0z" fill="#b7dcb4"/><path d="M0 262Q300 220 640 250T1200 240V310H0z" fill="#93c78c"/><use href="#house" x="640" y="122" width="330" height="159"/><use href="#tree" x="1010" y="40" width="190" height="249"/><use href="#jar" x="30" y="226" width="56" height="62"/><use href="#jar" x="84" y="240" width="46" height="51"/></svg><div id="floor"></div><div id="track"></div><div id="drops"></div><div id="pal"></div><div id="buddy"></div>
     <div id="card"><div class="big"></div><div id="made"></div><div class="sub"></div><div class="cta" id="gnav" style="justify-content:center;margin:8px 0" hidden><button id="gprev">Back</button><button id="gnext" class="go" style="font-size:18px">Next</button></div></div>
     <div id="over" hidden></div></div>
   <div id="tip" aria-live="polite"></div>
@@ -216,13 +232,13 @@ const LESSONS={ko:[
  {id:'k1',n:'Left home keys',keys:'ㅁㄴㅇㄹ'},{id:'k2',n:'Right home keys',keys:'ㅓㅏㅣ'},{id:'k3',n:'Reach to the middle',keys:'ㅎㅗ'},
  {id:'k4',n:'First words',words:W('나=me,너=you,아이=child,오리=duck,머리=head,하나=one,나라=country,이마=forehead,어머니=mother,호랑이=tiger')},
  {id:'k5',n:'Left top row',keys:'ㅂㅈㄷㄱㅅ'},{id:'k6',n:'Right top row',keys:'ㅛㅕㅑㅐㅔ'},{id:'k7',n:'Left bottom row',keys:'ㅋㅌㅊㅍ'},{id:'k8',n:'Bottom row vowels',keys:'ㅠㅜㅡ'},
- {id:'k9',n:'Shift twins',keys:'ㅃㅉㄸㄲㅆㅒㅖ'},{id:'k10',n:'Moon words',words:WORDS.ko},
- {id:'k11',n:'Little sentences',words:W('안녕 토끼야=Hi bunny,달이 밝아요=The moon is bright,떡이 맛있어요=The rice cake is yummy,오늘도 힘내요=Keep it up today,같이 놀아요=Let us play together'),all:1}],
+ {id:'k9',n:'Shift twins',keys:'ㅃㅉㄸㄲㅆㅒㅖ'},{id:'k10',n:'Grandma\'s words',words:WORDS.ko},
+ {id:'k11',n:'Little sentences',words:W('할머니 최고예요=Grandma is the best,안녕 토끼야=Hi bunny,달이 밝아요=The moon is bright,떡이 맛있어요=The rice cake is yummy,오늘도 힘내요=Keep it up today,같이 놀아요=Let us play together'),all:1}],
 en:[
  {id:'e1',n:'Left home keys',keys:'asdf'},{id:'e2',n:'Right home keys',keys:'jkl;'},{id:'e3',n:'Reach to the middle',keys:'gh'},
  {id:'e4',n:'First words',words:W('sad=슬픈,ask=묻다,hall=복도,glass=유리,flag=깃발,salad=샐러드,half=절반,dad=아빠,gas=가스,flash=번쩍임')},
  {id:'e5',n:'Left top row',keys:'qwert'},{id:'e6',n:'Right top row',keys:'yuiop'},{id:'e7',n:'Left bottom row',keys:'zxcvb'},{id:'e8',n:'Right bottom row',keys:'nm,.'},
- {id:'e9',n:'Moon words',words:WORDS.en},{id:'e10',n:'Shift for capitals',keys:'AJSKDLFGH'},
+ {id:'e9',n:'Grandma\'s words',words:WORDS.en},{id:'e10',n:'Shift for capitals',keys:'AJSKDLFGH'},
  {id:'e11',n:'Little sentences',words:W('Hello bunny.=안녕 토끼야,The moon is big.=달이 커요,I love rice cake.=떡이 좋아요,Jump up high.=높이 뛰어요,See you soon.=곧 만나요'),all:1}]};
 const TTEOK=[['#fff','#f0dcd3'],['#ffc2d1','#f093a9'],['#c9efc0','#96cf8b'],['#ffdf8e','#efb84c'],['#dccbfa','#b79ce6']];
 const paint=i=>`--c:${TTEOK[i%5][0]};--c2:${TTEOK[i%5][1]}`;
@@ -246,9 +262,9 @@ const WEAR={none:['Nothing extra',0,''],
  ribbon:['Red ribbon',60,'<g transform="translate(100 48)"><path d="M0 0L-34-18q-8 18 0 36zM0 0l34-18q8 18 0 36z" fill="#ff5b4a"/><path d="M0 0l34 18q4-9 3-18z" fill="#c93226"/><circle r="9" fill="#ff8a7a"/></g>'],
  specs:['Star glasses',150,'<g fill="none" stroke="#ff5b4a" stroke-width="6" stroke-linejoin="round"><path id="sg" d="M70 78l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1z"/><path d="M130 78l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1zM89 95h22"/></g>'],
  gat:['Scholar hat (갓)',300,'<g><ellipse cx="100" cy="50" rx="70" ry="13" fill="#2a1c26"/><path d="M72 48l5-42h46l5 42q-28 10-56 0z" fill="#42303c"/><path d="M108 6h15l5 42q-8 4-18 5z" fill="#2a1c26"/><path d="M73 40q27 9 54 0" stroke="#ff5b4a" stroke-width="5" fill="none"/></g>'],
- crown:['Moon crown',500,'<g><path d="M66 52l-6-38 22 16 18-26 18 26 22-16-6 38q-34 10-68 0z" fill="#ffd34d"/><path d="M100 4l18 26 22-16-6 38q-14 5-30 5z" fill="#eda92c"/><circle cx="100" cy="42" r="7" fill="#ff5b4a"/></g>']};
-const bunny=()=>`<svg class="bun" viewBox="0 0 200 220" aria-label="Dalkong the blue moon bunny" role="img">
-<ellipse cx="100" cy="213" rx="62" ry="8" fill="#3d1027" opacity=".18"/>
+ crown:['Golden crown',500,'<g><path d="M66 52l-6-38 22 16 18-26 18 26 22-16-6 38q-34 10-68 0z" fill="#ffd34d"/><path d="M100 4l18 26 22-16-6 38q-14 5-30 5z" fill="#eda92c"/><circle cx="100" cy="42" r="7" fill="#ff5b4a"/></g>']};
+const bunny=()=>`<svg class="bun" viewBox="0 0 200 220" aria-label="Dalkong the blue bunny" role="img">
+<ellipse cx="100" cy="213" rx="62" ry="8" fill="#1d2b52" opacity=".18"/>
 <g class="body">
 <circle cx="158" cy="176" r="15" fill="#e8f6fd"/>
 <path d="M52 150q-12 58 14 60h68q26-2 14-60z" fill="#7fbfe6"/>
@@ -266,7 +282,7 @@ const bunny=()=>`<svg class="bun" viewBox="0 0 200 220" aria-label="Dalkong the 
 <g fill="none" stroke="#33203a" stroke-width="3.5" stroke-linecap="round"><path class="smile" d="M88 121q6 8 12 0 6 8 12 0"/><path class="sad" d="M90 129q10-10 20 0"/></g><path class="joy" d="M87 121h26q-2 17-13 17t-13-17z" fill="#b52e4c"/>
 ${(WEAR[S.wear]||WEAR.none)[2]}</g></svg>`;
 const gran=()=>`<svg class="bun" viewBox="0 0 200 220" aria-label="Grandma in a white headscarf and blue vest" role="img">
-<ellipse cx="100" cy="213" rx="58" ry="8" fill="#3d1027" opacity=".18"/>
+<ellipse cx="100" cy="213" rx="58" ry="8" fill="#1d2b52" opacity=".18"/>
 <g class="body">
 <path d="M66 182h68l3 24H104l-4-10-4 10H63z" fill="#dcc49c"/><path d="M116 182h18l3 24h-16z" fill="#c5a97c"/>
 <path d="M58 212q-2-13 16-13 20 0 20 13zM106 212q0-13 20-13 18 0 16 13z" fill="#33293a"/>
@@ -288,7 +304,7 @@ const gran=()=>`<svg class="bun" viewBox="0 0 200 220" aria-label="Grandma in a 
 <path class="sad" d="M90 132q10-10 20 0" fill="none" stroke="#33203a" stroke-width="4" stroke-linecap="round"/>
 <g class="joy"><path d="M78 118h44q-3 27-22 27t-22-27z" fill="#a32b45"/><path d="M85 118h12v9H85zM103 118h12v9h-12z" fill="#fff"/><ellipse cx="100" cy="139" rx="10" ry="5" fill="#ff8a94"/></g>
 ${(WEAR[S.wear]||WEAR.none)[2]}</g></svg>`;
-const dog=()=>`<svg class="bun" viewBox="0 0 120 130" aria-label="A fluffy white puppy" role="img"><ellipse cx="60" cy="125" rx="40" ry="5" fill="#3d1027" opacity=".18"/><g class="wag"><path d="M88 104q24-4 20-32-20 2-24 24z" fill="#fff"/></g>
+const dog=()=>`<svg class="bun" viewBox="0 0 120 130" aria-label="A fluffy white puppy" role="img"><ellipse cx="60" cy="125" rx="40" ry="5" fill="#1d2b52" opacity=".18"/><g class="wag"><path d="M88 104q24-4 20-32-20 2-24 24z" fill="#fff"/></g>
 <path d="M34 72h52q12 52-4 52H38q-16 0-4-52z" fill="#fff"/><path d="M72 72h14q12 52-4 52H70z" fill="#e8dfe4"/><path d="M34 74h52l3 24q-29 9-58 0z" fill="#ff5b4a"/><path d="M74 74h12l3 24q-8 3-14 3z" fill="#d23f30"/>
 <path d="M60 12c12-8 24 0 26 8 12 6 12 22 6 32-2 18-18 26-32 26S30 70 28 52c-6-10-6-26 6-32 2-8 14-16 26-8z" fill="#fff"/><path d="M30 24Q10 30 14 58q8 12 18 2zM90 24q20 6 16 34-8 12-18 2z" fill="#eadfd6"/>
 <circle cx="46" cy="44" r="5" fill="#33203a"/><circle cx="74" cy="44" r="5" fill="#33203a"/><path d="M53 52h14l-7 8z" fill="#33203a"/><path d="M52 62h16q-1 12-8 12t-8-12z" fill="#ff8a94"/></svg>`;
@@ -311,10 +327,10 @@ function drawKb(){
     if(k.name)return`<g class="l" data-c="${c}"><text x="${k.x}" y="${k.y+6}" font-size="17">Shift</text></g>`;
     const main=S.lang==='ko'?k.ko[0]:/[a-z]/.test(k.en[0])?k.en[1]:k.en[0],twin=S.lang==='ko'&&k.ko[1]&&/[ㄱ-ㅣ]/.test(k.ko[1])?k.ko[1]:'';
     const small=S.lang==='ko'&&/^Key/.test(c)?k.en[1]:'';
-    return`<g class="l" data-c="${c}"><text x="${k.x}" y="${k.y+9}" font-size="27">${main}</text>${twin?`<text x="${k.x+17}" y="${k.y-11}" font-size="14">${twin}</text>`:''}${small?`<text x="${k.x-17}" y="${k.y-12}" font-size="12" opacity=".7">${small}</text>`:''}${/Key[FJ]$/.test(c)?`<rect x="${k.x-10}" y="${k.y+18}" width="20" height="4" rx="2" fill="#3d1027"/>`:''}</g>`};
+    return`<g class="l" data-c="${c}"><text x="${k.x}" y="${k.y+9}" font-size="27">${main}</text>${twin?`<text x="${k.x+17}" y="${k.y-11}" font-size="14">${twin}</text>`:''}${small?`<text x="${k.x-17}" y="${k.y-12}" font-size="12" opacity=".7">${small}</text>`:''}${/Key[FJ]$/.test(c)?`<rect x="${k.x-10}" y="${k.y+18}" width="20" height="4" rx="2" fill="#1d2b52"/>`:''}</g>`};
   const E=Object.entries(KEYS),blank=[[45,32,90],[52,94,105],[832,94,135],[855,32,90],[112,218,225],[750,218,300]];
   kb.innerHTML=blank.map(([x,y,w])=>`<rect x="${x-w/2+3}" y="${y-28}" width="${w-6}" height="56" rx="13" fill="#fff6dc"/>`).join('')+E.map(e=>box(...e)).join('')+
-   `<g id="hands">${[0,1].map(h=>`<path class="palm" d="${h?'M494 350q-14-50 2-76 60-26 134-4 26 34 14 80z':'M316 350q14-50-2-76-60-26-134-4-26 34-14 80z'}" fill="#ffe3d0" opacity=".9"/>`).join('')}${HOME.map((_,i)=>`<g class="fg"><line stroke="#3d1027" stroke-width="42"/><line style="stroke:var(${FCOL[i]})" stroke-width="36"/><circle r="11" fill="#fff" opacity=".65"/></g>`).join('')}</g>`+E.map(e=>lab(...e)).join('');
+   `<g id="hands">${[0,1].map(h=>`<path class="palm" d="${h?'M494 350q-14-50 2-76 60-26 134-4 26 34 14 80z':'M316 350q14-50-2-76-60-26-134-4-26 34-14 80z'}" fill="#ffe3d0" opacity=".9"/>`).join('')}${HOME.map((_,i)=>`<g class="fg"><line stroke="#1d2b52" stroke-width="42"/><line style="stroke:var(${FCOL[i]})" stroke-width="36"/><circle r="11" fill="#fff" opacity=".65"/></g>`).join('')}</g>`+E.map(e=>lab(...e)).join('');
   kb.querySelectorAll('.fg line').forEach(l=>l.setAttribute('stroke-linecap','round'));
 }
 function moveHands(){
@@ -340,7 +356,7 @@ function flash(code,cls,ms=130){kEl(code).forEach(e=>{e.classList.add(cls);setTi
 let mode='',G=null,hintT,panelAt=0;
 const card=$('#card'),big=card.querySelector('.big'),sub=card.querySelector('.sub'),made=$('#made'),track=$('#track'),drops=$('#drops'),over=$('#over');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const star=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.200 4.800 1.500 7L12 17.600 5.700 21.200l1.500-7L2 9.400l7-.8z" fill="${on?'#ff9f1c':'none'}" stroke="#3d1027" stroke-width="1.600" stroke-linejoin="round"/></svg>`;
+const star=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.200 4.800 1.500 7L12 17.600 5.700 21.200l1.500-7L2 9.400l7-.8z" fill="${on?'#ff9f1c':'none'}" stroke="#1d2b52" stroke-width="1.600" stroke-linejoin="round"/></svg>`;
 const stars=n=>`<span class="st" role="img" aria-label="${n} of 3 stars">${[1,2,3].map(i=>star(i<=n)).join('')}</span>`;
 function open(m,title){mode=m;G=null;$('#home').hidden=true;$('#play').hidden=false;$('#play').className=m;$('#ttl').textContent=title;$('#hearts').innerHTML='';$('#score').textContent='';
   over.hidden=true;track.innerHTML=drops.innerHTML='';track.hidden=m!=='lesson';card.hidden=m==='rain';$('#gnav').hidden=m!=='guide';made.hidden=m==='guide';$('#prog i').style.width='0';
@@ -387,7 +403,7 @@ function endLesson(){
 const SPD={slow:15,normal:10.5,fast:7};
 function rainMenu(){
   open('rain','Rice cake rain');mode='menu';
-  const seg=(key,opts)=>`<div class="seg" style="background:#3d102799;margin-top:10px">${opts.map(([v,t])=>`<button data-set="${key}:${v}" aria-pressed="${S[key]===v}">${t}</button>`).join('')}</div>`;
+  const seg=(key,opts)=>`<div class="seg" style="background:#1d2b5299;margin-top:10px">${opts.map(([v,t])=>`<button data-set="${key}:${v}" aria-pressed="${S[key]===v}">${t}</button>`).join('')}</div>`;
   panel(`<h2>Rice cake rain</h2><p>Type what is on a rice cake and ${who()} catches it. Three can fall before the game ends.</p>${seg('kind',[['letters','Letters'],['words','Words']])}<br>${seg('speed',[['slow','Slow'],['normal','Normal'],['fast','Fast']])}<div class="cta"><button class="go" data-r2>Start</button></div>`);
 }
 function startRain(){
