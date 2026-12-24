@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>할미의 병동 라운딩</title>
-<meta name="claude:search" content="A beginner typing game with a Korean interface for Hangul (2-beolsik) and English. A smiling nurse grandma does her ward rounds with a blue bunny, hopping along vitamins, one per key, so the animal patient in each room can go home. Animated hands over a colour-coded keyboard show which finger presses each key. Includes a hand position guide, step-by-step lessons, a falling vitamin game and outfits to unlock. Also: typing tutor, 한글 타자 연습, touch typing practice.">
+<meta name="claude:search" content="A beginner typing game with a Korean interface for Hangul (2-beolsik) and English. A smiling nurse grandma does her ward rounds with a blue bunny, hopping along pill capsules, one per key, so the animal patient in each room can go home. Animated hands over a colour-coded keyboard show which finger presses each key. Includes a hand position guide, step-by-step lessons, a falling pill game and outfits to unlock. Also: typing tutor, 한글 타자 연습, touch typing practice.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
 <style>
@@ -172,7 +172,7 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
       <div class="seg" role="group" aria-label="연습할 언어"><button id="lko">한국어</button><button id="len">영어</button></div>
       <h1>할미의 병동 라운딩</h1>
       <p>글자를 치면 간호사 할미가 병실을 돌며 아픈 친구를 돌봐요. 어느 손가락을 쓰는지 색깔 손이 알려 드려요.</p>
-      <div class="cta"><button class="go" id="start"></button><button id="bGuide">손가락 자리 배우기</button><button id="bRain">비타민 받기</button></div>
+      <div class="cta"><button class="go" id="start"></button><button id="bGuide">손가락 자리 배우기</button><button id="bRain">알약 받기</button></div>
     </div>
     <div id="cast"><div id="say" class="jua" aria-live="polite"></div><div id="heroDog"></div><div id="heroGran"></div><div id="heroBunny"></div></div>
   </section>
@@ -234,8 +234,8 @@ const stepsOf=(text,lang)=>[...text].flatMap((c,ci)=>keysOf(c).map((ch,ki)=>({ch
 /* ---------- lessons ---------- */
 const W=s=>s.split(',').map(p=>p.split('='));
 const WORDS={
- ko:W('건강=health,병동=hospital ward,병실=patient room,라운딩=ward rounds,침대=bed,병원=hospital,약국=pharmacy,비타민=vitamin,체온계=thermometer,의사=doctor,환자=patient,감기=cold,붕대=bandage,마스크=mask,혈압=blood pressure,구급차=ambulance,운동=exercise,휴식=rest,퇴원=going home from hospital,토끼=rabbit,나무=tree,하늘=sky,사랑=love,친구=friend,고양이=cat,우유=milk,사과=apple,구름=cloud,노래=song,가족=family,행복=happiness,꽃=flower,할미=grandma,조끼=vest'),
- en:W('doctor=의사,mask=마스크,medicine=약,patient=환자,bunny=토끼,star=별,vitamin=비타민,milk=우유,happy=행복한,jump=점프,cloud=구름,tree=나무,love=사랑,friend=친구,apple=사과,cat=고양이,music=음악,sleep=잠,school=학교,flower=꽃,summer=여름,book=책,bread=빵,water=물,smile=미소,river=강,snow=눈,quick=빠른,zebra=얼룩말,box=상자,sky=하늘,nurse=간호사,health=건강')};
+ ko:W('건강=health,병동=hospital ward,병실=patient room,라운딩=ward rounds,침대=bed,병원=hospital,약국=pharmacy,알약=pill,체온계=thermometer,의사=doctor,환자=patient,감기=cold,붕대=bandage,마스크=mask,혈압=blood pressure,구급차=ambulance,운동=exercise,휴식=rest,퇴원=going home from hospital,토끼=rabbit,나무=tree,하늘=sky,사랑=love,친구=friend,고양이=cat,우유=milk,사과=apple,구름=cloud,노래=song,가족=family,행복=happiness,꽃=flower,할미=grandma,조끼=vest'),
+ en:W('doctor=의사,mask=마스크,medicine=약,patient=환자,bunny=토끼,star=별,pill=알약,milk=우유,happy=행복한,jump=점프,cloud=구름,tree=나무,love=사랑,friend=친구,apple=사과,cat=고양이,music=음악,sleep=잠,school=학교,flower=꽃,summer=여름,book=책,bread=빵,water=물,smile=미소,river=강,snow=눈,quick=빠른,zebra=얼룩말,box=상자,sky=하늘,nurse=간호사,health=건강')};
 const FAV={
  ko:W('두바이 초콜릿=Dubai chocolate,머랭빵=meringue bread,빙수=shaved ice dessert,소금빵=salt bread,딸기=strawberry,치킨=fried chicken,하리보=Haribo gummies,오렌지 주스=orange juice,영화 보기=watching movies,미국 여행=trip to America,영탁=Young Tak,콘서트=concert,미술관=art museum,강아지=puppy,간호사=nurse,청진기=stethoscope,반창고=sticking plaster'),
  en:W('chocolate=초콜릿,meringue=머랭,salt bread=소금빵,strawberry=딸기,chicken=치킨,gummies=젤리,orange juice=오렌지 주스,movie=영화,trip to America=미국 여행,concert=콘서트,museum=미술관,puppy=강아지,nurse=간호사')};
@@ -446,7 +446,7 @@ function endLesson(){
   const n=G.steps.length,acc=Math.round(n/(n+G.miss)*100),spd=Math.round(n/(Math.max(1,G.act)/60000)),st=acc>=95?3:acc>=82?2:1,L=G.L;
   S.stars[L.id]=Math.max(S.stars[L.id]||0,st);const neu=award(n),bad=Object.entries(G.bad).sort((a,b)=>b[1]-a[1])[0];
   const list=LESSONS[S.lang],nx=list[list.indexOf(L)+1];G.over=true;sWin();mood(buddy,'party',0);$('#patient').className='well';
-  panel(`<div class="heal"><div class="pt well"><div class="party">${animal(G.pi)}</div></div><div><p class="jua">${ga(PATIENTS[G.pi][0])} 퇴원해요! “고마워요!”</p>${stars(st)}<h2>${['잘하셨어요!','아주 좋아요!','최고예요!'][st-1]}</h2></div></div><p>정확도 ${acc}%, 1분에 ${spd}타, 비타민 ${n}개</p>${neu}${bad?`<p>어려웠던 키: <b class="jua">${bad[0]===' '?'스페이스':esc(bad[0])}</b>, ${FNAME[KEYS[REV[S.lang][bad[0]].code].f][0]}</p>`:''}<div class="cta">${nx?`<button class="go" data-l="${nx.id}">${list.indexOf(nx)+1}호실로 가기</button>`:'<button class="go" data-r>비타민 받기</button>'}<button data-l="${L.id}">다시 하기</button></div>`);
+  panel(`<div class="heal"><div class="pt well"><div class="party">${animal(G.pi)}</div></div><div><p class="jua">${ga(PATIENTS[G.pi][0])} 퇴원해요! “고마워요!”</p>${stars(st)}<h2>${['잘하셨어요!','아주 좋아요!','최고예요!'][st-1]}</h2></div></div><p>정확도 ${acc}%, 1분에 ${spd}타, 알약 ${n}개</p>${neu}${bad?`<p>어려웠던 키: <b class="jua">${bad[0]===' '?'스페이스':esc(bad[0])}</b>, ${FNAME[KEYS[REV[S.lang][bad[0]].code].f][0]}</p>`:''}<div class="cta">${nx?`<button class="go" data-l="${nx.id}">${list.indexOf(nx)+1}호실로 가기</button>`:'<button class="go" data-r>알약 받기</button>'}<button data-l="${L.id}">다시 하기</button></div>`);
 }
 
 /* ---------- vitamin catch ---------- */
@@ -456,12 +456,12 @@ function give(){if(G.got>=G.need)return;G.got++;dose();if(G.got<G.need)return;
   G.home++;const g=G,el=$('#patient');el.className='well';mood(el,'party',1500);chime();setTimeout(()=>{if(G===g&&!g.over)admit()},1700)}
 const SPD={slow:15,normal:10.5,fast:7};
 function rainMenu(){
-  open('rain','비타민 받기');mode='menu';
+  open('rain','알약 받기');mode='menu';
   const seg=(key,opts)=>`<div class="seg" style="background:var(--deep);margin-top:10px">${opts.map(([v,t])=>`<button data-set="${key}:${v}" aria-pressed="${S[key]===v}">${t}</button>`).join('')}</div>`;
-  panel(`<h2>비타민 받기</h2><p>비타민에 적힌 글자를 치면 ${ga(who())} 받아서 아픈 친구에게 줘요. 세 개를 놓치면 끝나요.</p>${seg('kind',[['letters','글자'],['words','낱말']])}<br>${seg('speed',[['slow','천천히'],['normal','보통'],['fast','빠르게']])}<div class="cta"><button class="go" data-r2>시작</button></div>`);
+  panel(`<h2>알약 받기</h2><p>알약에 적힌 글자를 치면 ${ga(who())} 받아서 아픈 친구에게 줘요. 세 개를 놓치면 끝나요.</p>${seg('kind',[['letters','글자'],['words','낱말']])}<br>${seg('speed',[['slow','천천히'],['normal','보통'],['fast','빠르게']])}<div class="cta"><button class="go" data-r2>시작</button></div>`);
 }
 function startRain(){
-  open('rain','비타민 받기');
+  open('rain','알약 받기');
   const seen=LESSONS[S.lang].filter((l,i)=>l.keys&&(i<2||S.stars[l.id])).flatMap(l=>[...l.keys]);
   G={pool:S.kind==='words'?[...WORDS[S.lang],...FAV[S.lang]].map(w=>w[0]):seen,items:[],lives:3,score:0,combo:0,next:0,last:performance.now(),lock:null,n:0,home:0,need:S.kind==='words'?4:8};hearts();admit();$('#score').textContent='0';
 }
@@ -490,9 +490,9 @@ function rainKey(match,code){
 }
 function endRain(){
   G.over=true;const k=[S.lang,S.kind,S.speed].join('-'),old=S.best[k]||0,rec=G.score>old;if(rec)S.best[k]=G.score;const neu=award(G.score*(S.kind==='words'?3:1));
-  sWin();mood(buddy,'party',0);panel(`<h2>${rec?'새 기록이에요!':'수고하셨어요!'}</h2><p>${ga(who())} 비타민 <b class="jua">${G.score}</b>개를 받았어요. 최고 기록은 ${Math.max(old,G.score)}개예요.</p>${G.home?`<p>친구 ${G.home}명이 퇴원했어요!</p>`:''}${neu}<div class="cta"><button class="go" data-r2>한 번 더</button><button data-r>빠르기 바꾸기</button></div>`);
+  sWin();mood(buddy,'party',0);panel(`<h2>${rec?'새 기록이에요!':'수고하셨어요!'}</h2><p>${ga(who())} 알약 <b class="jua">${G.score}</b>개를 받았어요. 최고 기록은 ${Math.max(old,G.score)}개예요.</p>${G.home?`<p>친구 ${G.home}명이 퇴원했어요!</p>`:''}${neu}<div class="cta"><button class="go" data-r2>한 번 더</button><button data-r>빠르기 바꾸기</button></div>`);
 }
-function pause(on){if(mode!=='rain'||!G||G.over||!!G.pause===on)return;G.pause=on;if(on){G.key=null;panel('<h2>잠깐 쉬어요</h2><p>비타민이 기다리고 있을게요.</p><div class="cta"><button class="go" data-p>계속하기</button></div>')}else{over.hidden=true;G.last=performance.now()}}
+function pause(on){if(mode!=='rain'||!G||G.over||!!G.pause===on)return;G.pause=on;if(on){G.key=null;panel('<h2>잠깐 쉬어요</h2><p>알약이 기다리고 있을게요.</p><div class="cta"><button class="go" data-p>계속하기</button></div>')}else{over.hidden=true;G.last=performance.now()}}
 
 /* ---------- finger guide ---------- */
 const bump=()=>S.lang==='ko'?'ㄹ(F)과 ㅓ(J)':'F와 J';
@@ -549,8 +549,8 @@ function home(){
   $('#start').textContent=nx===list[0]?'라운딩 시작':`${list.indexOf(nx)+1}호실: ${nx.n}`;$('#start').onclick=()=>startLesson(nx.id);
   $('#path').innerHTML=list.map((l,i)=>`<button data-l="${l.id}" class="${l===nx?'next':''}" style="${paint(i)}"><i class="rm">${i+1}호실</i><b>${l.n}</b><span>${l.keys?[...l.keys].join(' '):l.words.slice(0,l.all?1:3).map(w=>w[0]).join(', ')}</span><span>${S.stars[l.id]?'퇴원했어요!':PATIENTS[i][1]}</span>${stars(S.stars[l.id]||0)}<div class="pt ${S.stars[l.id]?'well':''}">${animal(i)}</div></button>`).join('');
   const hn=list.filter(l=>S.stars[l.id]).length;$('#healed').textContent=hn?`지금까지 ${hn}명이 퇴원했어요.`:'';
-  $('#purse').textContent=`지금까지 비타민 ${S.cakes}개를 모았어요. 글자를 하나 칠 때마다 하나씩 생겨요.`;
-  $('#closet').innerHTML=Object.entries(WEAR).map(([k,[n,c]])=>`<button data-w="${k}" aria-pressed="${S.wear===k}" ${S.cakes<c?'disabled':''}>${n}<small>${S.cakes<c?`비타민 ${c}개 모으면`:S.wear===k?'입고 있어요':'입어 보기'}</small></button>`).join('');
+  $('#purse').textContent=`지금까지 알약 ${S.cakes}개를 모았어요. 글자를 하나 칠 때마다 하나씩 생겨요.`;
+  $('#closet').innerHTML=Object.entries(WEAR).map(([k,[n,c]])=>`<button data-w="${k}" aria-pressed="${S.wear===k}" ${S.cakes<c?'disabled':''}>${n}<small>${S.cakes<c?`알약 ${c}개 모으면`:S.wear===k?'입고 있어요':'입어 보기'}</small></button>`).join('');
 }
 $('#path').onclick=e=>{const b=e.target.closest('button');if(b)startLesson(b.dataset.l)};
 $('#closet').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.wear=b.dataset.w;save();home();cheer()};
