@@ -40,6 +40,8 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 .ground>div{max-width:1240px;margin:auto}
 .ground h2{font-size:32px;line-height:1.1;margin:28px 0 4px}
 #path{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;margin-top:18px}
+#bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:16px}#bk>div{background:var(--paper);border-radius:22px;padding:18px;display:grid;gap:12px;justify-items:start}
+#bk label{font-size:22px;font-weight:bold}#bk textarea{width:100%;box-sizing:border-box;font:18px/1.4 ui-monospace,Menlo,monospace;color:var(--ink);background:#fff;border:2px solid var(--quilt);border-radius:12px;padding:10px;resize:none;overflow-wrap:anywhere}#bk #bkMsg{grid-column:1/-1;min-height:1.5em;margin:0}#bk button{background:var(--moon)}
 #path button{text-align:left;border-radius:26px;padding:16px 20px;min-height:128px;display:flex;flex-direction:column;gap:2px;box-shadow:0 7px 0 var(--c2);background:var(--c)}
 #path button.next{outline:5px solid var(--hot);outline-offset:2px}
 #path b{font-weight:400;font-size:25px}
@@ -202,6 +204,13 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
     <h2>옷장</h2><p id="purse"></p>
     <div id="closet"></div>
     <button class="go" id="again" style="margin-top:18px" hidden>축하 잔치 다시 보기</button>
+    <h2>기록 옮기기</h2><p>알약과 별은 이 컴퓨터에 저장돼요. 코드를 메모해 두면 다른 컴퓨터에서도 이어서 할 수 있어요.</p>
+    <button id="bkOpen" aria-expanded="false" aria-controls="bk" style="margin-top:12px">기록 옮기기 열기</button>
+    <div id="bk" hidden>
+      <div><label for="bkOut">내 기록 코드</label><textarea id="bkOut" rows="4" readonly spellcheck="false"></textarea><button id="bkCopy">코드 복사하기</button></div>
+      <div><label for="bkIn">받은 코드 넣기</label><textarea id="bkIn" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="HALMI로 시작하는 코드"></textarea><button id="bkLoad">기록 불러오기</button></div>
+      <p id="bkMsg" role="status"></p>
+    </div>
   </div></section>
 </main>
 
@@ -276,7 +285,7 @@ const VITA=[['#a9dcf8','#74b9e0'],['#ffc2d1','#f093a9'],['#c9efc0','#96cf8b'],['
 const paint=i=>`--c:${VITA[i%5][0]};--c2:${VITA[i%5][1]}`;
 
 /* ---------- saved progress ---------- */
-let S={lang:'ko',stars:{},cakes:0,wear:'none',best:{},mute:false,speed:'slow',kind:'letters',hero:'gran'};
+let S={lang:'ko',stars:{},cakes:0,wear:'none',best:{},mute:false,speed:'slow',kind:'letters',hero:'gran',runs:{}};
 try{const o=JSON.parse(localStorage.getItem('dalkong')||'{}');if(o&&typeof o==='object')S={...S,...o}}catch{}
 const save=()=>{try{localStorage.setItem('dalkong',JSON.stringify(S))}catch{}};
 
@@ -447,21 +456,33 @@ function open(m,title){mode=m;G=null;$('#home').hidden=true;$('#play').hidden=fa
   buddy.className='';buddy.style.left='';buddy.innerHTML=isGran()?gran():bunny();clearTimeout(palT);$('#patient').innerHTML='';$('#patient').className='';pal.className='';pal.innerHTML=isGran()?bunny():gran();drawKb();clearHint();$('#tip').textContent='';document.activeElement?.blur();scrollTo(0,0)}
 function leave(){
   if(mode!=='lesson'||!G||G.over||!G.i||!over.hidden)return goHome();
-  panel('<h2>그만할까요?</h2><p>지금 나가면 이번 연습은 처음부터 다시 해야 해요.</p><div class="cta"><button class="go" data-stay>계속하기</button><button data-home>처음으로</button></div>')}
+  panel('<h2>그만할까요?</h2><p>지금까지 한 것은 저장했어요. 다음에 여기부터 이어서 해요.</p><div class="cta"><button class="go" data-stay>계속하기</button><button data-home>처음으로</button><button data-re>처음부터 다시</button></div>')}
 const stay=()=>{over.hidden=true;showStep()};
 function goHome(){mode='';G=null;clearTimeout(hintT);$('#play').hidden=true;$('#home').hidden=false;home();scrollTo(0,0)}
 function panel(html){panelAt=performance.now();over.innerHTML=`<div role="dialog" aria-label="결과">${html}</div>`;over.hidden=false;clearHint();$('#tip').textContent='손가락을 기본 자리에 올려 두세요';over.querySelector('.go')?.focus({preventScroll:true})}
-function award(n){const before=S.cakes,had=Object.keys(WEAR).filter(k=>WEAR[k][1]<=S.cakes).length;S.cakes+=n;const hit=MILE.filter(m=>before<m&&S.cakes>=m).pop();if(hit)queueMicrotask(()=>party(hit));const now=Object.keys(WEAR).filter(k=>WEAR[k][1]<=S.cakes);save();return now.length>had?`<p>옷장에 새 선물: <b>${WEAR[now[now.length-1]][0]}</b></p>`:''}
+const gifts=n=>Object.keys(WEAR).filter(k=>WEAR[k][1]<=n);
+/* pills are saved as they are earned; S.seen is the count up to which gifts and parties were already shown */
+function award(){const from=S.seen,had=gifts(from).length,now=gifts(S.cakes),hit=MILE.filter(m=>from<m&&S.cakes>=m).pop();S.seen=S.cakes;save();if(hit)queueMicrotask(()=>party(hit));
+  return now.length>had?`<p>옷장에 새 선물: <b>${WEAR[now[now.length-1]][0]}</b></p>`:''}
 
 /* ---------- lesson ---------- */
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-function startLesson(id){
-  const L=LESSONS[S.lang].find(l=>l.id===id);open('lesson',L.n);let words;
-  if(L.keys){const ks=[...L.keys],prev=LESSONS[S.lang].slice(0,LESSONS[S.lang].indexOf(L)).flatMap(l=>[...(l.keys||'')]),reps=ks.length>5?2:3;
+/* an unfinished room, or null if there is none or it no longer fits the lesson */
+function savedRun(L){
+  const o=S.runs[L.id];if(!o||!Array.isArray(o.w))return null;
+  const all=LESSONS[S.lang],keys=all.slice(0,all.indexOf(L)+1).flatMap(l=>[...(l.keys||'')]);
+  const words=o.w.map(w=>L.keys?(keys.includes(w)?[w]:null):L.words.find(x=>x[0]===w));if(words.some(w=>!w))return null;
+  const len=words.reduce((n,w)=>n+stepsOf(w[0],S.lang).length,0);
+  return Number.isInteger(o.i)&&o.i>0&&o.i<len?{words,len,i:o.i,miss:Math.max(0,+o.miss)||0,act:Math.max(0,+o.act)||0,bad:o.bad&&typeof o.bad==='object'?{...o.bad}:{}}:null}
+function keepRun(){if(G.i>0&&G.i<G.steps.length)S.runs[G.L.id]={w:G.words.map(w=>w[0]),i:G.i,miss:G.miss,act:Math.round(G.act),bad:G.bad};save()}
+function startLesson(id,fresh){
+  const L=LESSONS[S.lang].find(l=>l.id===id);open('lesson',L.n);let words;if(fresh){delete S.runs[id];save()}const run=savedRun(L);
+  if(run)words=run.words;
+  else if(L.keys){const ks=[...L.keys],prev=LESSONS[S.lang].slice(0,LESSONS[S.lang].indexOf(L)).flatMap(l=>[...(l.keys||'')]),reps=ks.length>5?2:3;
     const mix=shuffle([...ks,...ks,...ks.slice(0,4),...shuffle(prev).slice(0,4)]);words=[...ks.flatMap(k=>Array(reps).fill([k])),...mix.map(k=>[k])]}
   else words=shuffle(L.words).slice(0,L.all?3:8);
   const steps=words.flatMap((w,wi)=>stepsOf(w[0],S.lang).map(s=>({...s,wi})));
-  const pi=LESSONS[S.lang].indexOf(L);$('#patient').innerHTML=`<b class="ache"><i>${pi+1}호실</i><span>${PATIENTS[pi][1]}</span></b><svg class="bd" viewBox="0 0 260 170" aria-hidden="true"><use href="#bed" width="260" height="170"/></svg>${animal(pi)}`;G={L,pi,words,steps,i:0,miss:0,bad:{},t0:0,act:0,clean:true};
+  const pi=LESSONS[S.lang].indexOf(L);$('#patient').innerHTML=`<b class="ache"><i>${pi+1}호실</i><span>${PATIENTS[pi][1]}</span></b><svg class="bd" viewBox="0 0 260 170" aria-hidden="true"><use href="#bed" width="260" height="170"/></svg>${animal(pi)}`;G={L,pi,words,steps,i:run?.i||0,miss:run?.miss||0,bad:run?.bad||{},t0:0,act:run?.act||0,clean:true};
   track.innerHTML=steps.map((s,i)=>`<div class="stone" style="left:${i*92}px;${paint(s.wi)}">${s.ch===' '?'␣':esc(s.ch)}</div>`).join('');showStep();
 }
 function showStep(){
@@ -476,13 +497,13 @@ function showStep(){
 }
 function lessonKey(hit,s,code){
   const now=performance.now();if(G.t0)G.act+=Math.min(3000,now-G.t0);G.t0=now;
-  if(hit){sOk();mood(buddy,'hop',300);const wi=s.wi,[w,m]=G.words[wi];G.i++;if(G.i%4===0)crumbs(...spot(),5);
+  if(hit){sOk();mood(buddy,'hop',300);const wi=s.wi,[w,m]=G.words[wi];G.i++;S.cakes++;keepRun();if(G.i%4===0)crumbs(...spot(),5);
     if(m&&G.steps[G.i]&&G.steps[G.i].wi!==wi)chime();showStep()}
-  else{G.miss++;G.bad[s.ch]=(G.bad[s.ch]||0)+1;sBad();flash(code,'bad',260);mood(buddy,'oops',420)}
+  else{G.miss++;G.bad[s.ch]=(G.bad[s.ch]||0)+1;keepRun();sBad();flash(code,'bad',260);mood(buddy,'oops',420)}
 }
 function endLesson(){
   const n=G.steps.length,acc=Math.round(n/(n+G.miss)*100),spd=Math.round(n/(Math.max(1,G.act)/60000)),st=acc>=95?3:acc>=82?2:1,L=G.L;
-  S.stars[L.id]=Math.max(S.stars[L.id]||0,st);const neu=award(n),bad=Object.entries(G.bad).sort((a,b)=>b[1]-a[1])[0];
+  S.stars[L.id]=Math.max(S.stars[L.id]||0,st);delete S.runs[L.id];const neu=award(),bad=Object.entries(G.bad).sort((a,b)=>b[1]-a[1])[0];
   const list=LESSONS[S.lang],nx=list[list.indexOf(L)+1];G.over=true;sWin();mood(buddy,'party',0);$('#patient').className='well';$('#patient .ache span').textContent='퇴원해요!';
   panel(`<div class="heal"><div class="pt well"><div class="party">${animal(G.pi)}</div></div><div><p class="jua">${ga(PATIENTS[G.pi][0])} 퇴원해요! “고마워요!”</p>${stars(st)}<h2>${['잘하셨어요!','아주 좋아요!','최고예요!'][st-1]}</h2></div></div><p>정확도 ${acc}%, 1분에 ${spd}타, 알약 ${n}개</p>${neu}${bad?`<p>어려웠던 키: <b class="jua">${bad[0]===' '?'스페이스':esc(bad[0])}</b>, ${FNAME[KEYS[REV[S.lang][bad[0]].code].f][0]}</p>`:''}<div class="cta">${nx?`<button class="go" data-l="${nx.id}">${list.indexOf(nx)+1}호실로 가기</button>`:'<button class="go" data-r>알약 받기</button>'}<button data-l="${L.id}">다시 하기</button></div>`);
 }
@@ -522,12 +543,12 @@ function rainKey(match,code){
   if(!it||!match(it.steps[it.i])){G.combo=0;sBad();flash(code,'bad',260);mood(buddy,'oops',420);return}
   it.i++;sOk();
   if(it.i<it.steps.length){G.lock=it;label(it);aim();return}
-  G.lock=null;G.items=G.items.filter(o=>o!==it);G.score++;G.combo++;$('#score').textContent=G.combo>2?`${G.score}개, ${G.combo}번 연속`:G.score;
+  G.lock=null;G.items=G.items.filter(o=>o!==it);G.score++;G.combo++;S.cakes+=S.kind==='words'?3:1;save();$('#score').textContent=G.combo>2?`${G.score}개, ${G.combo}번 연속`:G.score;
   buddy.style.left=it.x+it.wd/2+'px';mood(buddy,'hop',320);it.el.classList.add('yum');it.el.style.transform=`translate(${it.x}px,${$('#stage').clientHeight-130}px) scale(.3)`;
   setTimeout(()=>{it.el.remove();crumbs(it.x+it.wd/2,$('#stage').clientHeight-90)},220);give();if(it.steps.length>1)chime();aim();
 }
 function endRain(){
-  G.over=true;const k=[S.lang,S.kind,S.speed].join('-'),old=S.best[k]||0,rec=G.score>old;if(rec)S.best[k]=G.score;const neu=award(G.score*(S.kind==='words'?3:1));
+  G.over=true;const k=[S.lang,S.kind,S.speed].join('-'),old=S.best[k]||0,rec=G.score>old;if(rec)S.best[k]=G.score;const neu=award();
   sWin();mood(buddy,'party',0);panel(`<h2>${rec?'새 기록이에요!':'수고하셨어요!'}</h2><p>${ga(who())} 알약 <b class="jua">${G.score}</b>개를 받았어요. 최고 기록은 ${Math.max(old,G.score)}개예요.</p>${G.home?`<p>친구 ${G.home}명이 퇴원했어요!</p>`:''}${neu}<div class="cta"><button class="go" data-r2>한 번 더</button><button data-r>빠르기 바꾸기</button></div>`);
 }
 function pause(on){if(mode!=='rain'||!G||G.over||!!G.pause===on)return;G.pause=on;if(on){G.key=null;panel('<h2>잠깐 쉬어요</h2><p>알약이 기다리고 있을게요.</p><div class="cta"><button class="go" data-p>계속하기</button></div>')}else{over.hidden=true;G.last=performance.now()}}
@@ -571,7 +592,7 @@ kb.addEventListener('pointerdown',e=>{const k=e.target.closest('.k');if(k&&over.
 addEventListener('resize',()=>kb.setAttribute('viewBox',innerWidth<=560?'86 0 652 350':'0 0 900 350'));
 addEventListener('blur',()=>pause(true));document.addEventListener('visibilitychange',()=>document.hidden&&pause(true));
 over.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if('l'in d)startLesson(d.l);else if('r'in d)rainMenu();else if('r2'in d)startRain();else if('p'in d)pause(false);else if('stay'in d)stay();else if('home'in d)goHome();
+  if('l'in d)startLesson(d.l);else if('r'in d)rainMenu();else if('r2'in d)startRain();else if('p'in d)pause(false);else if('stay'in d)stay();else if('home'in d)goHome();else if('re'in d)startLesson(G.L.id,true);
   else if(d.set){const [k,v]=d.set.split(':');S[k]=v;save();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}});
 $('#back').onclick=leave;$('#gprev').onclick=()=>guide(gi-1);
 $('#gnext').onclick=()=>gi===GUIDE.length-1?startLesson(LESSONS[S.lang][0].id):guide(gi+1);
@@ -584,13 +605,32 @@ function home(){
   const list=LESSONS[S.lang],nx=list.find(l=>!S.stars[l.id])||list[list.length-1];
   $('#lko').setAttribute('aria-pressed',S.lang==='ko');$('#len').setAttribute('aria-pressed',S.lang==='en');
   $('#heroBunny').innerHTML=bunny();$('#heroGran').innerHTML=gran();$('#heroDog').innerHTML=dog();document.querySelectorAll('[data-hero]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.hero==='gran')===isGran()));$('#say').textContent=pick(LINES);
-  $('#start').textContent=nx===list[0]?'라운딩 시작':`${list.indexOf(nx)+1}호실: ${nx.n}`;$('#start').onclick=()=>startLesson(nx.id);
-  $('#path').innerHTML=list.map((l,i)=>`<button data-l="${l.id}" class="${l===nx?'next':''}" style="${paint(i)}"><i class="rm">${i+1}호실</i><b>${l.n}</b><span>${l.keys?[...l.keys].join(' '):l.words.slice(0,l.all?1:3).map(w=>w[0]).join(', ')}</span><span>${S.stars[l.id]?'퇴원했어요!':PATIENTS[i][1]}</span>${stars(S.stars[l.id]||0)}<div class="pt ${S.stars[l.id]?'well':''}">${animal(i)}</div></button>`).join('');
+  $('#start').textContent=savedRun(nx)?`${list.indexOf(nx)+1}호실 이어서 하기`:nx===list[0]?'라운딩 시작':`${list.indexOf(nx)+1}호실: ${nx.n}`;$('#start').onclick=()=>startLesson(nx.id);
+  $('#path').innerHTML=list.map((l,i)=>[l,i,savedRun(l)]).map(([l,i,run])=>`<button data-l="${l.id}" class="${l===nx?'next':''}" style="${paint(i)}"><i class="rm">${i+1}호실</i><b>${l.n}</b><span>${l.keys?[...l.keys].join(' '):l.words.slice(0,l.all?1:3).map(w=>w[0]).join(', ')}</span><span>${run?`이어서 하기 ${run.i}/${run.len}`:S.stars[l.id]?'퇴원했어요!':PATIENTS[i][1]}</span>${stars(S.stars[l.id]||0)}<div class="pt ${S.stars[l.id]?'well':''}">${animal(i)}</div></button>`).join('');
   const hn=list.filter(l=>S.stars[l.id]).length;$('#healed').textContent=hn?`지금까지 ${hn}명이 퇴원했어요.`:'';
   $('#purse').textContent=`지금까지 알약 ${S.cakes}개를 모았어요. 글자를 하나 칠 때마다 하나씩 생겨요.`;
-  $('#again').hidden=S.cakes<MILE[0];$('#again').onclick=()=>party(MILE.filter(m=>S.cakes>=m).pop());
+  $('#bkOut').value=makeCode();$('#again').hidden=S.cakes<MILE[0];$('#again').onclick=()=>party(MILE.filter(m=>S.cakes>=m).pop());
   $('#closet').innerHTML=Object.entries(WEAR).map(([k,[n,c]])=>`<button data-w="${k}" aria-pressed="${S.wear===k}" ${S.cakes<c?'disabled':''}>${n}<small>${S.cakes<c?`알약 ${c}개 모으면`:S.wear===k?'입고 있어요':'입어 보기'}</small></button>`).join('');
 }
+
+/* ---------- backup code: HALMI-pills-stars-outfit-hero-12 records-checksum ---------- */
+const STARS=['k','e'].flatMap(a=>Array.from({length:12},(_,i)=>a+(i+1))),BESTS=['ko','en'].flatMap(a=>['letters','words'].flatMap(b=>['slow','normal','fast'].map(c=>[a,b,c].join('-'))));
+const b36=n=>Math.min(36**6-1,Math.max(0,Math.floor(+n)||0)).toString(36).toUpperCase();
+const sum4=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%1679616;return h.toString(36).toUpperCase().padStart(4,'0')};
+function makeCode(){const s=['HALMI',b36(S.cakes),STARS.map(k=>Math.min(3,Math.max(0,Math.floor(+S.stars[k])||0))).join(''),S.wear.toUpperCase(),isGran()?'GRAN':'BUN',...BESTS.map(k=>b36(S.best[k]))].join('-');return s+'-'+sum4(s)}
+/* keeps the better of the two records, so an old code never removes newer progress */
+function loadCode(text){
+  const m=text.normalize('NFKC').replace(/\s+/g,'').replace(/[\u2010-\u2015\u2212]/g,'-').toUpperCase().match(/(HALMI-([0-9A-Z]{1,6})-([0-3]{24})-([A-Z]+)-(GRAN|BUN)((?:-[0-9A-Z]{1,6}){12}))-([0-9A-Z]{4})/);
+  if(!m||sum4(m[1])!==m[7])return false;
+  S.cakes=Math.max(S.cakes,parseInt(m[2],36));STARS.forEach((k,i)=>{const n=Math.max(S.stars[k]||0,+m[3][i]);if(n)S.stars[k]=n});
+  m[6].slice(1).split('-').forEach((v,i)=>{const n=Math.max(S.best[BESTS[i]]||0,parseInt(v,36));if(n)S.best[BESTS[i]]=n});
+  const w=m[4].toLowerCase();if(Object.hasOwn(WEAR,w)&&WEAR[w][1]<=S.cakes)S.wear=w;S.hero=m[5]==='GRAN'?'gran':'bun';S.seen=S.cakes;save();return true}
+$('#bkOpen').onclick=e=>{const on=$('#bk').hidden;$('#bk').hidden=!on;e.currentTarget.setAttribute('aria-expanded',on);e.currentTarget.textContent=on?'기록 옮기기 닫기':'기록 옮기기 열기';$('#bkMsg').textContent=''};
+$('#bkOut').onfocus=e=>e.target.select();
+$('#bkCopy').onclick=async()=>{const o=$('#bkOut');let ok=false;try{await navigator.clipboard.writeText(o.value);ok=true}catch{o.focus();o.select();try{ok=document.execCommand('copy')}catch{}}
+  $('#bkMsg').textContent=ok?'복사했어요! 문자나 메모장에 붙여 넣어 두세요.':'위의 코드를 직접 골라서 복사해 주세요.'};
+$('#bkLoad').onclick=()=>{if(!$('#bkIn').value.trim()){$('#bkMsg').textContent='먼저 코드를 붙여 넣어 주세요.';return}
+  if(loadCode($('#bkIn').value)){$('#bkIn').value='';home();cheer();sWin();$('#bkMsg').textContent=`불러왔어요! 알약 ${S.cakes}개가 있어요.`}else $('#bkMsg').textContent='코드가 맞지 않아요. 처음부터 끝까지 다시 복사해 주세요.'};
 $('#path').onclick=e=>{const b=e.target.closest('button');if(b)startLesson(b.dataset.l)};
 $('#closet').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.wear=b.dataset.w;save();home();cheer()};
 const cheer=()=>['#heroGran','#heroBunny','#heroDog'].forEach((s,i)=>setTimeout(()=>mood($(s),'party',1100),i*130));
@@ -598,7 +638,7 @@ $('#cast').onclick=()=>{$('#say').textContent=pick(LINES);sOk();cheer()};
 document.querySelectorAll('[data-hero]').forEach(b=>b.onclick=()=>{S.hero=b.dataset.hero;save();home();cheer()});
 for(const l of ['ko','en'])$('#l'+l).onclick=()=>{S.lang=l;save();home()};
 $('#bGuide').onclick=()=>guide(0);$('#bRain').onclick=rainMenu;
-if(!LESSONS[S.lang])S.lang='ko';if(!WEAR[S.wear])S.wear='none';for(const k of ['stars','best'])if(!S[k]||typeof S[k]!=='object')S[k]={};S.cakes=Math.max(0,Math.floor(+S.cakes))||0;
+if(!LESSONS[S.lang])S.lang='ko';if(!WEAR[S.wear])S.wear='none';for(const k of ['stars','best','runs'])if(!S[k]||typeof S[k]!=='object')S[k]={};S.cakes=Math.max(0,Math.floor(+S.cakes))||0;S.seen=S.seen>=0?Math.min(+S.seen,S.cakes):S.cakes;
 if(!['slow','normal','fast'].includes(S.speed))S.speed='slow';if(!['letters','words'].includes(S.kind))S.kind='letters';
 sndText();home();
 const loop=now=>{if(!$('#play').hidden){moveHands();if(mode==='rain'&&G)tickRain(now)}requestAnimationFrame(loop)};requestAnimationFrame(loop);
