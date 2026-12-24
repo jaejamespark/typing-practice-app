@@ -177,7 +177,7 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
     <div id="cast"><div id="say" class="jua" aria-live="polite"></div><div id="heroDog"></div><div id="heroGran"></div><div id="heroBunny"></div></div>
   </section>
   <section class="ground"><div>
-    <h2>연습하기</h2><p>연습을 마치면 아픈 친구가 나아요. <span id="healed"></span></p>
+    <h2>연습하기</h2><p>연습을 마치면 친구가 퇴원을 해요. <span id="healed"></span></p>
     <div id="path"></div>
     <h2>누가 뛸까요?</h2><p>다른 친구는 따라가며 응원해요.</p>
     <div class="seg" role="group" aria-label="뛸 친구" style="background:var(--deep);margin-top:12px"><button data-hero="gran">할머니</button><button data-hero="bun">달콩이</button></div>
@@ -438,7 +438,7 @@ function endLesson(){
   const n=G.steps.length,acc=Math.round(n/(n+G.miss)*100),spd=Math.round(n/((performance.now()-G.t0)/60000)),st=acc>=95?3:acc>=82?2:1,L=G.L;
   S.stars[L.id]=Math.max(S.stars[L.id]||0,st);const neu=award(n),bad=Object.entries(G.bad).sort((a,b)=>b[1]-a[1])[0];
   const list=LESSONS[S.lang],nx=list[list.indexOf(L)+1];G.over=true;sWin();mood(buddy,'party',0);$('#patient').className='well';
-  panel(`<div class="heal"><div class="pt well"><div class="party">${animal(G.pi)}</div></div><div><p class="jua">${ga(PATIENTS[G.pi][0])} 다 나았어요! “고마워요!”</p>${stars(st)}<h2>${['잘하셨어요!','아주 좋아요!','최고예요!'][st-1]}</h2></div></div><p>정확도 ${acc}%, 1분에 ${spd}타, 비타민 ${n}개</p>${neu}${bad?`<p>어려웠던 키: <b class="jua">${bad[0]===' '?'스페이스':esc(bad[0])}</b>, ${FNAME[KEYS[REV[S.lang][bad[0]].code].f][0]}</p>`:''}<div class="cta">${nx?`<button class="go" data-l="${nx.id}">다음: ${nx.n}</button>`:'<button class="go" data-r>비타민 받기</button>'}<button data-l="${L.id}">다시 하기</button></div>`);
+  panel(`<div class="heal"><div class="pt well"><div class="party">${animal(G.pi)}</div></div><div><p class="jua">${ga(PATIENTS[G.pi][0])} 퇴원해요! “고마워요!”</p>${stars(st)}<h2>${['잘하셨어요!','아주 좋아요!','최고예요!'][st-1]}</h2></div></div><p>정확도 ${acc}%, 1분에 ${spd}타, 비타민 ${n}개</p>${neu}${bad?`<p>어려웠던 키: <b class="jua">${bad[0]===' '?'스페이스':esc(bad[0])}</b>, ${FNAME[KEYS[REV[S.lang][bad[0]].code].f][0]}</p>`:''}<div class="cta">${nx?`<button class="go" data-l="${nx.id}">다음: ${nx.n}</button>`:'<button class="go" data-r>비타민 받기</button>'}<button data-l="${L.id}">다시 하기</button></div>`);
 }
 
 /* ---------- vitamin catch ---------- */
@@ -534,8 +534,8 @@ function home(){
   $('#lko').setAttribute('aria-pressed',S.lang==='ko');$('#len').setAttribute('aria-pressed',S.lang==='en');
   $('#heroBunny').innerHTML=bunny();$('#heroGran').innerHTML=gran();$('#heroDog').innerHTML=dog();document.querySelectorAll('[data-hero]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.hero==='gran')===isGran()));$('#say').textContent=pick(LINES);
   $('#start').textContent=nx===list[0]?'첫 연습 시작':`${list.indexOf(nx)+1}번: ${nx.n}`;$('#start').onclick=()=>startLesson(nx.id);
-  $('#path').innerHTML=list.map((l,i)=>`<button data-l="${l.id}" class="${l===nx?'next':''}" style="${paint(i)}"><b>${i+1}. ${l.n}</b><span>${l.keys?[...l.keys].join(' '):l.words.slice(0,l.all?1:3).map(w=>w[0]).join(', ')}</span><span>${S.stars[l.id]?'다 나았어요!':PATIENTS[i][1]}</span>${stars(S.stars[l.id]||0)}<div class="pt ${S.stars[l.id]?'well':''}">${animal(i)}</div></button>`).join('');
-  const hn=list.filter(l=>S.stars[l.id]).length;$('#healed').textContent=hn?`지금까지 ${hn}명이 건강해졌어요.`:'';
+  $('#path').innerHTML=list.map((l,i)=>`<button data-l="${l.id}" class="${l===nx?'next':''}" style="${paint(i)}"><b>${i+1}. ${l.n}</b><span>${l.keys?[...l.keys].join(' '):l.words.slice(0,l.all?1:3).map(w=>w[0]).join(', ')}</span><span>${S.stars[l.id]?'퇴원했어요!':PATIENTS[i][1]}</span>${stars(S.stars[l.id]||0)}<div class="pt ${S.stars[l.id]?'well':''}">${animal(i)}</div></button>`).join('');
+  const hn=list.filter(l=>S.stars[l.id]).length;$('#healed').textContent=hn?`지금까지 ${hn}명이 퇴원했어요.`:'';
   $('#purse').textContent=`지금까지 비타민 ${S.cakes}개를 모았어요. 글자를 하나 칠 때마다 하나씩 생겨요.`;
   $('#closet').innerHTML=Object.entries(WEAR).map(([k,[n,c]])=>`<button data-w="${k}" aria-pressed="${S.wear===k}" ${S.cakes<c?'disabled':''}>${n}<small>${S.cakes<c?`비타민 ${c}개 모으면`:S.wear===k?'입고 있어요':'입어 보기'}</small></button>`).join('');
 }
