@@ -58,7 +58,7 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 .bar .jua{font-size:24px;flex:1}
 .bar button{min-height:44px;padding:8px 16px}
 #prog{height:8px;background:#0003}#prog i{display:block;height:100%;width:0;background:var(--moon);transition:width .25s}
-#stage{position:relative;flex:1;min-height:350px;overflow:hidden;background:linear-gradient(var(--sky),var(--sky2))}
+#stage{position:relative;flex:1;min-height:350px;overflow:hidden;overflow:clip;background:linear-gradient(var(--sky),var(--sky2))}
 #stage>svg.bg{position:absolute;inset:0;width:100%;height:100%}
 #floor{position:absolute;left:-10%;right:-10%;bottom:-60px;height:120px;border-radius:50% 50% 0 0/70% 70% 0 0;background:var(--moon);box-shadow:inset 0 10px 0 #fff6dc}
 #card{position:absolute;z-index:3;top:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);text-align:center;background:var(--paper);border-radius:24px;padding:8px 26px 10px;box-shadow:0 6px 0 #0002}
@@ -115,6 +115,9 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 #over .pt{width:96px;flex:none}.heal{display:flex;align-items:center;justify-content:center;gap:20px;text-align:left}.heal h2{display:inline-block;margin-left:10px;vertical-align:middle}.heal .st{display:inline-block;vertical-align:middle}#over .st svg{width:36px;height:36px}
 @media(max-width:560px){#patient{width:92px;right:12px;bottom:96px}}
 
+#play.rain #patient{left:16px;right:auto;bottom:20px;width:88px;z-index:1}
+#patient b{display:block;width:max-content;margin:0 auto 4px;padding:2px 12px;border-radius:14px;background:var(--paper);font:20px/1.4 "Jua","Apple SD Gothic Neo",sans-serif}
+
 /* bunny */
 .bun{display:block;width:100%;height:auto;overflow:visible}
 .bun g{transform-box:fill-box}
@@ -136,7 +139,7 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 @media(max-width:720px){.hero{height:760px}#cast{right:50%;transform:translateX(50%)}#say{right:auto;left:12%}#tip{font-size:22px}}
 @media(max-width:800px){.hero use[href="#cloud"]{display:none}}
 @media(max-height:760px) and (min-width:721px){#stage{min-height:250px}#kb{width:min(100%,900px,max(480px,calc((100vh - 396px)*2.57)))}#over{position:fixed;z-index:20}#play.guide #buddy,#play.guide #pal{display:none}}
-@media(max-width:560px){#play.lesson #pal{display:none}}
+@media(max-width:560px){.bar{gap:8px;padding:8px 10px}.bar .jua{font-size:19px;line-height:1.25}.bar button{font-size:18px;padding:8px 11px}#play.lesson #pal{display:none}}
 .wag{transform-origin:0 100%;animation:wag .4s ease-in-out infinite alternate}
 @keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
@@ -239,8 +242,8 @@ const WORDS={
  ko:W('건강=health,병원=hospital,약국=pharmacy,비타민=vitamin,체온계=thermometer,의사=doctor,환자=patient,감기=cold,붕대=bandage,마스크=mask,혈압=blood pressure,구급차=ambulance,운동=exercise,휴식=rest,퇴원=going home from hospital,토끼=rabbit,나무=tree,하늘=sky,사랑=love,친구=friend,고양이=cat,우유=milk,사과=apple,구름=cloud,노래=song,가족=family,행복=happiness,꽃=flower,할머니=grandma,조끼=vest'),
  en:W('doctor=의사,mask=마스크,medicine=약,patient=환자,bunny=토끼,star=별,vitamin=비타민,milk=우유,happy=행복한,jump=점프,cloud=구름,tree=나무,love=사랑,friend=친구,apple=사과,cat=고양이,music=음악,sleep=잠,school=학교,flower=꽃,summer=여름,book=책,bread=빵,water=물,smile=미소,river=강,snow=눈,quick=빠른,zebra=얼룩말,box=상자,sky=하늘,nurse=간호사,health=건강')};
 const FAV={
- ko:W('두바이 초콜릿=Dubai chocolate,머랭빵=meringue bread,빙수=shaved ice dessert,소금빵=salt bread,딸기=strawberry,치킨=fried chicken,하리보=Haribo gummies,오렌지 주스=orange juice,영화 보기=watching movies,영탁=Young Tak,콘서트=concert,미술관=art museum,강아지=puppy,간호사=nurse,청진기=stethoscope,반창고=sticking plaster'),
- en:W('chocolate=초콜릿,meringue=머랭,salt bread=소금빵,strawberry=딸기,chicken=치킨,gummies=젤리,orange juice=오렌지 주스,movie=영화,concert=콘서트,museum=미술관,puppy=강아지,nurse=간호사')};
+ ko:W('두바이 초콜릿=Dubai chocolate,머랭빵=meringue bread,빙수=shaved ice dessert,소금빵=salt bread,딸기=strawberry,치킨=fried chicken,하리보=Haribo gummies,오렌지 주스=orange juice,영화 보기=watching movies,미국 여행=trip to America,영탁=Young Tak,콘서트=concert,미술관=art museum,강아지=puppy,간호사=nurse,청진기=stethoscope,반창고=sticking plaster'),
+ en:W('chocolate=초콜릿,meringue=머랭,salt bread=소금빵,strawberry=딸기,chicken=치킨,gummies=젤리,orange juice=오렌지 주스,movie=영화,trip to America=미국 여행,concert=콘서트,museum=미술관,puppy=강아지,nurse=간호사')};
 const LESSONS={ko:[
  {id:'k1',n:'왼손 기본 자리',keys:'ㅁㄴㅇㄹ'},{id:'k2',n:'오른손 기본 자리',keys:'ㅓㅏㅣ'},{id:'k3',n:'가운데로 뻗기',keys:'ㅎㅗ'},
  {id:'k4',n:'첫 낱말',words:W('나=me,너=you,아이=child,오리=duck,머리=head,하나=one,나라=country,이마=forehead,어머니=mother,호랑이=tiger')},
@@ -276,10 +279,10 @@ function chime(){if(S.mute)return;try{ac??=new AudioContext();if(ac.state==='sus
 
 /* ---------- Dalkong ---------- */
 const WEAR={none:['기본 차림',0,''],
- ribbon:['빨간 리본',60,'<g transform="translate(100 48)"><path d="M0 0L-34-18q-8 18 0 36zM0 0l34-18q8 18 0 36z" fill="#ff5b4a"/><path d="M0 0l34 18q4-9 3-18z" fill="#c93226"/><circle r="9" fill="#ff8a7a"/></g>'],
+ ribbon:['반창고 머리핀',60,'<g transform="translate(62 74) rotate(-38)"><rect x="-20" y="-8" width="40" height="16" rx="8" fill="#f7bd8c"/><rect x="-8" y="-8" width="16" height="16" fill="#ffe3c8"/><g fill="#d9925c"><circle cx="-14" r="1.6"/><circle cx="14" r="1.6"/></g><path transform="translate(0 0) scale(0.42)" d="M0 9c-20-11-9-24 0-15 9-9 20 4 0 15z" fill="#ff5b4a"/></g>'],
  specs:['별 안경',150,'<g fill="none" stroke="#ff5b4a" stroke-width="6" stroke-linejoin="round"><path id="sg" d="M70 78l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1z"/><path d="M130 78l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1zM89 95h22"/></g>'],
- gat:['선비 갓',300,'<g><ellipse cx="100" cy="50" rx="70" ry="13" fill="#2a1c26"/><path d="M72 48l5-42h46l5 42q-28 10-56 0z" fill="#42303c"/><path d="M108 6h15l5 42q-8 4-18 5z" fill="#2a1c26"/><path d="M73 40q27 9 54 0" stroke="#ff5b4a" stroke-width="5" fill="none"/></g>'],
- crown:['금관',500,'<g><path d="M66 52l-6-38 22 16 18-26 18 26 22-16-6 38q-34 10-68 0z" fill="#ffd34d"/><path d="M100 4l18 26 22-16-6 38q-14 5-30 5z" fill="#eda92c"/><circle cx="100" cy="42" r="7" fill="#ff5b4a"/></g>']};
+ gat:['간호사 망토',300,'','<path d="M72 140Q30 152 30 200q22 8 38 0 4-34 24-52z" fill="#2f4a8f"/><path d="M128 140q42 12 42 60-22 8-38 0-4-34-24-52z" fill="#233a75"/><path d="M92 148q-20 18-24 52l-8 2q4-36 24-56zM108 148q20 18 24 52l8 2q-4-36-24-56z" fill="#ff6b5e"/><circle cx="100" cy="156" r="6" fill="#ffd34d"/>'],
+ crown:['황금 하트 청진기',500,'','<path d="M74 146q-4 34 16 36 16 0 14-14M126 146q6 18-4 26" fill="none" stroke="#f2b632" stroke-width="6" stroke-linecap="round"/><path transform="translate(119 184) scale(1.15)" d="M0 9c-20-11-9-24 0-15 9-9 20 4 0 15z" fill="#ffd34d"/><path transform="translate(119 184) scale(0.6)" d="M0 9c-20-11-9-24 0-15 9-9 20 4 0 15z" fill="#fff3c4"/>']};
 const bunny=()=>`<svg class="bun" viewBox="0 0 200 220" aria-label="분홍 간호복을 입은 파란 토끼 달콩이" role="img">
 <ellipse cx="100" cy="213" rx="62" ry="8" fill="#1d2b52" opacity=".18"/>
 <g class="body">
@@ -289,16 +292,16 @@ const bunny=()=>`<svg class="bun" viewBox="0 0 200 220" aria-label="분홍 간�
 <path d="M80 150l20 24 20-24z" fill="#fff"/><path d="M107 178h24v13q-12 5-24 0z" fill="#fff"/><path transform="translate(119 184) scale(0.45)" d="M0 9c-20-11-9-24 0-15 9-9 20 4 0 15z" fill="#ff5b4a"/><rect x="68" y="176" width="20" height="13" rx="3" fill="#fff"/><path d="M72 181h12M72 185h8" stroke="#ee8aa0" stroke-width="2"/>
 <ellipse cx="74" cy="207" rx="21" ry="9" fill="#a5d8f3"/><ellipse cx="126" cy="207" rx="21" ry="9" fill="#a5d8f3"/>
 <ellipse cx="52" cy="168" rx="11" ry="17" transform="rotate(24 52 168)" fill="#a5d8f3"/><ellipse cx="148" cy="168" rx="11" ry="17" transform="rotate(-24 148 168)" fill="#8ccaec"/>
-<ellipse cx="100" cy="102" rx="66" ry="56" fill="#a5d8f3"/><path d="M128 51a66 56 0 0 1-32 107q52-34 32-107z" fill="#7fbfe6" opacity=".55"/>
+${(WEAR[S.wear]||WEAR.none)[3]||''}<ellipse cx="100" cy="102" rx="66" ry="56" fill="#a5d8f3"/><path d="M128 51a66 56 0 0 1-32 107q52-34 32-107z" fill="#7fbfe6" opacity=".55"/>
 <g class="earL"><path d="M58 60Q14 58 10 118q-1 34 18 32 20-3 24-42 2-24 16-40z" fill="#7fbfe6"/><path d="M46 74q-22 8-23 44 0 18 7 17 11-3 13-28 1-18 9-30z" fill="#ffb9c6"/></g>
 <g class="earR"><path d="M142 60q44-2 48 58 1 34-18 32-20-3-24-42-2-24-16-40z" fill="#6caeda"/><path d="M154 74q22 8 23 44 0 18-7 17-11-3-13-28-1-18-9-30z" fill="#f5a3b4"/></g>
 <path d="M100 50q-3-14 2-24" stroke="#4f9e54" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M102 28q-24 4-28-16 24-4 28 16zM102 28q24 0 26-20-24 0-26 20z" fill="#8fd694"/>
-${['gat','crown'].includes(S.wear)?'':'<path d="M70 63L62 35Q100 21 138 35L130 63Q100 50 70 63z" fill="#fff" stroke="#b9cbe0" stroke-width="2"/><path d="M122 30q9 2 16 5l-8 28q-7-4-14-5z" fill="#dbe6f2"/><path d="M68 54Q100 41 132 54l-2 9Q100 50 70 63z" fill="#ee8aa0"/><path transform="translate(100 36) scale(0.75)" d="M0 9c-20-11-9-24 0-15 9-9 20 4 0 15z" fill="#ff5b4a"/>'}
+<path d="M70 63L62 35Q100 21 138 35L130 63Q100 50 70 63z" fill="#fff" stroke="#b9cbe0" stroke-width="2"/><path d="M122 30q9 2 16 5l-8 28q-7-4-14-5z" fill="#dbe6f2"/><path d="M68 54Q100 41 132 54l-2 9Q100 50 70 63z" fill="#ee8aa0"/><path transform="translate(100 36) scale(0.75)" d="M0 9c-20-11-9-24 0-15 9-9 20 4 0 15z" fill="#ff5b4a"/>
 <g class="eyes"><ellipse cx="72" cy="100" rx="8" ry="10" fill="#33203a"/><ellipse cx="128" cy="100" rx="8" ry="10" fill="#33203a"/><circle cx="69" cy="96" r="3" fill="#fff"/><circle cx="125" cy="96" r="3" fill="#fff"/></g>
 <ellipse cx="55" cy="118" rx="11" ry="7" fill="#ff9db0"/><ellipse cx="145" cy="118" rx="11" ry="7" fill="#ff9db0"/>
 <ellipse cx="100" cy="122" rx="24" ry="17" fill="#e8f6fd"/><path d="M94 111h12l-6 7z" fill="#e0607c"/>
 <g fill="none" stroke="#33203a" stroke-width="3.5" stroke-linecap="round"><path class="smile" d="M88 121q6 8 12 0 6 8 12 0"/><path class="sad" d="M90 129q10-10 20 0"/></g><path class="joy" d="M87 121h26q-2 17-13 17t-13-17z" fill="#b52e4c"/>
-${(WEAR[S.wear]||WEAR.none)[2].replace('translate(100 48)','translate(148 62) scale(.7)')}</g></svg>`;
+${(WEAR[S.wear]||WEAR.none)[2]}</g></svg>`;
 const gran=()=>`<svg class="bun" viewBox="0 0 200 220" aria-label="파란 간호복을 입은 간호사 할머니" role="img">
 <ellipse cx="100" cy="213" rx="58" ry="8" fill="#1d2b52" opacity=".18"/>
 <g class="body">
@@ -309,7 +312,7 @@ const gran=()=>`<svg class="bun" viewBox="0 0 200 220" aria-label="파란 간호
 <path d="M60 142h80l7 50q-47 9-94 0z" fill="#6fb8ee"/><path d="M126 142h14l7 50q-12 3-24 4z" fill="#4a93d2"/><path d="M82 142l18 24 18-24z" fill="#fff"/>
 <path d="M76 146q-6 32 14 34 14 0 12-12M124 146q6 20-4 28" fill="none" stroke="#1d2b52" stroke-width="4" stroke-linecap="round"/><circle cx="119" cy="179" r="8" fill="#c9d4e2" stroke="#1d2b52" stroke-width="3"/>
 <rect x="60" y="164" width="20" height="13" rx="3" fill="#fff"/><path d="M64 169h12M64 173h8" stroke="#4a93d2" stroke-width="2"/>
-<path d="M88 140h24v14q-12 8-24 0z" fill="#f3b88b"/><circle cx="158" cy="124" r="22" fill="#b4bfcc"/><circle cx="155" cy="121" r="17" fill="#cfd7e0"/><path d="M145 124q2-13 13-12 9 2 7 11-3 7-10 5" fill="none" stroke="#98a5b3" stroke-width="3" stroke-linecap="round"/>
+${(WEAR[S.wear]||WEAR.none)[3]||''}<path d="M88 140h24v14q-12 8-24 0z" fill="#f3b88b"/><circle cx="158" cy="124" r="22" fill="#b4bfcc"/><circle cx="155" cy="121" r="17" fill="#cfd7e0"/><path d="M145 124q2-13 13-12 9 2 7 11-3 7-10 5" fill="none" stroke="#98a5b3" stroke-width="3" stroke-linecap="round"/>
 <path d="M100 42C54 40 36 76 41 116q8 14 20 16h78q12-2 20-16C164 76 146 40 100 42z" fill="#cfd7e0"/>
 <ellipse cx="100" cy="105" rx="55" ry="47" fill="#ffcfa6"/><path d="M130 66a55 47 0 0 1-26 86q42-32 26-86z" fill="#f3b88b" opacity=".5"/>
 <path d="M100 48C62 46 42 70 42 106 58 94 82 84 100 60z" fill="#dbe1e9"/><path d="M100 48c38-2 58 22 58 58-16-12-40-22-58-46z" fill="#bcc7d3"/>
@@ -321,8 +324,8 @@ const gran=()=>`<svg class="bun" viewBox="0 0 200 220" aria-label="파란 간호
 <g class="smile"><path d="M82 121h36q-3 18-18 18t-18-18z" fill="#a32b45"/><path d="M87 121h10v7H87zM103 121h10v7h-10z" fill="#fff"/></g>
 <path class="sad" d="M90 132q10-10 20 0" fill="none" stroke="#33203a" stroke-width="4" stroke-linecap="round"/>
 <g class="joy"><path d="M78 118h44q-3 27-22 27t-22-27z" fill="#a32b45"/><path d="M85 118h12v9H85zM103 118h12v9h-12z" fill="#fff"/><ellipse cx="100" cy="139" rx="10" ry="5" fill="#ff8a94"/></g>
-${['gat','crown'].includes(S.wear)?'':'<path d="M66 50L56 12Q100-6 144 12L134 50Q100 34 66 50z" fill="#fff" stroke="#b9cbe0" stroke-width="2"/><path d="M122 6q12 2 22 6l-10 38q-8-4-16-6z" fill="#dbe6f2"/><path d="M63 40Q100 25 137 40l-3 10Q100 34 66 50z" fill="#4a93d2"/><path d="M100 28c-20-11-9-24 0-15 9-9 20 4 0 15z" fill="#ff5b4a"/>'}
-${(WEAR[S.wear]||WEAR.none)[2].replace('translate(100 48)','translate(152 62) scale(.7)')}</g></svg>`;
+<path d="M66 50L56 12Q100-6 144 12L134 50Q100 34 66 50z" fill="#fff" stroke="#b9cbe0" stroke-width="2"/><path d="M122 6q12 2 22 6l-10 38q-8-4-16-6z" fill="#dbe6f2"/><path d="M63 40Q100 25 137 40l-3 10Q100 34 66 50z" fill="#4a93d2"/><path d="M100 28c-20-11-9-24 0-15 9-9 20 4 0 15z" fill="#ff5b4a"/>
+${(WEAR[S.wear]||WEAR.none)[2]}</g></svg>`;
 const dog=()=>`<svg class="bun" viewBox="0 0 120 130" aria-label="간호사 모자를 쓴 하얀 강아지" role="img"><ellipse cx="60" cy="125" rx="40" ry="5" fill="#1d2b52" opacity=".18"/><g class="wag"><path d="M88 104q24-4 20-32-20 2-24 24z" fill="#fff"/></g>
 <path d="M34 72h52q12 52-4 52H38q-16 0-4-52z" fill="#fff"/><path d="M72 72h14q12 52-4 52H70z" fill="#e8dfe4"/><path d="M34 74h52l4 34q-30 9-60 0z" fill="#8edcc3"/><path d="M74 74h12l4 34q-8 3-14 3z" fill="#62bda2"/><path d="M48 76l12 15 12-15z" fill="#fff"/><path transform="translate(46 98) scale(0.4)" d="M0 9c-20-11-9-24 0-15 9-9 20 4 0 15z" fill="#ff5b4a"/>
 <path d="M60 12c12-8 24 0 26 8 12 6 12 22 6 32-2 18-18 26-32 26S30 70 28 52c-6-10-6-26 6-32 2-8 14-16 26-8z" fill="#fff"/><path d="M30 24Q10 30 14 58q8 12 18 2zM90 24q20 6 16 34-8 12-18 2z" fill="#eadfd6"/>
@@ -376,6 +379,7 @@ function drawKb(){
     const small=S.lang==='ko'&&/^Key/.test(c)?k.en[1]:'';
     return`<g class="l" data-c="${c}"><text x="${k.x}" y="${k.y+9}" font-size="27">${main}</text>${twin?`<text x="${k.x+17}" y="${k.y-11}" font-size="14">${twin}</text>`:''}${small?`<text x="${k.x-17}" y="${k.y-12}" font-size="12" opacity=".7">${small}</text>`:''}${/Key[FJ]$/.test(c)?`<rect x="${k.x-10}" y="${k.y+18}" width="20" height="4" rx="2" fill="#1d2b52"/>`:''}</g>`};
   const E=Object.entries(KEYS),blank=[[45,32,90],[52,94,105],[832,94,135],[855,32,90],[112,218,225],[750,218,300]];
+  kb.setAttribute('viewBox',innerWidth<=560?'86 0 652 350':'0 0 900 350');
   kb.innerHTML=blank.map(([x,y,w])=>`<rect x="${x-w/2+3}" y="${y-28}" width="${w-6}" height="56" rx="13" fill="#fff6dc"/>`).join('')+E.map(e=>box(...e)).join('')+
    `<g id="hands">${[0,1].map(h=>`<path class="palm" d="${h?'M494 350q-14-50 2-76 60-26 134-4 26 34 14 80z':'M316 350q14-50-2-76-60-26-134-4-26 34-14 80z'}" fill="#ffe3d0" opacity=".9"/>`).join('')}${HOME.map((_,i)=>`<g class="fg"><line stroke="#1d2b52" stroke-width="42"/><line style="stroke:var(${FCOL[i]})" stroke-width="36"/><circle r="11" fill="#fff" opacity=".65"/></g>`).join('')}</g>`+E.map(e=>lab(...e)).join('');
   kb.querySelectorAll('.fg line').forEach(l=>l.setAttribute('stroke-linecap','round'));
@@ -451,16 +455,20 @@ function endLesson(){
 }
 
 /* ---------- vitamin catch ---------- */
+function admit(){let i;do i=rnd(PATIENTS.length);while(i===G.pat);G.pat=i;G.got=0;$('#patient').className='';$('#patient').innerHTML=`<b></b>${animal(i)}`;dose()}
+const dose=()=>$('#patient b').textContent=G.got>=G.need?'퇴원해요!':`${G.got} / ${G.need}`;
+function give(){if(G.got>=G.need)return;G.got++;dose();if(G.got<G.need)return;
+  G.home++;const g=G,el=$('#patient');el.className='well';mood(el,'party',1500);chime();setTimeout(()=>{if(G===g&&!g.over)admit()},1700)}
 const SPD={slow:15,normal:10.5,fast:7};
 function rainMenu(){
   open('rain','비타민 받기');mode='menu';
   const seg=(key,opts)=>`<div class="seg" style="background:var(--deep);margin-top:10px">${opts.map(([v,t])=>`<button data-set="${key}:${v}" aria-pressed="${S[key]===v}">${t}</button>`).join('')}</div>`;
-  panel(`<h2>비타민 받기</h2><p>비타민에 적힌 글자를 치면 ${who()}가 받아요. 세 개를 놓치면 끝나요.</p>${seg('kind',[['letters','글자'],['words','낱말']])}<br>${seg('speed',[['slow','천천히'],['normal','보통'],['fast','빠르게']])}<div class="cta"><button class="go" data-r2>시작</button></div>`);
+  panel(`<h2>비타민 받기</h2><p>비타민에 적힌 글자를 치면 ${who()}가 받아서 아픈 친구에게 줘요. 세 개를 놓치면 끝나요.</p>${seg('kind',[['letters','글자'],['words','낱말']])}<br>${seg('speed',[['slow','천천히'],['normal','보통'],['fast','빠르게']])}<div class="cta"><button class="go" data-r2>시작</button></div>`);
 }
 function startRain(){
   open('rain','비타민 받기');
   const seen=LESSONS[S.lang].filter((l,i)=>l.keys&&(i<2||S.stars[l.id])).flatMap(l=>[...l.keys]);
-  G={pool:S.kind==='words'?[...WORDS[S.lang],...FAV[S.lang]].map(w=>w[0]):seen,items:[],lives:3,score:0,combo:0,next:0,last:performance.now(),lock:null,n:0};hearts();$('#score').textContent='0';
+  G={pool:S.kind==='words'?[...WORDS[S.lang],...FAV[S.lang]].map(w=>w[0]):seen,items:[],lives:3,score:0,combo:0,next:0,last:performance.now(),lock:null,n:0,home:0,need:S.kind==='words'?4:8};hearts();admit();$('#score').textContent='0';
 }
 const hearts=()=>$('#hearts').innerHTML=`<span role="img" aria-label="남은 기회 ${G.lives}번">${[1,2,3].map(i=>`<svg viewBox="0 0 24 24"><path d="M12 21C-4 10 5 0 12 7c7-7 16 3 0 14z" fill="${i<=G.lives?'#ff5b4a':'#0004'}"/></svg>`).join('')}</span>`;
 function label(it){it.el.innerHTML=it.steps.length>1?`${esc(it.w)}<small>${it.steps.map((s,i)=>[s.ch===' '?'␣':esc(s.ch),i]).map(([c,i])=>i<it.i?`<s>${c}</s>`:c).join('')}</small>`:esc(it.w)}
@@ -483,11 +491,11 @@ function rainKey(match,code){
   if(it.i<it.steps.length){G.lock=it;label(it);aim();return}
   G.lock=null;G.items=G.items.filter(o=>o!==it);G.score++;G.combo++;$('#score').textContent=G.combo>2?`${G.score}개, ${G.combo}번 연속`:G.score;
   buddy.style.left=it.x+it.wd/2+'px';mood(buddy,'hop',320);it.el.classList.add('yum');it.el.style.transform=`translate(${it.x}px,${$('#stage').clientHeight-130}px) scale(.3)`;
-  setTimeout(()=>{it.el.remove();crumbs(it.x+it.wd/2,$('#stage').clientHeight-90)},220);if(it.steps.length>1)chime();aim();
+  setTimeout(()=>{it.el.remove();crumbs(it.x+it.wd/2,$('#stage').clientHeight-90)},220);give();if(it.steps.length>1)chime();aim();
 }
 function endRain(){
   G.over=true;const k=[S.lang,S.kind,S.speed].join('-'),old=S.best[k]||0,rec=G.score>old;if(rec)S.best[k]=G.score;const neu=award(G.score*(S.kind==='words'?3:1));
-  sWin();mood(buddy,'party',0);panel(`<h2>${rec?'새 기록이에요!':'수고하셨어요!'}</h2><p>${who()}가 비타민 <b class="jua">${G.score}</b>개를 받았어요. 최고 기록은 ${Math.max(old,G.score)}개예요.</p>${neu}<div class="cta"><button class="go" data-r2>한 번 더</button><button data-r>빠르기 바꾸기</button></div>`);
+  sWin();mood(buddy,'party',0);panel(`<h2>${rec?'새 기록이에요!':'수고하셨어요!'}</h2><p>${who()}가 비타민 <b class="jua">${G.score}</b>개를 받았어요. 최고 기록은 ${Math.max(old,G.score)}개예요.</p>${G.home?`<p>친구 ${G.home}명이 퇴원했어요!</p>`:''}${neu}<div class="cta"><button class="go" data-r2>한 번 더</button><button data-r>빠르기 바꾸기</button></div>`);
 }
 function pause(on){if(mode!=='rain'||!G||G.over||!!G.pause===on)return;G.pause=on;if(on){G.key=null;panel('<h2>잠깐 쉬어요</h2><p>비타민이 기다리고 있을게요.</p><div class="cta"><button class="go" data-p>계속하기</button></div>')}else{over.hidden=true;G.last=performance.now()}}
 
@@ -527,6 +535,7 @@ addEventListener('keydown',e=>{
   if(e.code==='Space'&&document.activeElement?.tagName==='BUTTON'&&mode==='guide')return;
   e.preventDefault();if(!e.repeat)press(e.code,e.shiftKey)});
 kb.addEventListener('pointerdown',e=>{const k=e.target.closest('.k');if(k&&over.hidden)press(k.dataset.c,false,true)});
+addEventListener('resize',()=>kb.setAttribute('viewBox',innerWidth<=560?'86 0 652 350':'0 0 900 350'));
 addEventListener('blur',()=>pause(true));document.addEventListener('visibilitychange',()=>document.hidden&&pause(true));
 over.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if('l'in d)startLesson(d.l);else if('r'in d)rainMenu();else if('r2'in d)startRain();else if('p'in d)pause(false);else if('stay'in d)stay();else if('home'in d)goHome();
