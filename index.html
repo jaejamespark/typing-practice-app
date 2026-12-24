@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>할머니 타자 보건소</title>
-<meta name="claude:search" content="A beginner typing game with a Korean interface for Hangul (2-beolsik) and English. A smiling nurse grandma with a silver hair bun and flower pin hops along vitamins, one per key, to help poorly baby animals get well at a village clinic. Animated hands over a colour-coded keyboard show which finger presses each key. Includes a hand position guide, step-by-step lessons, a falling vitamin game and outfits to unlock. Also: typing tutor, 한글 타자 연습, touch typing practice.">
+<title>할미의 병동 라운딩</title>
+<meta name="claude:search" content="A beginner typing game with a Korean interface for Hangul (2-beolsik) and English. A smiling nurse grandma does her ward rounds with a blue bunny, hopping along vitamins, one per key, so the animal patient in each room can go home. Animated hands over a colour-coded keyboard show which finger presses each key. Includes a hand position guide, step-by-step lessons, a falling vitamin game and outfits to unlock. Also: typing tutor, 한글 타자 연습, touch typing practice.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
 <style>
@@ -26,7 +26,7 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 .seg button[aria-pressed=true]{background:var(--moon);color:var(--ink)}
 
 /* home */
-#home{min-height:100%;background:linear-gradient(var(--sky),var(--sky2) 640px)}
+#home{min-height:100%;background:#d9f0ee}
 .hero{position:relative;height:min(660px,92vh);min-height:560px;overflow:hidden}
 .hero>svg.bg{position:absolute;inset:0;width:100%;height:100%}
 .heroText{position:relative;z-index:2;padding:clamp(20px,4vw,44px) max(5vw,16px);color:var(--ink);max-width:720px}
@@ -58,9 +58,8 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 .bar .jua{font-size:24px;flex:1}
 .bar button{min-height:44px;padding:8px 16px}
 #prog{height:8px;background:#0003}#prog i{display:block;height:100%;width:0;background:var(--moon);transition:width .25s}
-#stage{position:relative;flex:1;min-height:350px;overflow:hidden;overflow:clip;background:linear-gradient(var(--sky),var(--sky2))}
+#stage{position:relative;flex:1;min-height:350px;overflow:hidden;overflow:clip;background:#d9f0ee}
 #stage>svg.bg{position:absolute;inset:0;width:100%;height:100%}
-#floor{position:absolute;left:-10%;right:-10%;bottom:-60px;height:120px;border-radius:50% 50% 0 0/70% 70% 0 0;background:var(--moon);box-shadow:inset 0 10px 0 #fff6dc}
 #card{position:absolute;z-index:3;top:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);text-align:center;background:var(--paper);border-radius:24px;padding:8px 26px 10px;box-shadow:0 6px 0 #0002}
 #card .big{font:clamp(32px,5vw,46px)/1.15 "Jua","Apple SD Gothic Neo",sans-serif;white-space:pre-wrap}
 #card .big.long{font-size:clamp(24px,3.4vw,34px)}
@@ -107,7 +106,7 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 #over .cta button:not(.go){background:var(--moon)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 
-#patient{position:absolute;right:5%;bottom:74px;width:112px}
+#patient{position:absolute;right:max(5%,24px);bottom:74px;width:112px}
 .pat{display:block;width:100%;overflow:visible}.pat .fine,.well .pat .ill{display:none}.well .pat .fine{display:block}
 .pat .shiver{transform-origin:50% 100%;transform-box:fill-box;animation:shiver 1.8s ease-in-out infinite}.well .pat .shiver{animation:none}
 @keyframes shiver{0%,60%,100%{transform:none}70%,90%{transform:rotate(-2deg)}80%{transform:rotate(2deg)}}
@@ -117,6 +116,10 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 
 #play.rain #patient{left:16px;right:auto;bottom:20px;width:88px;z-index:1}
 #patient b{display:block;width:max-content;margin:0 auto 4px;padding:2px 12px;border-radius:14px;background:var(--paper);font:20px/1.4 "Jua","Apple SD Gothic Neo",sans-serif}
+
+.bd{position:absolute;bottom:0;left:50%;width:200px;margin-left:-100px;overflow:visible}#patient .pat{position:relative}
+#path .rm{font:19px/1.3 "Jua","Apple SD Gothic Neo",sans-serif;align-self:flex-start;background:var(--deep);color:#fff;padding:1px 12px;border-radius:12px;margin-bottom:4px}
+@media(max-width:560px){.bd{width:130px;margin-left:-65px}}
 
 /* bunny */
 .bun{display:block;width:100%;height:auto;overflow:visible}
@@ -137,7 +140,6 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 .party{animation:party .55s ease-in-out infinite}
 @keyframes party{50%{transform:translateY(-34px) rotate(7deg) scale(.96,1.06)}}
 @media(max-width:720px){.hero{height:760px}#cast{right:50%;transform:translateX(50%)}#say{right:auto;left:12%}#tip{font-size:22px}}
-@media(max-width:800px){.hero use[href="#cloud"]{display:none}}
 @media(max-height:760px) and (min-width:721px){#stage{min-height:250px}#kb{width:min(100%,900px,max(480px,calc((100vh - 396px)*2.57)))}#over{position:fixed;z-index:20}#play.guide #buddy,#play.guide #pal{display:none}}
 @media(max-width:560px){.bar{gap:8px;padding:8px 10px}.bar .jua{font-size:19px;line-height:1.25}.bar button{font-size:18px;padding:8px 11px}#play.lesson #pal{display:none}}
 .wag{transform-origin:0 100%;animation:wag .4s ease-in-out infinite alternate}
@@ -148,14 +150,15 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="house" viewBox="0 0 560 270" overflow="visible">
-<path d="M36 238h488l14 32H22z" fill="#b9b3a8"/><path d="M36 238h488l5 12H31z" fill="#d6d0c4"/>
-<path d="M60 96h440v132H60z" fill="#fff4dd"/><path d="M60 96h440v26Q280 100 60 122z" fill="#dcc7a0"/>
-<g fill="#8d5a38"><path d="M56 96h15v134H56zM196 96h15v134h-15zM349 96h15v134h-15zM489 96h15v134h-15z"/><path d="M40 222h480v18H40z" fill="#b47a4c"/><path d="M40 234h480v8H40z"/></g>
-<g fill="#fffdf4" stroke="#8d5a38" stroke-width="5"><path d="M222 126h55v92h-55zM283 126h55v92h-55zM96 134h76v56H96zM388 134h76v56h-76z"/></g>
-<path d="M240 126v92M258 126v92M301 126v92M319 126v92M222 156h55M222 188h55M283 156h55M283 188h55M121 134v56M147 134v56M96 162h76M413 134v56M439 134v56M388 162h76" stroke="#8d5a38" stroke-width="2.500"/>
-<path d="M198 100h164v30H198z" fill="#fff" stroke="#3a74cf" stroke-width="4"/><text x="290" y="122" text-anchor="middle" font-size="20" fill="#1d2b52" font-family="Jua,Apple SD Gothic Neo,sans-serif">할머니 보건소</text><path transform="translate(217 115) scale(0.6)" d="M0 9c-20-11-9-24 0-15 9-9 20 4 0 15z" fill="#ff5b4a"/><path d="M-14 92Q62 78 112 14h336q50 64 126 78-12 22-34 18Q280 82 20 110q-22 4-34-18z" fill="#53627f"/><path d="M448 14q50 64 126 78-12 22-34 18-40-6-90-10Q440 60 400 14z" fill="#3f4c68"/>
-<path d="M150 18Q130 70 92 98M196 18Q186 66 160 94M242 18Q238 62 226 91M288 18v72M334 18q6 44 16 73M380 18q12 48 36 76" stroke="#7483a1" stroke-width="4" fill="none"/><path d="M100 8q180 12 360 0v14q-180 10-360 0z" fill="#3f4c68"/><path d="M12 109Q280 82 548 109" stroke="#c9b48c" stroke-width="5" fill="none"/></symbol>
+<symbol id="win" viewBox="0 0 220 180" overflow="visible"><rect width="220" height="164" rx="10" fill="#fff"/><path d="M12 12h196v140H12z" fill="#9ad6f7"/><path d="M12 116q60-34 110-14t86-8v58H12z" fill="#93c78c"/><use href="#cloud" x="30" y="28" width="84" height="32"/><svg x="130" y="40" width="76" height="112" viewBox="0 0 76 112"><use href="#tree" x="0" y="8" width="84" height="110"/></svg><path d="M106 12h8v140h-8z" fill="#fff"/><path d="M-8 160h236v14H-8z" fill="#e9d7b5"/></symbol>
+<symbol id="door" viewBox="0 0 130 250" overflow="visible"><path d="M0 0h130v250H0z" fill="#fff"/><path d="M9 9h112v241H9z" fill="#f2c998"/><path d="M95 9h26v241H95z" fill="#dfae78"/><rect x="38" y="34" width="54" height="70" rx="8" fill="#bfe6f7"/><path d="M44 98l40-58" stroke="#fff" stroke-width="6" opacity=".7"/><rect x="100" y="126" width="9" height="40" rx="4" fill="#fff"/><path transform="translate(65 140) scale(0.9)" d="M0 9c-20-11-9-24 0-15 9-9 20 4 0 15z" fill="#ff5b4a"/></symbol>
+<symbol id="desk" viewBox="0 0 460 230" overflow="visible"><path d="M70 60h110v-62H70z" fill="#33467f"/><path d="M78 6h94v46H78z" fill="#bfe6f7"/><path d="M86 32h18l8-16 10 28 8-12h34" stroke="#ff5b4a" stroke-width="4" fill="none"/><path d="M116 60h18v14h-18z" fill="#25335f"/>
+<path d="M280 74V38h52v36z" fill="#fff"/><path d="M288 48h36M288 58h26" stroke="#74b9e0" stroke-width="4"/><use href="#jar" x="352" y="16" width="52" height="58"/>
+<path d="M10 86h440v144H10z" fill="#fff"/><path d="M340 86h110v144H340z" fill="#e3edf5"/><path d="M10 206h440v24H10z" fill="#74b9e0"/><rect y="70" width="460" height="22" rx="8" fill="#f2c998"/><path d="M350 70h102q8 0 8 11t-8 11H350z" fill="#dfae78"/>
+<rect x="128" y="112" width="204" height="66" rx="16" fill="#3a74cf"/><text x="244" y="156" text-anchor="middle" font-size="34" fill="#fff" font-family="Jua,Apple SD Gothic Neo,sans-serif">할미 병동</text><path transform="translate(158 145) scale(1)" d="M0 9c-20-11-9-24 0-15 9-9 20 4 0 15z" fill="#ff5b4a"/></symbol>
+<symbol id="bed" viewBox="0 0 260 170" overflow="visible"><ellipse cx="130" cy="164" rx="126" ry="7" fill="#1d2b52" opacity=".14"/><path d="M10 40h14v122H10zM236 70h14v92h-14z" fill="#9db4cc"/><path d="M16 108h228v18H16z" fill="#7f9ab8"/><rect x="18" y="80" width="226" height="34" rx="12" fill="#fff"/><rect x="26" y="62" width="70" height="30" rx="14" fill="#fff" stroke="#d3e0ec" stroke-width="3"/><path d="M96 74h134q14 0 14 14v32H96q10-24 0-46z" fill="#8edcc3"/><path d="M200 74h30q14 0 14 14v32h-44z" fill="#62bda2"/><path d="M96 74h22q8 24 0 46H96q10-24 0-46z" fill="#fff"/><circle cx="17" cy="164" r="6" fill="#4b5f7d"/><circle cx="243" cy="164" r="6" fill="#4b5f7d"/></symbol>
+<symbol id="iv" viewBox="0 0 80 260" overflow="visible"><path d="M40 10v236M14 14h52M16 250l24-14 24 14" stroke="#9db4cc" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M44 18h34v50q0 10-10 10H54q-10 0-10-10z" fill="#e6f6ff" stroke="#9db4cc" stroke-width="2"/><path d="M46 42h30v26q0 8-8 8H54q-8 0-8-8z" fill="#ffd86b"/><path transform="translate(61 56) scale(0.6)" d="M0 9c-20-11-9-24 0-15 9-9 20 4 0 15z" fill="#ff5b4a"/><path d="M61 78q2 60-30 86" stroke="#74b9e0" stroke-width="3" fill="none"/></symbol>
+<symbol id="clock" viewBox="0 0 80 80" overflow="visible"><circle cx="40" cy="40" r="38" fill="#33467f"/><circle cx="40" cy="40" r="31" fill="#fff"/><path d="M40 20v20l14 8" stroke="#1d2b52" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
 <symbol id="tree" viewBox="0 0 320 420" overflow="visible"><path d="M150 420q14-90-4-190l-54-60 14-10 46 44 4-90h16l0 96 60-50 10 12-58 70q-8 90 14 178z" fill="#84563a"/><path d="M176 236l66-64 6 8-58 70q-8 90 14 170h-22q10-90-6-184z" fill="#6a4230"/>
 <path d="M40 190C-20 180-4 100 46 100 40 40 110 10 150 40c40-40 120-10 116 50 60 10 60 90 6 100-30 30-80 24-100 0-30 30-100 30-132 0z" fill="#7dbb62"/><path d="M266 90c60 10 60 90 6 100-30 30-80 24-100 0 70 0 110-50 94-100z" fill="#5c9c4c"/><path d="M60 110q6-46 60-50M170 60q30-22 60 4" stroke="#a5d788" stroke-width="10" stroke-linecap="round" fill="none"/>
 <g fill="#ff8a3d"><circle cx="60" cy="150" r="13"/><path d="M53 140h14l-7 7z" fill="#3f7a3c"/><circle cx="108" cy="190" r="13"/><path d="M101 180h14l-7 7z" fill="#3f7a3c"/><circle cx="120" cy="110" r="13"/><path d="M113 100h14l-7 7z" fill="#3f7a3c"/><circle cx="170" cy="150" r="13"/><path d="M163 140h14l-7 7z" fill="#3f7a3c"/><circle cx="205" cy="96" r="13"/><path d="M198 86h14l-7 7z" fill="#3f7a3c"/><circle cx="232" cy="170" r="13"/><path d="M225 160h14l-7 7z" fill="#3f7a3c"/><circle cx="280" cy="140" r="13"/><path d="M273 130h14l-7 7z" fill="#3f7a3c"/></g></symbol>
@@ -164,28 +167,20 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 </defs></svg>
 <main id="home">
   <section class="hero">
-    <svg class="bg" viewBox="0 0 1200 660" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <use href="#cloud" x="560" y="60" width="170" height="64"/><use href="#cloud" x="960" y="30" width="130" height="50"/><use href="#cloud" x="760" y="150" width="110" height="42"/>
-      <path d="M0 470Q180 360 400 430T820 400T1200 420V660H0z" fill="#b7dcb4"/><path d="M0 520Q260 440 560 490T1200 480V660H0z" fill="#93c78c"/>
-      <use href="#house" x="500" y="262" width="520" height="251"/><use href="#tree" x="960" y="150" width="290" height="380"/>
-      <path d="M0 540Q340 486 720 506T1200 510V660H0z" fill="#f8e4b4"/><path d="M0 540Q340 486 720 506T1200 510v10Q960 520 720 518T0 554z" fill="#fff6dc"/>
-      <g fill="#ecd096"><ellipse cx="230" cy="624" rx="60" ry="10"/><ellipse cx="480" cy="560" rx="36" ry="7"/><ellipse cx="1110" cy="610" rx="50" ry="9"/></g>
-      <use href="#jar" x="40" y="452" width="92" height="101"/><use href="#jar" x="122" y="476" width="78" height="86"/><use href="#jar" x="190" y="496" width="60" height="66"/>
-      <g transform="translate(290 474)"><ellipse cx="60" cy="102" rx="78" ry="10" fill="#1d2b52" opacity=".16"/><path d="M36 26V10q0-10 10-10h28q10 0 10 10v16" fill="none" stroke="#1d2b52" stroke-width="8"/><rect y="22" width="120" height="78" rx="14" fill="#ff8f86"/><path d="M92 22h14q14 0 14 14v50q0 14-14 14H92z" fill="#de655d"/><path d="M0 48h120v7H0z" fill="#fff" opacity=".6"/><circle cx="60" cy="60" r="24" fill="#fff"/><path transform="translate(60 60) scale(1.25)" d="M0 9c-20-11-9-24 0-15 9-9 20 4 0 15z" fill="#ff5b4a"/></g>
-    </svg>
+    <svg class="bg" viewBox="0 0 1200 660" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 0h1200v660H0z" fill="#d9f0ee"/><path d="M0 396h1200v264H0z" fill="#a9d9d2"/><path d="M0 390h1200v14H0z" fill="#fff"/><path d="M0 426h1200v9H0z" fill="#e9c795"/><path d="M0 512h1200v148H0z" fill="#f8e4b4"/><path d="M0 500h1200v12H0z" fill="#fff"/><path d="M0 512h1200v8H0z" fill="#ecd096"/><use href="#win" x="700" y="96" width="236" height="193"/><use href="#clock" x="985" y="120" width="72" height="72"/><use href="#door" x="1064" y="262" width="130" height="250"/><use href="#desk" x="540" y="300" width="470" height="235"/><use href="#bed" x="30" y="430" width="262" height="171"/><use href="#iv" x="268" y="352" width="68" height="221"/><g transform="translate(330 486)"><ellipse cx="60" cy="102" rx="78" ry="10" fill="#1d2b52" opacity=".16"/><path d="M36 26V10q0-10 10-10h28q10 0 10 10v16" fill="none" stroke="#1d2b52" stroke-width="8"/><rect y="22" width="120" height="78" rx="14" fill="#ff8f86"/><path d="M92 22h14q14 0 14 14v50q0 14-14 14H92z" fill="#de655d"/><path d="M0 48h120v7H0z" fill="#fff" opacity=".6"/><circle cx="60" cy="60" r="24" fill="#fff"/><path transform="translate(60 60) scale(1.25)" d="M0 9c-20-11-9-24 0-15 9-9 20 4 0 15z" fill="#ff5b4a"/></g></svg>
     <div class="heroText">
       <div class="seg" role="group" aria-label="연습할 언어"><button id="lko">한국어</button><button id="len">영어</button></div>
-      <h1>할머니 타자 보건소</h1>
-      <p>글자를 치면 간호사 할머니가 비타민을 밟고 폴짝폴짝, 아픈 친구를 고쳐 줘요. 어느 손가락을 쓰는지 색깔 손이 알려 드려요.</p>
+      <h1>할미의 병동 라운딩</h1>
+      <p>글자를 치면 간호사 할미가 병실을 돌며 아픈 친구를 돌봐요. 어느 손가락을 쓰는지 색깔 손이 알려 드려요.</p>
       <div class="cta"><button class="go" id="start"></button><button id="bGuide">손가락 자리 배우기</button><button id="bRain">비타민 받기</button></div>
     </div>
     <div id="cast"><div id="say" class="jua" aria-live="polite"></div><div id="heroDog"></div><div id="heroGran"></div><div id="heroBunny"></div></div>
   </section>
   <section class="ground"><div>
-    <h2>연습하기</h2><p>연습을 마치면 친구가 퇴원을 해요. <span id="healed"></span></p>
+    <h2>오늘의 라운딩</h2><p>연습을 마치면 친구가 퇴원을 해요. <span id="healed"></span></p>
     <div id="path"></div>
     <h2>누가 뛸까요?</h2><p>다른 친구는 따라가며 응원해요.</p>
-    <div class="seg" role="group" aria-label="뛸 친구" style="background:var(--deep);margin-top:12px"><button data-hero="gran">할머니</button><button data-hero="bun">달콩이</button></div>
+    <div class="seg" role="group" aria-label="뛸 친구" style="background:var(--deep);margin-top:12px"><button data-hero="gran">할미</button><button data-hero="bun">총각</button></div>
     <h2>옷장</h2><p id="purse"></p>
     <div id="closet"></div>
   </div></section>
@@ -194,7 +189,7 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 <main id="play" hidden>
   <div class="bar"><button class="plain" id="back">처음으로</button><span class="jua" id="ttl"></span><span id="hearts"></span><span class="jua" id="score" style="flex:none"></span><button class="plain" id="snd"></button></div>
   <div id="prog"><i></i></div>
-  <div id="stage"><svg class="bg" viewBox="0 0 1200 310" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#cloud" x="90" y="40" width="150" height="56"/><use href="#cloud" x="330" y="96" width="90" height="34"/><use href="#cloud" x="860" y="36" width="120" height="45"/><path d="M0 230Q200 170 460 216T900 200T1200 216V310H0z" fill="#b7dcb4"/><path d="M0 262Q300 220 640 250T1200 240V310H0z" fill="#93c78c"/><use href="#house" x="640" y="122" width="330" height="159"/><use href="#tree" x="1010" y="40" width="190" height="249"/><use href="#jar" x="30" y="226" width="56" height="62"/><use href="#jar" x="84" y="240" width="46" height="51"/></svg><div id="floor"></div><div id="patient"></div><div id="track"></div><div id="drops"></div><div id="pal"></div><div id="buddy"></div>
+  <div id="stage"><svg class="bg" viewBox="0 0 1200 310" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 0h1200v310H0z" fill="#d9f0ee"/><path d="M0 140h1200v170H0z" fill="#a9d9d2"/><path d="M0 134h1200v14H0z" fill="#fff"/><path d="M0 170h1200v9H0z" fill="#e9c795"/><path d="M0 208h1200v102H0z" fill="#f8e4b4"/><path d="M0 196h1200v12H0z" fill="#fff"/><path d="M0 208h1200v8H0z" fill="#ecd096"/><use href="#door" x="40" y="36" width="90" height="173"/><use href="#win" x="190" y="18" width="130" height="106"/><use href="#clock" x="368" y="30" width="44" height="44"/><use href="#win" x="700" y="18" width="130" height="106"/><use href="#desk" x="560" y="120" width="220" height="110"/><use href="#door" x="880" y="36" width="90" height="173"/><use href="#win" x="1030" y="18" width="130" height="106"/></svg><div id="patient"></div><div id="track"></div><div id="drops"></div><div id="pal"></div><div id="buddy"></div>
     <div id="card"><div class="big"></div><div id="made"></div><div class="sub"></div><div class="cta" id="gnav" style="justify-content:center;margin:8px 0" hidden><button id="gprev">이전</button><button id="gnext" class="go" style="font-size:23px">다음</button></div></div>
     <div id="over" hidden></div></div>
   <div id="tip" aria-live="polite"></div>
@@ -239,7 +234,7 @@ const stepsOf=(text,lang)=>[...text].flatMap((c,ci)=>keysOf(c).map((ch,ki)=>({ch
 /* ---------- lessons ---------- */
 const W=s=>s.split(',').map(p=>p.split('='));
 const WORDS={
- ko:W('건강=health,병원=hospital,약국=pharmacy,비타민=vitamin,체온계=thermometer,의사=doctor,환자=patient,감기=cold,붕대=bandage,마스크=mask,혈압=blood pressure,구급차=ambulance,운동=exercise,휴식=rest,퇴원=going home from hospital,토끼=rabbit,나무=tree,하늘=sky,사랑=love,친구=friend,고양이=cat,우유=milk,사과=apple,구름=cloud,노래=song,가족=family,행복=happiness,꽃=flower,할머니=grandma,조끼=vest'),
+ ko:W('건강=health,병동=hospital ward,병실=patient room,라운딩=ward rounds,침대=bed,병원=hospital,약국=pharmacy,비타민=vitamin,체온계=thermometer,의사=doctor,환자=patient,감기=cold,붕대=bandage,마스크=mask,혈압=blood pressure,구급차=ambulance,운동=exercise,휴식=rest,퇴원=going home from hospital,토끼=rabbit,나무=tree,하늘=sky,사랑=love,친구=friend,고양이=cat,우유=milk,사과=apple,구름=cloud,노래=song,가족=family,행복=happiness,꽃=flower,할미=grandma,조끼=vest'),
  en:W('doctor=의사,mask=마스크,medicine=약,patient=환자,bunny=토끼,star=별,vitamin=비타민,milk=우유,happy=행복한,jump=점프,cloud=구름,tree=나무,love=사랑,friend=친구,apple=사과,cat=고양이,music=음악,sleep=잠,school=학교,flower=꽃,summer=여름,book=책,bread=빵,water=물,smile=미소,river=강,snow=눈,quick=빠른,zebra=얼룩말,box=상자,sky=하늘,nurse=간호사,health=건강')};
 const FAV={
  ko:W('두바이 초콜릿=Dubai chocolate,머랭빵=meringue bread,빙수=shaved ice dessert,소금빵=salt bread,딸기=strawberry,치킨=fried chicken,하리보=Haribo gummies,오렌지 주스=orange juice,영화 보기=watching movies,미국 여행=trip to America,영탁=Young Tak,콘서트=concert,미술관=art museum,강아지=puppy,간호사=nurse,청진기=stethoscope,반창고=sticking plaster'),
@@ -248,13 +243,13 @@ const LESSONS={ko:[
  {id:'k1',n:'왼손 기본 자리',keys:'ㅁㄴㅇㄹ'},{id:'k2',n:'오른손 기본 자리',keys:'ㅓㅏㅣ'},{id:'k3',n:'가운데로 뻗기',keys:'ㅎㅗ'},
  {id:'k4',n:'첫 낱말',words:W('나=me,너=you,아이=child,오리=duck,머리=head,하나=one,나라=country,이마=forehead,어머니=mother,호랑이=tiger')},
  {id:'k5',n:'왼손 윗줄',keys:'ㅂㅈㄷㄱㅅ'},{id:'k6',n:'오른손 윗줄',keys:'ㅛㅕㅑㅐㅔ'},{id:'k7',n:'왼손 아랫줄',keys:'ㅋㅌㅊㅍ'},{id:'k8',n:'아랫줄 모음',keys:'ㅠㅜㅡ'},
- {id:'k9',n:'시프트 쌍둥이 글자',keys:'ㅃㅉㄸㄲㅆㅒㅖ'},{id:'k10',n:'보건소 낱말',words:WORDS.ko},{id:'k12',n:'할머니가 좋아하는 것',words:FAV.ko},
- {id:'k11',n:'짧은 문장',words:W('할머니 최고예요=Grandma is the best,안녕 토끼야=Hi bunny,딸기 빙수 주세요=Strawberry shaved ice please,약 먹고 푹 쉬어요=Take your medicine and rest,오늘도 건강하세요=Stay healthy today,같이 놀아요=Let us play together'),all:1}],
+ {id:'k9',n:'시프트 쌍둥이 글자',keys:'ㅃㅉㄸㄲㅆㅒㅖ'},{id:'k10',n:'병동 낱말',words:WORDS.ko},{id:'k12',n:'할미가 좋아하는 것',words:FAV.ko},
+ {id:'k11',n:'짧은 문장',words:W('할미 최고예요=Grandma is the best,안녕 토끼야=Hi bunny,딸기 빙수 주세요=Strawberry shaved ice please,약 먹고 푹 쉬어요=Take your medicine and rest,오늘도 건강하세요=Stay healthy today,같이 놀아요=Let us play together'),all:1}],
 en:[
  {id:'e1',n:'왼손 기본 자리',keys:'asdf'},{id:'e2',n:'오른손 기본 자리',keys:'jkl;'},{id:'e3',n:'가운데로 뻗기',keys:'gh'},
  {id:'e4',n:'첫 낱말',words:W('sad=슬픈,ask=묻다,hall=복도,glass=유리,flag=깃발,salad=샐러드,half=절반,dad=아빠,gas=가스,flash=번쩍임')},
  {id:'e5',n:'왼손 윗줄',keys:'qwert'},{id:'e6',n:'오른손 윗줄',keys:'yuiop'},{id:'e7',n:'왼손 아랫줄',keys:'zxcvb'},{id:'e8',n:'오른손 아랫줄',keys:'nm,.'},
- {id:'e9',n:'보건소 낱말',words:WORDS.en},{id:'e12',n:'할머니가 좋아하는 것',words:FAV.en},{id:'e10',n:'시프트로 대문자',keys:'AJSKDLFGH'},
+ {id:'e9',n:'병동 낱말',words:WORDS.en},{id:'e12',n:'할미가 좋아하는 것',words:FAV.en},{id:'e10',n:'시프트로 대문자',keys:'AJSKDLFGH'},
  {id:'e11',n:'짧은 문장',words:W('Hello bunny.=안녕 토끼야,I like strawberries.=딸기를 좋아해요,I am a nurse.=나는 간호사예요,Jump up high.=높이 뛰어요,See you soon.=곧 만나요'),all:1}]};
 const VITA=[['#a9dcf8','#74b9e0'],['#ffc2d1','#f093a9'],['#c9efc0','#96cf8b'],['#ffdf8e','#efb84c'],['#dccbfa','#b79ce6']];
 const paint=i=>`--c:${VITA[i%5][0]};--c2:${VITA[i%5][1]}`;
@@ -283,7 +278,7 @@ const WEAR={none:['기본 차림',0,''],
  specs:['별 안경',150,'<g fill="none" stroke="#ff5b4a" stroke-width="6" stroke-linejoin="round"><path id="sg" d="M70 78l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1z"/><path d="M130 78l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1zM89 95h22"/></g>'],
  gat:['간호사 망토',300,'','<path d="M72 140Q30 152 30 200q22 8 38 0 4-34 24-52z" fill="#2f4a8f"/><path d="M128 140q42 12 42 60-22 8-38 0-4-34-24-52z" fill="#233a75"/><path d="M92 148q-20 18-24 52l-8 2q4-36 24-56zM108 148q20 18 24 52l8 2q-4-36-24-56z" fill="#ff6b5e"/><circle cx="100" cy="156" r="6" fill="#ffd34d"/>'],
  crown:['황금 하트 청진기',500,'','<path d="M74 146q-4 34 16 36 16 0 14-14M126 146q6 18-4 26" fill="none" stroke="#f2b632" stroke-width="6" stroke-linecap="round"/><path transform="translate(119 184) scale(1.15)" d="M0 9c-20-11-9-24 0-15 9-9 20 4 0 15z" fill="#ffd34d"/><path transform="translate(119 184) scale(0.6)" d="M0 9c-20-11-9-24 0-15 9-9 20 4 0 15z" fill="#fff3c4"/>']};
-const bunny=()=>`<svg class="bun" viewBox="0 0 200 220" aria-label="분홍 간호복을 입은 파란 토끼 달콩이" role="img">
+const bunny=()=>`<svg class="bun" viewBox="0 0 200 220" aria-label="분홍 간호복을 입은 파란 토끼 총각" role="img">
 <ellipse cx="100" cy="213" rx="62" ry="8" fill="#1d2b52" opacity=".18"/>
 <g class="body">
 <circle cx="158" cy="176" r="15" fill="#e8f6fd"/>
@@ -302,7 +297,7 @@ ${(WEAR[S.wear]||WEAR.none)[3]||''}<ellipse cx="100" cy="102" rx="66" ry="56" fi
 <ellipse cx="100" cy="122" rx="24" ry="17" fill="#e8f6fd"/><path d="M94 111h12l-6 7z" fill="#e0607c"/>
 <g fill="none" stroke="#33203a" stroke-width="3.5" stroke-linecap="round"><path class="smile" d="M88 121q6 8 12 0 6 8 12 0"/><path class="sad" d="M90 129q10-10 20 0"/></g><path class="joy" d="M87 121h26q-2 17-13 17t-13-17z" fill="#b52e4c"/>
 ${(WEAR[S.wear]||WEAR.none)[2]}</g></svg>`;
-const gran=()=>`<svg class="bun" viewBox="0 0 200 220" aria-label="파란 간호복을 입은 간호사 할머니" role="img">
+const gran=()=>`<svg class="bun" viewBox="0 0 200 220" aria-label="파란 간호복을 입은 간호사 할미" role="img">
 <ellipse cx="100" cy="213" rx="58" ry="8" fill="#1d2b52" opacity=".18"/>
 <g class="body">
 <path d="M66 182h68l3 24H104l-4-10-4 10H63z" fill="#5aa6e0"/><path d="M116 182h18l3 24h-16z" fill="#3f86c4"/>
@@ -330,7 +325,7 @@ const dog=()=>`<svg class="bun" viewBox="0 0 120 130" aria-label="간호사 모�
 <path d="M34 72h52q12 52-4 52H38q-16 0-4-52z" fill="#fff"/><path d="M72 72h14q12 52-4 52H70z" fill="#e8dfe4"/><path d="M34 74h52l4 34q-30 9-60 0z" fill="#8edcc3"/><path d="M74 74h12l4 34q-8 3-14 3z" fill="#62bda2"/><path d="M48 76l12 15 12-15z" fill="#fff"/><path transform="translate(46 98) scale(0.4)" d="M0 9c-20-11-9-24 0-15 9-9 20 4 0 15z" fill="#ff5b4a"/>
 <path d="M60 12c12-8 24 0 26 8 12 6 12 22 6 32-2 18-18 26-32 26S30 70 28 52c-6-10-6-26 6-32 2-8 14-16 26-8z" fill="#fff"/><path d="M30 24Q10 30 14 58q8 12 18 2zM90 24q20 6 16 34-8 12-18 2z" fill="#eadfd6"/>
 <circle cx="46" cy="44" r="5" fill="#33203a"/><circle cx="74" cy="44" r="5" fill="#33203a"/><path d="M53 52h14l-7 8z" fill="#33203a"/><path d="M52 62h16q-1 12-8 12t-8-12z" fill="#ff8a94"/><path d="M41 26L35 5Q60-5 85 5L79 26Q60 17 41 26z" fill="#fff" stroke="#b9cbe0" stroke-width="2"/><path d="M39 19Q60 10 81 19l-2 7Q60 17 41 26z" fill="#62bda2"/><path transform="translate(60 7) scale(0.55)" d="M0 9c-20-11-9-24 0-15 9-9 20 4 0 15z" fill="#ff5b4a"/></svg>`;
-const buddy=$('#buddy'),pal=$('#pal'),isGran=()=>S.hero!=='bun',who=()=>isGran()?'할머니':'달콩이';
+const buddy=$('#buddy'),pal=$('#pal'),isGran=()=>S.hero!=='bun',who=()=>isGran()?'할미':'총각';
 let palT;
 function mood(el,c,ms=360){el.classList.remove('hop','oops','party');void el.offsetWidth;el.classList.add(c);clearTimeout(el.moodT);if(ms)el.moodT=setTimeout(()=>el.classList.remove(c),ms);
   if(el===buddy&&c!=='oops'){clearTimeout(palT);palT=setTimeout(()=>mood(pal,c,ms),c==='party'?200:90)}}
@@ -428,7 +423,7 @@ function startLesson(id){
     const mix=shuffle([...ks,...ks,...ks.slice(0,4),...shuffle(prev).slice(0,4)]);words=[...ks.flatMap(k=>Array(reps).fill([k])),...mix.map(k=>[k])]}
   else words=shuffle(L.words).slice(0,L.all?3:8);
   const steps=words.flatMap((w,wi)=>stepsOf(w[0],S.lang).map(s=>({...s,wi})));
-  const pi=LESSONS[S.lang].indexOf(L);$('#patient').innerHTML=animal(pi);G={L,pi,words,steps,i:0,miss:0,bad:{},t0:0,act:0,clean:true};
+  const pi=LESSONS[S.lang].indexOf(L);$('#patient').innerHTML=`<b>${pi+1}호실</b><svg class="bd" viewBox="0 0 260 170" aria-hidden="true"><use href="#bed" width="260" height="170"/></svg>${animal(pi)}`;G={L,pi,words,steps,i:0,miss:0,bad:{},t0:0,act:0,clean:true};
   track.innerHTML=steps.map((s,i)=>`<div class="stone" style="left:${i*92}px;${paint(s.wi)}">${s.ch===' '?'␣':esc(s.ch)}</div>`).join('');showStep();
 }
 function showStep(){
@@ -451,7 +446,7 @@ function endLesson(){
   const n=G.steps.length,acc=Math.round(n/(n+G.miss)*100),spd=Math.round(n/(Math.max(1,G.act)/60000)),st=acc>=95?3:acc>=82?2:1,L=G.L;
   S.stars[L.id]=Math.max(S.stars[L.id]||0,st);const neu=award(n),bad=Object.entries(G.bad).sort((a,b)=>b[1]-a[1])[0];
   const list=LESSONS[S.lang],nx=list[list.indexOf(L)+1];G.over=true;sWin();mood(buddy,'party',0);$('#patient').className='well';
-  panel(`<div class="heal"><div class="pt well"><div class="party">${animal(G.pi)}</div></div><div><p class="jua">${ga(PATIENTS[G.pi][0])} 퇴원해요! “고마워요!”</p>${stars(st)}<h2>${['잘하셨어요!','아주 좋아요!','최고예요!'][st-1]}</h2></div></div><p>정확도 ${acc}%, 1분에 ${spd}타, 비타민 ${n}개</p>${neu}${bad?`<p>어려웠던 키: <b class="jua">${bad[0]===' '?'스페이스':esc(bad[0])}</b>, ${FNAME[KEYS[REV[S.lang][bad[0]].code].f][0]}</p>`:''}<div class="cta">${nx?`<button class="go" data-l="${nx.id}">다음: ${nx.n}</button>`:'<button class="go" data-r>비타민 받기</button>'}<button data-l="${L.id}">다시 하기</button></div>`);
+  panel(`<div class="heal"><div class="pt well"><div class="party">${animal(G.pi)}</div></div><div><p class="jua">${ga(PATIENTS[G.pi][0])} 퇴원해요! “고마워요!”</p>${stars(st)}<h2>${['잘하셨어요!','아주 좋아요!','최고예요!'][st-1]}</h2></div></div><p>정확도 ${acc}%, 1분에 ${spd}타, 비타민 ${n}개</p>${neu}${bad?`<p>어려웠던 키: <b class="jua">${bad[0]===' '?'스페이스':esc(bad[0])}</b>, ${FNAME[KEYS[REV[S.lang][bad[0]].code].f][0]}</p>`:''}<div class="cta">${nx?`<button class="go" data-l="${nx.id}">${list.indexOf(nx)+1}호실로 가기</button>`:'<button class="go" data-r>비타민 받기</button>'}<button data-l="${L.id}">다시 하기</button></div>`);
 }
 
 /* ---------- vitamin catch ---------- */
@@ -463,7 +458,7 @@ const SPD={slow:15,normal:10.5,fast:7};
 function rainMenu(){
   open('rain','비타민 받기');mode='menu';
   const seg=(key,opts)=>`<div class="seg" style="background:var(--deep);margin-top:10px">${opts.map(([v,t])=>`<button data-set="${key}:${v}" aria-pressed="${S[key]===v}">${t}</button>`).join('')}</div>`;
-  panel(`<h2>비타민 받기</h2><p>비타민에 적힌 글자를 치면 ${who()}가 받아서 아픈 친구에게 줘요. 세 개를 놓치면 끝나요.</p>${seg('kind',[['letters','글자'],['words','낱말']])}<br>${seg('speed',[['slow','천천히'],['normal','보통'],['fast','빠르게']])}<div class="cta"><button class="go" data-r2>시작</button></div>`);
+  panel(`<h2>비타민 받기</h2><p>비타민에 적힌 글자를 치면 ${ga(who())} 받아서 아픈 친구에게 줘요. 세 개를 놓치면 끝나요.</p>${seg('kind',[['letters','글자'],['words','낱말']])}<br>${seg('speed',[['slow','천천히'],['normal','보통'],['fast','빠르게']])}<div class="cta"><button class="go" data-r2>시작</button></div>`);
 }
 function startRain(){
   open('rain','비타민 받기');
@@ -495,7 +490,7 @@ function rainKey(match,code){
 }
 function endRain(){
   G.over=true;const k=[S.lang,S.kind,S.speed].join('-'),old=S.best[k]||0,rec=G.score>old;if(rec)S.best[k]=G.score;const neu=award(G.score*(S.kind==='words'?3:1));
-  sWin();mood(buddy,'party',0);panel(`<h2>${rec?'새 기록이에요!':'수고하셨어요!'}</h2><p>${who()}가 비타민 <b class="jua">${G.score}</b>개를 받았어요. 최고 기록은 ${Math.max(old,G.score)}개예요.</p>${G.home?`<p>친구 ${G.home}명이 퇴원했어요!</p>`:''}${neu}<div class="cta"><button class="go" data-r2>한 번 더</button><button data-r>빠르기 바꾸기</button></div>`);
+  sWin();mood(buddy,'party',0);panel(`<h2>${rec?'새 기록이에요!':'수고하셨어요!'}</h2><p>${ga(who())} 비타민 <b class="jua">${G.score}</b>개를 받았어요. 최고 기록은 ${Math.max(old,G.score)}개예요.</p>${G.home?`<p>친구 ${G.home}명이 퇴원했어요!</p>`:''}${neu}<div class="cta"><button class="go" data-r2>한 번 더</button><button data-r>빠르기 바꾸기</button></div>`);
 }
 function pause(on){if(mode!=='rain'||!G||G.over||!!G.pause===on)return;G.pause=on;if(on){G.key=null;panel('<h2>잠깐 쉬어요</h2><p>비타민이 기다리고 있을게요.</p><div class="cta"><button class="go" data-p>계속하기</button></div>')}else{over.hidden=true;G.last=performance.now()}}
 
@@ -511,7 +506,7 @@ let gi=0,demoT;
 function guide(n){
   if(mode!=='guide'){open('guide','손가락 자리 배우기');tips=HOME.map(p=>[p[0],p[1]+190])}
   G={};gi=n;clearTimeout(demoT);clearHint();const [h,t,on]=GUIDE[n]();big.textContent=h;big.classList.add('long');sub.textContent=t;sub.style.maxWidth='34em';
-  $('#prog i').style.width=(n+1)/GUIDE.length*100+'%';$('#gprev').hidden=!n;$('#gnext').textContent=n===GUIDE.length-1?'첫 연습 시작':'다음';$('#tip').textContent=`${GUIDE.length}단계 중 ${n+1}단계`;mood(buddy,'hop',300);
+  $('#prog i').style.width=(n+1)/GUIDE.length*100+'%';$('#gprev').hidden=!n;$('#gnext').textContent=n===GUIDE.length-1?'라운딩 시작':'다음';$('#tip').textContent=`${GUIDE.length}단계 중 ${n+1}단계`;mood(buddy,'hop',300);
   if(on){active=on;on.forEach(f=>{const p=HOME[f];const c=Object.keys(KEYS).find(c=>KEYS[c].x===p[0]&&KEYS[c].y===p[1]);if(c)kEl(c).forEach(e=>e.classList.add('hint'))});
     if(n===0)goal=HOME.map((p,i)=>on.includes(i)?[...p]:[p[0],p[1]+110])}
   else{const seq=['KeyR','KeyU','KeyE','KeyM','KeyV','KeyO'];let i=0;const go=()=>{if(mode!=='guide'||gi!==3)return;
@@ -546,13 +541,13 @@ const sndText=()=>$('#snd').textContent=S.mute?'소리 꺼짐':'소리 켜짐';
 $('#snd').onclick=e=>{S.mute=!S.mute;save();sndText();e.currentTarget.blur()};
 
 /* ---------- home ---------- */
-const LINES=['안녕하세요! 같이 해 볼까요?','간호사 할머니 최고!','아픈 친구들이 기다려요!','천천히 해도 괜찮아요.','틀려도 괜찮아요. 다시 폴짝!','오늘도 건강하게, 한 글자씩!'];
+const LINES=['라운딩 갈 시간이에요!','안녕하세요! 같이 해 볼까요?','간호사 할미 최고!','아픈 친구들이 기다려요!','천천히 해도 괜찮아요.','틀려도 괜찮아요. 다시 폴짝!','오늘도 건강하게, 한 글자씩!'];
 function home(){
   const list=LESSONS[S.lang],nx=list.find(l=>!S.stars[l.id])||list[list.length-1];
   $('#lko').setAttribute('aria-pressed',S.lang==='ko');$('#len').setAttribute('aria-pressed',S.lang==='en');
   $('#heroBunny').innerHTML=bunny();$('#heroGran').innerHTML=gran();$('#heroDog').innerHTML=dog();document.querySelectorAll('[data-hero]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.hero==='gran')===isGran()));$('#say').textContent=pick(LINES);
-  $('#start').textContent=nx===list[0]?'첫 연습 시작':`${list.indexOf(nx)+1}번: ${nx.n}`;$('#start').onclick=()=>startLesson(nx.id);
-  $('#path').innerHTML=list.map((l,i)=>`<button data-l="${l.id}" class="${l===nx?'next':''}" style="${paint(i)}"><b>${i+1}. ${l.n}</b><span>${l.keys?[...l.keys].join(' '):l.words.slice(0,l.all?1:3).map(w=>w[0]).join(', ')}</span><span>${S.stars[l.id]?'퇴원했어요!':PATIENTS[i][1]}</span>${stars(S.stars[l.id]||0)}<div class="pt ${S.stars[l.id]?'well':''}">${animal(i)}</div></button>`).join('');
+  $('#start').textContent=nx===list[0]?'라운딩 시작':`${list.indexOf(nx)+1}호실: ${nx.n}`;$('#start').onclick=()=>startLesson(nx.id);
+  $('#path').innerHTML=list.map((l,i)=>`<button data-l="${l.id}" class="${l===nx?'next':''}" style="${paint(i)}"><i class="rm">${i+1}호실</i><b>${l.n}</b><span>${l.keys?[...l.keys].join(' '):l.words.slice(0,l.all?1:3).map(w=>w[0]).join(', ')}</span><span>${S.stars[l.id]?'퇴원했어요!':PATIENTS[i][1]}</span>${stars(S.stars[l.id]||0)}<div class="pt ${S.stars[l.id]?'well':''}">${animal(i)}</div></button>`).join('');
   const hn=list.filter(l=>S.stars[l.id]).length;$('#healed').textContent=hn?`지금까지 ${hn}명이 퇴원했어요.`:'';
   $('#purse').textContent=`지금까지 비타민 ${S.cakes}개를 모았어요. 글자를 하나 칠 때마다 하나씩 생겨요.`;
   $('#closet').innerHTML=Object.entries(WEAR).map(([k,[n,c]])=>`<button data-w="${k}" aria-pressed="${S.wear===k}" ${S.cakes<c?'disabled':''}>${n}<small>${S.cakes<c?`비타민 ${c}개 모으면`:S.wear===k?'입고 있어요':'입어 보기'}</small></button>`).join('');
