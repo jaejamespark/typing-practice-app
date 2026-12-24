@@ -117,8 +117,13 @@ button.plain{background:#ffffff26;color:#fff;box-shadow:none}
 #play.rain #patient{left:16px;right:auto;bottom:20px;width:88px;z-index:1}
 #patient b{display:block;width:max-content;margin:0 auto 4px;padding:2px 12px;border-radius:14px;background:var(--paper);font:20px/1.4 "Jua","Apple SD Gothic Neo",sans-serif}
 
+#patient .ache{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);z-index:3;margin:0 0 12px;padding:5px 18px 7px;border-radius:20px;text-align:center;box-shadow:0 4px 0 #0002}
+.ache i{display:block;font-style:normal;font-size:17px;line-height:1.2;color:var(--deep)}
+.ache::after{content:"";position:absolute;top:100%;left:50%;margin-left:-9px;border:9px solid transparent;border-top-color:var(--paper);border-bottom:0}
 .bd{position:absolute;bottom:0;left:50%;width:200px;margin-left:-100px;overflow:visible}#patient .pat{position:relative}
 #path .rm{font:19px/1.3 "Jua","Apple SD Gothic Neo",sans-serif;align-self:flex-start;background:var(--deep);color:#fff;padding:1px 12px;border-radius:12px;margin-bottom:4px}
+@media(max-height:760px) and (min-width:721px){.ache i{display:inline;margin-right:8px}#patient .ache{left:auto;right:-20px;transform:none;margin-bottom:8px}.ache::after{left:auto;right:66px}}
+@media(max-width:900px){#patient .ache{left:auto;right:0;transform:none}.ache::after{left:auto;right:44px}}
 @media(max-width:560px){.bd{width:130px;margin-left:-65px}}
 
 /* bunny */
@@ -425,7 +430,7 @@ function startLesson(id){
     const mix=shuffle([...ks,...ks,...ks.slice(0,4),...shuffle(prev).slice(0,4)]);words=[...ks.flatMap(k=>Array(reps).fill([k])),...mix.map(k=>[k])]}
   else words=shuffle(L.words).slice(0,L.all?3:8);
   const steps=words.flatMap((w,wi)=>stepsOf(w[0],S.lang).map(s=>({...s,wi})));
-  const pi=LESSONS[S.lang].indexOf(L);$('#patient').innerHTML=`<b>${pi+1}호실</b><svg class="bd" viewBox="0 0 260 170" aria-hidden="true"><use href="#bed" width="260" height="170"/></svg>${animal(pi)}`;G={L,pi,words,steps,i:0,miss:0,bad:{},t0:0,act:0,clean:true};
+  const pi=LESSONS[S.lang].indexOf(L);$('#patient').innerHTML=`<b class="ache"><i>${pi+1}호실</i><span>${PATIENTS[pi][1]}</span></b><svg class="bd" viewBox="0 0 260 170" aria-hidden="true"><use href="#bed" width="260" height="170"/></svg>${animal(pi)}`;G={L,pi,words,steps,i:0,miss:0,bad:{},t0:0,act:0,clean:true};
   track.innerHTML=steps.map((s,i)=>`<div class="stone" style="left:${i*92}px;${paint(s.wi)}">${s.ch===' '?'␣':esc(s.ch)}</div>`).join('');showStep();
 }
 function showStep(){
@@ -447,7 +452,7 @@ function lessonKey(hit,s,code){
 function endLesson(){
   const n=G.steps.length,acc=Math.round(n/(n+G.miss)*100),spd=Math.round(n/(Math.max(1,G.act)/60000)),st=acc>=95?3:acc>=82?2:1,L=G.L;
   S.stars[L.id]=Math.max(S.stars[L.id]||0,st);const neu=award(n),bad=Object.entries(G.bad).sort((a,b)=>b[1]-a[1])[0];
-  const list=LESSONS[S.lang],nx=list[list.indexOf(L)+1];G.over=true;sWin();mood(buddy,'party',0);$('#patient').className='well';
+  const list=LESSONS[S.lang],nx=list[list.indexOf(L)+1];G.over=true;sWin();mood(buddy,'party',0);$('#patient').className='well';$('#patient .ache span').textContent='퇴원해요!';
   panel(`<div class="heal"><div class="pt well"><div class="party">${animal(G.pi)}</div></div><div><p class="jua">${ga(PATIENTS[G.pi][0])} 퇴원해요! “고마워요!”</p>${stars(st)}<h2>${['잘하셨어요!','아주 좋아요!','최고예요!'][st-1]}</h2></div></div><p>정확도 ${acc}%, 1분에 ${spd}타, 알약 ${n}개</p>${neu}${bad?`<p>어려웠던 키: <b class="jua">${bad[0]===' '?'스페이스':esc(bad[0])}</b>, ${FNAME[KEYS[REV[S.lang][bad[0]].code].f][0]}</p>`:''}<div class="cta">${nx?`<button class="go" data-l="${nx.id}">${list.indexOf(nx)+1}호실로 가기</button>`:'<button class="go" data-r>알약 받기</button>'}<button data-l="${L.id}">다시 하기</button></div>`);
 }
 
