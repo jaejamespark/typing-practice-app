@@ -102,7 +102,9 @@ const suites = {
   'mistakes, Shift, guide, sound': async h => {
     await h.start({ stars: {} }); await h.click('#path button'); await h.key('Slash'); h.check('wrong key does not move on', (await h.text('#score')).startsWith('0 '));
     await h.click('#back'); await h.click('#path button:nth-child(9)'); const [k] = await h.ev(`[...document.querySelectorAll('#kb .k.hint')].map(e=>e.dataset.c).filter(x=>!x.startsWith('Shift'))`); await h.key(k, false); h.check('Shift is required', (await h.text('#score')).startsWith('0 ')); await h.key(k, true); h.check('Shift key accepted', (await h.text('#score')).startsWith('1 '));
-    await h.click('#snd'); h.check('sound off is saved', (await h.saved()).mute === true); await h.reload(); await h.click('#bGuide'); for (let i = 0; i < 5 && await h.ev(`document.querySelector('#play').className==='guide'`); i++) await h.click('#gnext'); h.check('guide leads into room 1', (await h.text('#score')).includes('/'));
+    await h.ev(`window.played=0;{const s=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(t){played++;return s.call(this,t)}}`);
+    await h.step(); const on = await h.ev('played'); h.check('a correct key makes a sound', on > 0); await h.key('Slash'); h.check('a mistake makes a sound', await h.ev('played') > on);
+    await h.click('#snd'); h.check('sound off is saved', (await h.saved()).mute === true); await h.ev('played=0'); await h.step(); await h.key('Slash'); h.check('sound off is silent', await h.ev('played') === 0); await h.reload(); await h.click('#bGuide'); for (let i = 0; i < 5 && await h.ev(`document.querySelector('#play').className==='guide'`); i++) await h.click('#gnext'); h.check('guide leads into room 1', (await h.text('#score')).includes('/'));
   },
   'screen sizes': async h => {
     for (const [w, y] of [[1440, 900], [1200, 773], [1366, 650], [1024, 768], [768, 1024], [390, 844]]) {

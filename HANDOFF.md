@@ -35,7 +35,7 @@ node tests/browser.test.mjs https://jaejamespark.github.io/typing-practice-app/
 - **알약 받기:** falling-pill game. One pill per letter caught, three per word.
 - **Closet (`WEAR`):** 딸기 머리핀 60, 말랑 곰 젤리 150, 꽃무늬 간호 앞치마 300, 황금 하트 청진기 500, 딸기 빙수 700, 두바이 초콜릿 850, 여행 가방 1000. A party plays at 500 and 1000.
 - **Typing:** reads the physical key (`e.code`), so it does not depend on the Mac's Korean/English input setting. Double consonants need Shift.
-- **Sound:** made in code with WebAudio. No speech.
+- **Sound:** marimba notes made in code with WebAudio (`mar`). Chosen by the owner over a music box, kalimba, soft taps and a gayageum playing 아리랑. No speech.
 
 ## Saved progress
 

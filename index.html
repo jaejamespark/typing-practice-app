@@ -293,17 +293,15 @@ try{const o=JSON.parse(localStorage.getItem('dalkong')||'{}');if(o&&typeof o==='
 const save=()=>{try{localStorage.setItem('dalkong',JSON.stringify(S))}catch{}};
 
 /* ---------- sound ---------- */
-let ac;
-function beep(f,t=.12,type='sine',v=.12,to){if(S.mute)return;try{ac??=new AudioContext();if(ac.state==='suspended')ac.resume();
-  const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+t);
-  g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g).connect(ac.destination);o.start();o.stop(n+t)}catch{}}
-const NOTE=[523,587,659,784,880];let ni=0;
-const sOk=()=>{const f=NOTE[ni++%5];beep(f*.8,.13,'triangle',.16,f*1.25)},sBad=()=>beep(190,.18,'triangle',.14,120),sWin=()=>[0,2,3,4].forEach((n,i)=>setTimeout(()=>beep(NOTE[n],.25,'triangle',.16),i*110));
-/* soft two-note bell when a word is finished */
-function chime(){if(S.mute)return;try{ac??=new AudioContext();if(ac.state==='suspended')ac.resume();
-  [[784,.08],[1175,.2]].forEach(([f,at])=>[[1,.13],[2,.035]].forEach(([m,v])=>{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+at;
-    o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.015);g.gain.exponentialRampToValueAtTime(.0001,n+.7);
-    o.connect(g).connect(ac.destination);o.start(n);o.stop(n+.72)}))}catch{}}
+/* marimba: each note is a few fading sine waves, [pitch ratio, level, seconds] */
+let ac,ni=0;
+const BAR=[[1,1,.5],[3.93,.22,.12],[9.2,.05,.05]],TUNE=[60,62,64,67,69,72,69,67,64,62];
+function mar(n,at=0,v=.22){if(S.mute)return;try{ac??=new AudioContext();if(ac.state==='suspended')ac.resume();
+  const t=ac.currentTime+at,f=440*2**((n-69)/12);for(const [m,l,d] of BAR){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*m;
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*l,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}}catch{}}
+const sOk=()=>mar(TUNE[ni++%10]),sBad=()=>{mar(48,0,.18);mar(45,.09,.15)},
+  /* word finished, then room or game finished */
+  chime=()=>{mar(76,.1,.19);mar(79,.2,.19)},sWin=()=>{[60,64,67,72,76].forEach((n,i)=>mar(n,i*.11,.2));[72,76,79].forEach(n=>mar(n,.62,.13))};
 
 /* ---------- Dalkong ---------- */
 const WEAR={none:['기본 차림',0,''],
