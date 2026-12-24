@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dalkong typing moon</title>
+<meta name="claude:search" content="A beginner typing game for Korean (Hangul, 2-beolsik) and English. An original blue moon bunny called Dalkong hops across rice cakes as you type, while animated hands over a colour-coded keyboard show which finger presses each key. Includes a hand position guide, step-by-step lessons, a falling rice cake game and outfits to unlock. Also: typing tutor, 타자 연습, touch typing practice.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
+<style>
+:root{color-scheme:light;--sky:#8c2453;--sky2:#d9567a;--moon:#ffe698;--moon2:#f6cf6b;--ink:#3d1027;--paper:#fff9ec;--hot:#ff5b4a;
+--f0:#ff9db0;--f1:#ffbe5c;--f2:#8fd694;--f3:#74c5f5;--f4:#d3bdf5}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.5 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,button,.jua{font-family:"Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+button{font-size:18px;line-height:1.2;min-height:46px;padding:10px 20px;border:0;border-radius:16px;background:var(--paper);color:var(--ink);cursor:pointer;box-shadow:0 5px 0 #0003;transition:transform .1s,box-shadow .1s}
+button:hover{transform:translateY(-2px);box-shadow:0 7px 0 #0003}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #0003}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+button.go{background:var(--hot);color:#2c0713;font-size:22px;padding:14px 26px}
+button.plain{background:#ffffff26;color:#fff;box-shadow:none}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:18px;background:#0000002e}
+.seg button{background:none;color:#fff;box-shadow:none;min-height:44px;padding:8px 18px;border-radius:14px}
+.seg button[aria-pressed=true]{background:var(--moon);color:var(--ink)}
+
+/* home */
+#home{min-height:100%;background:linear-gradient(var(--sky),var(--sky2) 640px)}
+.hero{position:relative;height:min(660px,92vh);min-height:560px;overflow:hidden}
+.hero>svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.heroText{position:relative;z-index:2;padding:clamp(20px,4vw,44px) max(5vw,16px);color:#fff;max-width:720px}
+.heroText h1{font-size:clamp(36px,6vw,52px);line-height:1.05;margin:16px 0 8px}
+.heroText p{max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+#heroBunny{position:absolute;z-index:1;right:max(6vw,8px);bottom:4%;width:clamp(170px,34vw,340px)}
+#say{position:absolute;z-index:2;right:calc(max(6vw,8px) + clamp(160px,30vw,310px));bottom:21%;background:var(--paper);padding:10px 18px;border-radius:20px 20px 4px 20px;max-width:230px}
+.ground{background:var(--moon);padding:8px max(5vw,16px) 48px}
+.ground>div{max-width:1240px;margin:auto}
+.ground h2{font-size:32px;line-height:1.1;margin:28px 0 4px}
+#path{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px;margin-top:18px}
+#path button{text-align:left;border-radius:26px;padding:16px 20px;min-height:128px;display:flex;flex-direction:column;gap:2px;box-shadow:0 7px 0 var(--c2);background:var(--c)}
+#path button.next{outline:5px solid var(--hot);outline-offset:2px}
+#path b{font-weight:400;font-size:21px}
+#path span{font-family:"Gowun Dodum",sans-serif;font-size:15px}
+#path .st{margin-top:auto}
+.st svg{width:22px;height:22px}
+#closet{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+#closet button[aria-pressed=true]{background:var(--ink);color:#fff}
+#closet button:disabled{opacity:.62;cursor:default;transform:none}
+#closet small{display:block;font:14px "Gowun Dodum",sans-serif}
+
+/* play */
+#play{min-height:100%;display:flex;flex-direction:column;background:var(--sky)}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 16px;color:#fff;flex-wrap:wrap}
+.bar .jua{font-size:20px;flex:1}
+.bar button{min-height:44px;padding:8px 16px}
+#prog{height:8px;background:#0003}#prog i{display:block;height:100%;width:0;background:var(--moon);transition:width .25s}
+#stage{position:relative;flex:1;min-height:310px;overflow:hidden;background:linear-gradient(var(--sky),var(--sky2))}
+#stage::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff 1.5px,transparent 2px) 0 0/130px 90px,radial-gradient(circle,#ffd9e4 1px,transparent 1.6px) 50px 30px/90px 110px;opacity:.6}
+#floor{position:absolute;left:-10%;right:-10%;bottom:-60px;height:120px;border-radius:50% 50% 0 0/70% 70% 0 0;background:var(--moon);box-shadow:inset 0 10px 0 #fff3c4}
+#card{position:absolute;z-index:3;top:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);text-align:center;background:var(--paper);border-radius:24px;padding:8px 26px 10px;box-shadow:0 6px 0 #0002}
+#card .big{font:clamp(32px,5vw,46px)/1.15 "Jua","Apple SD Gothic Neo",sans-serif;white-space:pre-wrap}
+#card .big.long{font-size:clamp(24px,3.4vw,34px)}
+#card .on{color:#c22c1e;text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:4px}
+#card .ok{color:#1b7a5c}
+#card .sub{font-size:15px}
+#made{min-height:26px;font-size:18px;color:#1b7a5c}
+#track{position:absolute;bottom:22px;left:max(90px,36%);transition:transform .24s cubic-bezier(.3,.7,.3,1)}
+.stone{position:absolute;bottom:0;width:76px;height:54px;border-radius:26px 26px 20px 20px;display:grid;place-items:center;font:28px "Jua","Apple SD Gothic Neo",sans-serif;background:var(--c);box-shadow:inset 0 -9px 0 var(--c2),inset 0 5px 0 #fff8;transition:.2s}
+.stone.done{color:transparent;transform:scale(1,.72);transform-origin:bottom;opacity:.75}
+.stone.cur{animation:glow .9s infinite alternate;outline:4px solid #fff}
+@keyframes glow{to{transform:translateY(-6px)}}
+#buddy{position:absolute;z-index:2;width:118px;bottom:58px;left:calc(max(90px,36%) - 113px)}
+#play.rain #buddy{bottom:26px;left:50%;margin-left:-59px;transition:left .22s cubic-bezier(.3,.8,.4,1)}
+#play.guide #buddy{left:50%;width:84px;margin-left:-42px;bottom:22px}
+.drop{position:absolute;top:0;left:0;padding:8px 18px 12px;border-radius:26px;text-align:center;font:28px/1.1 "Jua","Apple SD Gothic Neo",sans-serif;background:var(--c);box-shadow:inset 0 -8px 0 var(--c2),inset 0 5px 0 #fff8;white-space:nowrap;will-change:transform}
+.drop small{display:block;font-size:17px;letter-spacing:2px}
+.drop s{text-decoration:none;opacity:.3}
+.drop.aim{outline:4px solid #fff}
+.drop.yum{transition:transform .22s ease-in,opacity .22s;opacity:0}
+.drop.splat{transition:.3s;opacity:0}
+.crumb{position:absolute;z-index:4;width:11px;height:11px;border-radius:50%;pointer-events:none;animation:fly .7s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(300deg);opacity:0}}
+#hearts svg{width:26px;height:26px;vertical-align:middle}
+#tip{background:var(--ink);color:#fff;text-align:center;padding:8px 16px;font:20px/1.3 "Jua","Apple SD Gothic Neo",sans-serif}
+#tip i{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-3px;margin-right:8px}
+#kbWrap{background:var(--moon2);padding:12px 8px 0;display:flex;justify-content:center}
+#kb{width:min(100%,900px,max(560px,calc((100vh - 442px)*2.57)));height:auto;display:block;touch-action:manipulation}
+#kb .k rect{stroke:#3d102733;stroke-width:1.5;transition:fill .1s}
+#kb .k,#kb .l{transition:transform .08s}
+#kb .k{cursor:pointer}
+#kb .down{transform:translateY(4px)}
+#kb .hint rect{stroke:var(--ink);stroke-width:5}
+#kb .bad rect{fill:#ff4a3a}
+#kb text{font-family:"Jua","Apple SD Gothic Neo",sans-serif;text-anchor:middle;fill:var(--ink);pointer-events:none}
+#hands{pointer-events:none}
+#over{position:absolute;inset:0;z-index:5;background:#3d1027b8;display:grid;place-items:center;padding:12px}
+#over>div{background:var(--paper);border-radius:30px;padding:18px 28px;text-align:center;max-width:460px;max-height:100%;overflow:auto;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+#over h2{font-size:32px;line-height:1.15}
+#over .st svg{width:44px;height:44px}
+#over .cta{justify-content:center;margin-top:12px}
+#over button:not(.go){background:var(--moon)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+
+/* bunny */
+.bun{display:block;width:100%;height:auto;overflow:visible}
+.bun g{transform-box:fill-box}
+.bun .body{transform-origin:50% 100%;animation:breathe 2.2s ease-in-out infinite}
+.bun .earL{transform-origin:85% 5%;animation:ear 2.2s ease-in-out infinite}
+.bun .earR{transform-origin:15% 5%;animation:ear 2.2s ease-in-out infinite reverse}
+.bun .eyes{transform-origin:center;animation:blink 3.7s infinite}
+.bun .sad,.bun .joy{display:none}
+.oops .bun .smile,.party .bun .smile{display:none}.oops .bun .sad,.party .bun .joy{display:block}
+@keyframes breathe{50%{transform:scale(1.03,.97)}}
+@keyframes ear{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(6deg)}}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.hop{animation:hop .3s ease-out}
+@keyframes hop{0%{transform:scale(1.1,.86)}45%{transform:translateY(-52px) scale(.93,1.1)}85%{transform:translateY(0) scale(1.08,.9)}}
+.oops{animation:oops .36s}
+@keyframes oops{25%{transform:translateX(-9px) rotate(-7deg)}60%{transform:translateX(9px) rotate(7deg)}}
+.party{animation:party .55s ease-in-out infinite}
+@keyframes party{50%{transform:translateY(-34px) rotate(7deg) scale(.96,1.06)}}
+@media(max-width:720px){.hero{height:760px}#heroBunny{width:200px;right:50%;margin-right:-150px}#say{right:auto;left:16px;bottom:230px;max-width:150px;font-size:15px}#tip{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main id="home">
+  <section class="hero">
+    <svg class="bg" viewBox="0 0 1200 660" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g fill="#ffd9e4"><circle cx="90" cy="70" r="3"/><circle cx="640" cy="60" r="4"/><circle cx="760" cy="190" r="3"/><circle cx="1130" cy="90" r="4"/><circle cx="560" cy="330" r="3"/><circle cx="1010" cy="250" r="3"/><circle cx="330" cy="30" r="2"/></g>
+      <g transform="translate(985 120)"><circle r="62" fill="#74c5f5"/><path d="M-52-34q30-10 42 8t-14 30-34 8zM6-60q34 4 48 32-22 10-34-4t-14-28zM8 22q22-10 36 4-8 24-28 30-14-18-8-34z" fill="#8fd694"/><path d="M20-59a62 62 0 0 1-38 118A72 72 0 0 0 20-59z" fill="#0b2a5a" opacity=".18"/></g>
+      <path d="M0 520Q300 400 640 470T1200 420V660H0z" fill="#b93a66"/>
+      <path d="M0 600Q340 470 720 520T1200 500V660H0z" fill="#ffe698"/><path d="M0 600Q340 470 720 520T1200 500v14Q960 510 720 536T0 616z" fill="#fff6d2"/>
+      <g fill="#f6cf6b"><ellipse cx="230" cy="600" rx="70" ry="16"/><ellipse cx="620" cy="590" rx="44" ry="11"/><ellipse cx="1090" cy="560" rx="52" ry="12"/></g>
+      <g transform="translate(330 462)"><ellipse cx="48" cy="100" rx="70" ry="12" fill="#d9a93f" opacity=".6"/><path d="M0 20h96l-14 40 12 38H2l12-38z" fill="#a8623a"/><path d="M60 20h36l-14 40 12 38H62z" fill="#7d4227"/><ellipse cx="48" cy="20" rx="48" ry="13" fill="#d08a58"/><ellipse cx="48" cy="19" rx="36" ry="9" fill="#fff"/></g>
+    </svg>
+    <div class="heroText">
+      <div class="seg" role="group" aria-label="Language to practise"><button id="lko">한국어 Korean</button><button id="len">영어 English</button></div>
+      <h1>Dalkong typing moon</h1>
+      <p>Dalkong (달콩) the moon bunny hops one rice cake for every key you type. Coloured hands show you which finger to use.</p>
+      <div class="cta"><button class="go" id="start"></button><button id="bGuide">Where do my fingers go?</button><button id="bRain">Play rice cake rain</button></div>
+    </div>
+    <div id="say" class="jua" aria-live="polite"></div>
+    <div id="heroBunny"></div>
+  </section>
+  <section class="ground"><div>
+    <h2>Lessons</h2><p>Go in order, or jump in anywhere.</p>
+    <div id="path"></div>
+    <h2>Dalkong's closet</h2><p id="purse"></p>
+    <div id="closet"></div>
+  </div></section>
+</main>
+
+<main id="play" hidden>
+  <div class="bar"><button class="plain" id="back">Home</button><span class="jua" id="ttl"></span><span id="hearts"></span><span class="jua" id="score" style="flex:none"></span><button class="plain" id="snd"></button></div>
+  <div id="prog"><i></i></div>
+  <div id="stage"><div id="floor"></div><div id="track"></div><div id="drops"></div><div id="buddy"></div>
+    <div id="card"><div class="big"></div><div id="made"></div><div class="sub"></div><div class="cta" id="gnav" style="justify-content:center;margin:8px 0" hidden><button id="gprev">Back</button><button id="gnext" class="go" style="font-size:18px">Next</button></div></div>
+    <div id="over" hidden></div></div>
+  <div id="tip" aria-live="polite"></div>
+  <div id="kbWrap"><svg id="kb" viewBox="0 0 900 350" role="img" aria-label="Keyboard with hands showing which finger to use"></svg></div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s), rnd=n=>Math.floor(Math.random()*n), pick=a=>a[rnd(a.length)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+
+/* ---------- keyboard data ---------- */
+const KO={Q:'ㅂㅃ',W:'ㅈㅉ',E:'ㄷㄸ',R:'ㄱㄲ',T:'ㅅㅆ',Y:'ㅛ',U:'ㅕ',I:'ㅑ',O:'ㅐㅒ',P:'ㅔㅖ',A:'ㅁ',S:'ㄴ',D:'ㅇ',F:'ㄹ',G:'ㅎ',H:'ㅗ',J:'ㅓ',K:'ㅏ',L:'ㅣ',Z:'ㅋ',X:'ㅌ',C:'ㅊ',V:'ㅍ',B:'ㅠ',N:'ㅜ',M:'ㅡ'};
+const PUNC={Semicolon:';:',Quote:'\'"',Comma:',<',Period:'.>',Slash:'/?',BracketLeft:'[{',BracketRight:']}'};
+const ROWS=[[90,[...'QWERTYUIOP','BracketLeft','BracketRight']],[105,[...'ASDFGHJKL','Semicolon','Quote']],[135,[...'ZXCVBNM','Comma','Period','Slash']]];
+const SOUND={ㅂ:'b',ㅈ:'j',ㄷ:'d',ㄱ:'g',ㅅ:'s',ㅃ:'pp',ㅉ:'jj',ㄸ:'tt',ㄲ:'kk',ㅆ:'ss',ㅛ:'yo',ㅕ:'yeo',ㅑ:'ya',ㅐ:'ae',ㅔ:'e',ㅒ:'yae',ㅖ:'ye',ㅁ:'m',ㄴ:'n',ㅇ:'silent, or ng at the end',ㄹ:'r / l',ㅎ:'h',ㅗ:'o',ㅓ:'eo',ㅏ:'a',ㅣ:'i',ㅋ:'k',ㅌ:'t',ㅊ:'ch',ㅍ:'p',ㅠ:'yu',ㅜ:'u',ㅡ:'eu'};
+const FCOL=['--f0','--f1','--f2','--f3','--f4','--f4','--f3','--f2','--f1','--f0'];
+const FNAME=[['Left pinky','왼손 새끼'],['Left ring finger','왼손 약지'],['Left middle finger','왼손 중지'],['Left index finger','왼손 검지'],['Thumb','엄지'],['Thumb','엄지'],['Right index finger','오른손 검지'],['Right middle finger','오른손 중지'],['Right ring finger','오른손 약지'],['Right pinky','오른손 새끼']];
+const colF=[[0,1,2,3,3,6,6,7,8,9,9,9],[0,1,2,3,3,6,6,7,8,9,9],[0,1,2,3,3,6,6,7,8,9]];
+const KEYS={}, REV={ko:{},en:{}};
+ROWS.forEach(([x0,ks],r)=>ks.forEach((k,i)=>{
+  const code=k.length===1?'Key'+k:k, en=k.length===1?k.toLowerCase()+k:PUNC[k], ko=KO[k]||PUNC[k];
+  KEYS[code]={x:x0+i*60+30,y:r*62+32,w:60,f:colF[r][i],en,ko};
+  for(const [lang,s] of [['en',en],['ko',ko]]) [...s].forEach((ch,j)=>REV[lang][ch]={code,shift:j===1});
+}));
+KEYS.Space={x:412,y:218,w:375,f:5,en:' ',ko:' '};
+KEYS.ShiftLeft={x:67,y:156,w:135,f:0,name:'Shift'};KEYS.ShiftRight={x:817,y:156,w:165,f:9,name:'Shift'};
+for(const l of ['ko','en'])REV[l][' ']={code:'Space',shift:false};
+
+/* ---------- hangul ---------- */
+const CHO=[...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'],JUNG=[...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'],JONG=['',...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+const SPLIT={ㅘ:'ㅗㅏ',ㅙ:'ㅗㅐ',ㅚ:'ㅗㅣ',ㅝ:'ㅜㅓ',ㅞ:'ㅜㅔ',ㅟ:'ㅜㅣ',ㅢ:'ㅡㅣ',ㄳ:'ㄱㅅ',ㄵ:'ㄴㅈ',ㄶ:'ㄴㅎ',ㄺ:'ㄹㄱ',ㄻ:'ㄹㅁ',ㄼ:'ㄹㅂ',ㄽ:'ㄹㅅ',ㄾ:'ㄹㅌ',ㄿ:'ㄹㅍ',ㅀ:'ㄹㅎ',ㅄ:'ㅂㅅ'};
+const JOIN=Object.fromEntries(Object.entries(SPLIT).map(([a,b])=>[b,a]));
+function parts(ch){const n=ch.charCodeAt(0)-0xAC00;if(n<0||n>11171)return null;
+  const g=JONG[n%28];return [CHO[Math.floor(n/588)],[...(SPLIT[JUNG[Math.floor(n%588/28)]]||JUNG[Math.floor(n%588/28)])],[...(SPLIT[g]||g)]]}
+const keysOf=ch=>{const p=parts(ch);return p?[p[0],...p[1],...p[2]]:[ch]};
+function partial(ch,n){const p=parts(ch);if(!n)return'';if(!p)return ch;if(n===1)return p[0];
+  const v=p[1].slice(0,n-1).join(''),g=p[2].slice(0,Math.max(0,n-1-p[1].length)).join('');
+  return String.fromCharCode(0xAC00+CHO.indexOf(p[0])*588+JUNG.indexOf(JOIN[v]||v)*28+JONG.indexOf(JOIN[g]||g))}
+const stepsOf=(text,lang)=>[...text].flatMap((c,ci)=>keysOf(c).map((ch,ki)=>({ch,ci,ki,...REV[lang][ch]})));
+
+/* ---------- lessons ---------- */
+const W=s=>s.split(',').map(p=>p.split('='));
+const WORDS={
+ ko:W('토끼=rabbit,달=moon,떡=rice cake,별=star,나무=tree,바다=sea,하늘=sky,사랑=love,친구=friend,고양이=cat,강아지=puppy,우유=milk,커피=coffee,김치=kimchi,포도=grapes,사과=apple,구름=cloud,노래=song,학교=school,가족=family,행복=happiness,딸기=strawberry,꽃=flower,치즈=cheese,의자=chair,과자=snack,겨울=winter,여름=summer,책=book,잠=sleep'),
+ en:W('moon=달,bunny=토끼,star=별,cake=케이크,milk=우유,happy=행복한,jump=점프,cloud=구름,tree=나무,love=사랑,friend=친구,apple=사과,cat=고양이,music=음악,sleep=잠,school=학교,flower=꽃,summer=여름,book=책,bread=빵,water=물,smile=미소,river=강,snow=눈,quick=빠른,zebra=얼룩말,box=상자,sky=하늘')};
+const LESSONS={ko:[
+ {id:'k1',n:'Left home keys',keys:'ㅁㄴㅇㄹ'},{id:'k2',n:'Right home keys',keys:'ㅓㅏㅣ'},{id:'k3',n:'Reach to the middle',keys:'ㅎㅗ'},
+ {id:'k4',n:'First words',words:W('나=me,너=you,아이=child,오리=duck,머리=head,하나=one,나라=country,이마=forehead,어머니=mother,호랑이=tiger')},
+ {id:'k5',n:'Left top row',keys:'ㅂㅈㄷㄱㅅ'},{id:'k6',n:'Right top row',keys:'ㅛㅕㅑㅐㅔ'},{id:'k7',n:'Left bottom row',keys:'ㅋㅌㅊㅍ'},{id:'k8',n:'Bottom row vowels',keys:'ㅠㅜㅡ'},
+ {id:'k9',n:'Shift twins',keys:'ㅃㅉㄸㄲㅆㅒㅖ'},{id:'k10',n:'Moon words',words:WORDS.ko},
+ {id:'k11',n:'Little sentences',words:W('안녕 토끼야=Hi bunny,달이 밝아요=The moon is bright,떡이 맛있어요=The rice cake is yummy,오늘도 힘내요=Keep it up today,같이 놀아요=Let us play together'),all:1}],
+en:[
+ {id:'e1',n:'Left home keys',keys:'asdf'},{id:'e2',n:'Right home keys',keys:'jkl;'},{id:'e3',n:'Reach to the middle',keys:'gh'},
+ {id:'e4',n:'First words',words:W('sad=슬픈,ask=묻다,hall=복도,glass=유리,flag=깃발,salad=샐러드,half=절반,dad=아빠,gas=가스,flash=번쩍임')},
+ {id:'e5',n:'Left top row',keys:'qwert'},{id:'e6',n:'Right top row',keys:'yuiop'},{id:'e7',n:'Left bottom row',keys:'zxcvb'},{id:'e8',n:'Right bottom row',keys:'nm,.'},
+ {id:'e9',n:'Moon words',words:WORDS.en},{id:'e10',n:'Shift for capitals',keys:'AJSKDLFGH'},
+ {id:'e11',n:'Little sentences',words:W('Hello bunny.=안녕 토끼야,The moon is big.=달이 커요,I love rice cake.=떡이 좋아요,Jump up high.=높이 뛰어요,See you soon.=곧 만나요'),all:1}]};
+const TTEOK=[['#fff','#f0dcd3'],['#ffc2d1','#f093a9'],['#c9efc0','#96cf8b'],['#ffdf8e','#efb84c'],['#dccbfa','#b79ce6']];
+const paint=i=>`--c:${TTEOK[i%5][0]};--c2:${TTEOK[i%5][1]}`;
+
+/* ---------- saved progress ---------- */
+let S={lang:'ko',stars:{},cakes:0,wear:'none',best:{},mute:false,speed:'slow',kind:'letters'};
+try{const o=JSON.parse(localStorage.getItem('dalkong')||'{}');if(o&&typeof o==='object')S={...S,...o}}catch{}
+const save=()=>{try{localStorage.setItem('dalkong',JSON.stringify(S))}catch{}};
+
+/* ---------- sound ---------- */
+let ac;
+function beep(f,t=.12,type='sine',v=.12,to){if(S.mute)return;try{ac??=new AudioContext();if(ac.state==='suspended')ac.resume();
+  const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+t);
+  g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g).connect(ac.destination);o.start();o.stop(n+t)}catch{}}
+const NOTE=[523,587,659,784,880];let ni=0;
+const sOk=()=>{const f=NOTE[ni++%5];beep(f*.8,.13,'triangle',.16,f*1.25)},sBad=()=>beep(190,.18,'triangle',.14,120),sWin=()=>[0,2,3,4].forEach((n,i)=>setTimeout(()=>beep(NOTE[n],.25,'triangle',.16),i*110));
+function speak(t){if(S.mute)return;try{const u=new SpeechSynthesisUtterance(t);u.lang=S.lang==='ko'?'ko-KR':'en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch{}}
+
+/* ---------- Dalkong ---------- */
+const WEAR={none:['Just the sprout',0,''],
+ ribbon:['Red ribbon',60,'<g transform="translate(100 48)"><path d="M0 0L-34-18q-8 18 0 36zM0 0l34-18q8 18 0 36z" fill="#ff5b4a"/><path d="M0 0l34 18q4-9 3-18z" fill="#c93226"/><circle r="9" fill="#ff8a7a"/></g>'],
+ specs:['Star glasses',150,'<g fill="none" stroke="#ff5b4a" stroke-width="6" stroke-linejoin="round"><path id="sg" d="M70 78l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1z"/><path d="M130 78l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1zM89 95h22"/></g>'],
+ gat:['Scholar hat (갓)',300,'<g><ellipse cx="100" cy="50" rx="70" ry="13" fill="#2a1c26"/><path d="M72 48l5-42h46l5 42q-28 10-56 0z" fill="#42303c"/><path d="M108 6h15l5 42q-8 4-18 5z" fill="#2a1c26"/><path d="M73 40q27 9 54 0" stroke="#ff5b4a" stroke-width="5" fill="none"/></g>'],
+ crown:['Moon crown',500,'<g><path d="M66 52l-6-38 22 16 18-26 18 26 22-16-6 38q-34 10-68 0z" fill="#ffd34d"/><path d="M100 4l18 26 22-16-6 38q-14 5-30 5z" fill="#eda92c"/><circle cx="100" cy="42" r="7" fill="#ff5b4a"/></g>']};
+const bunny=()=>`<svg class="bun" viewBox="0 0 200 220" aria-label="Dalkong the blue moon bunny" role="img">
+<ellipse cx="100" cy="213" rx="62" ry="8" fill="#3d1027" opacity=".18"/>
+<g class="body">
+<circle cx="158" cy="176" r="15" fill="#e8f6fd"/>
+<path d="M52 150q-12 58 14 60h68q26-2 14-60z" fill="#7fbfe6"/>
+<path d="M50 152q-6 34 0 44 50 14 100 0 6-10 0-44z" fill="#33467f"/><path d="M122 150h28q6 36 0 46-12 4-24 5z" fill="#25335f"/>
+<path d="M84 146q-6 40-2 55 18 3 36 0 4-15-2-55z" fill="#e8f6fd"/><circle cx="78" cy="176" r="4" fill="#ffd34d"/><circle cx="123" cy="176" r="4" fill="#ffd34d"/>
+<ellipse cx="74" cy="207" rx="21" ry="9" fill="#a5d8f3"/><ellipse cx="126" cy="207" rx="21" ry="9" fill="#a5d8f3"/>
+<ellipse cx="52" cy="168" rx="11" ry="17" transform="rotate(24 52 168)" fill="#a5d8f3"/><ellipse cx="148" cy="168" rx="11" ry="17" transform="rotate(-24 148 168)" fill="#8ccaec"/>
+<ellipse cx="100" cy="102" rx="66" ry="56" fill="#a5d8f3"/><path d="M128 51a66 56 0 0 1-32 107q52-34 32-107z" fill="#7fbfe6" opacity=".55"/>
+<g class="earL"><path d="M58 60Q14 58 10 118q-1 34 18 32 20-3 24-42 2-24 16-40z" fill="#7fbfe6"/><path d="M46 74q-22 8-23 44 0 18 7 17 11-3 13-28 1-18 9-30z" fill="#ffb9c6"/></g>
+<g class="earR"><path d="M142 60q44-2 48 58 1 34-18 32-20-3-24-42-2-24-16-40z" fill="#6caeda"/><path d="M154 74q22 8 23 44 0 18-7 17-11-3-13-28-1-18-9-30z" fill="#f5a3b4"/></g>
+<path d="M100 50q-3-14 2-24" stroke="#4f9e54" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M102 28q-24 4-28-16 24-4 28 16zM102 28q24 0 26-20-24 0-26 20z" fill="#8fd694"/>
+<g class="eyes"><ellipse cx="72" cy="100" rx="8" ry="10" fill="#33203a"/><ellipse cx="128" cy="100" rx="8" ry="10" fill="#33203a"/><circle cx="69" cy="96" r="3" fill="#fff"/><circle cx="125" cy="96" r="3" fill="#fff"/></g>
+<ellipse cx="55" cy="118" rx="11" ry="7" fill="#ff9db0"/><ellipse cx="145" cy="118" rx="11" ry="7" fill="#ff9db0"/>
+<ellipse cx="100" cy="122" rx="24" ry="17" fill="#e8f6fd"/><path d="M94 111h12l-6 7z" fill="#e0607c"/>
+<g fill="none" stroke="#33203a" stroke-width="3.5" stroke-linecap="round"><path class="smile" d="M88 121q6 8 12 0 6 8 12 0"/><path class="sad" d="M90 129q10-10 20 0"/></g><path class="joy" d="M87 121h26q-2 17-13 17t-13-17z" fill="#b52e4c"/>
+${(WEAR[S.wear]||WEAR.none)[2]}</g></svg>`;
+const buddy=$('#buddy');let moodT;
+function mood(el,c,ms=360){el.classList.remove('hop','oops','party');void el.offsetWidth;el.classList.add(c);clearTimeout(moodT);if(ms)moodT=setTimeout(()=>el.classList.remove(c),ms)}
+function crumbs(x,y,n=9){if(calm.matches)return;for(let i=0;i<n;i++){const d=document.createElement('i');d.className='crumb';d.style.cssText=`left:${x}px;top:${y}px;background:${TTEOK[i%5][i%2]};--dx:${rnd(160)-80}px;--dy:${-rnd(110)}px`;$('#stage').append(d);setTimeout(()=>d.remove(),720)}}
+const spot=()=>{const a=buddy.getBoundingClientRect(),b=$('#stage').getBoundingClientRect();return[a.left-b.left+a.width/2,a.top-b.top+a.height*.7]};
+
+/* ---------- keyboard + hands ---------- */
+const kb=$('#kb');
+const HOME=[[135,94],[195,94],[255,94],[315,94],[372,216],[438,216],[495,94],[555,94],[615,94],[675,94]];
+const BASE=[[180,292],[216,276],[256,272],[294,284],[300,330],[510,330],[516,284],[554,272],[594,276],[630,292]];
+let tips=HOME.map(p=>[p[0],p[1]+190]),goal=HOME.map(p=>[...p]),active=[];
+function drawKb(){
+  const box=(c,k)=>`<g class="k" data-c="${c}"><rect x="${k.x-k.w/2+3}" y="${k.y-28}" width="${k.w-6}" height="56" rx="13" style="fill:color-mix(in srgb,var(${FCOL[k.f]}) 62%,#fff)"/></g>`;
+  const lab=(c,k)=>{
+    if(c==='Space')return`<g class="l" data-c="${c}"><text x="405" y="${k.y+22}" font-size="15">Space</text></g>`;
+    if(k.name)return`<g class="l" data-c="${c}"><text x="${k.x}" y="${k.y+6}" font-size="17">Shift</text></g>`;
+    const main=S.lang==='ko'?k.ko[0]:/[a-z]/.test(k.en[0])?k.en[1]:k.en[0],twin=S.lang==='ko'&&k.ko[1]&&/[ㄱ-ㅣ]/.test(k.ko[1])?k.ko[1]:'';
+    const small=S.lang==='ko'&&/^Key/.test(c)?k.en[1]:'';
+    return`<g class="l" data-c="${c}"><text x="${k.x}" y="${k.y+9}" font-size="27">${main}</text>${twin?`<text x="${k.x+17}" y="${k.y-11}" font-size="14">${twin}</text>`:''}${small?`<text x="${k.x-17}" y="${k.y-12}" font-size="12" opacity=".7">${small}</text>`:''}${/Key[FJ]$/.test(c)?`<rect x="${k.x-10}" y="${k.y+18}" width="20" height="4" rx="2" fill="#3d1027"/>`:''}</g>`};
+  const E=Object.entries(KEYS),blank=[[45,32,90],[52,94,105],[832,94,135],[855,32,90],[112,218,225],[750,218,300]];
+  kb.innerHTML=blank.map(([x,y,w])=>`<rect x="${x-w/2+3}" y="${y-28}" width="${w-6}" height="56" rx="13" fill="#fff6dc"/>`).join('')+E.map(e=>box(...e)).join('')+
+   `<g id="hands">${[0,1].map(h=>`<path class="palm" d="${h?'M494 350q-14-50 2-76 60-26 134-4 26 34 14 80z':'M316 350q14-50-2-76-60-26-134-4-26 34-14 80z'}" fill="#ffe3d0" opacity=".9"/>`).join('')}${HOME.map((_,i)=>`<g class="fg"><line stroke="#3d1027" stroke-width="42"/><line style="stroke:var(${FCOL[i]})" stroke-width="36"/><circle r="11" fill="#fff" opacity=".65"/></g>`).join('')}</g>`+E.map(e=>lab(...e)).join('');
+  kb.querySelectorAll('.fg line').forEach(l=>l.setAttribute('stroke-linecap','round'));
+}
+function moveHands(){
+  const fg=kb.querySelectorAll('.fg');if(!fg.length)return;
+  tips.forEach((t,i)=>{const g=goal[i],s=calm.matches?1:.24;t[0]+=(g[0]-t[0])*s;t[1]+=(g[1]-t[1])*s;
+    const el=fg[i],on=active.includes(i),wig=on&&!calm.matches?Math.sin(performance.now()/150)*3:0,lift=Math.max(0,HOME[i][1]+0>200?0:g[1]-250);
+    el.style.opacity=on?.92:active.length?.3:.62;
+    for(const l of el.querySelectorAll('line')){l.setAttribute('x1',BASE[i][0]);l.setAttribute('y1',BASE[i][1]+lift);l.setAttribute('x2',t[0]);l.setAttribute('y2',t[1]+wig)}
+    const c=el.querySelector('circle');c.setAttribute('cx',t[0]);c.setAttribute('cy',t[1]+wig-2)});
+}
+const kEl=c=>kb.querySelectorAll(`[data-c="${c}"]`);
+function clearHint(){kb.querySelectorAll('.hint').forEach(e=>e.classList.remove('hint'));active=[];goal=HOME.map(p=>[...p])}
+function hint(st){
+  clearHint();if(!st)return;const k=KEYS[st.code],f=k.f;
+  goal[f]=st.code==='Space'?[438,214]:[k.x,k.y];active=[f];kEl(st.code).forEach(e=>e.classList.add('hint'));
+  let extra='';
+  if(st.shift){const sc=f<5?'ShiftRight':'ShiftLeft',p=f<5?9:0;goal[p]=[f<5?775:80,156];active.push(p);kEl(sc).forEach(e=>e.classList.add('hint'));extra=` while your ${FNAME[p][0].toLowerCase()} holds Shift`}
+  $('#tip').innerHTML=`<i style="background:var(${FCOL[f]})"></i>${FNAME[f][0]} (${FNAME[f][1]}) presses ${st.ch===' '?'Space':st.ch}${extra}`;
+}
+function flash(code,cls,ms=130){kEl(code).forEach(e=>{e.classList.add(cls);setTimeout(()=>e.classList.remove(cls),ms)})}
+
+/* ---------- shared play state ---------- */
+let mode='',G=null,hintT,panelAt=0;
+const card=$('#card'),big=card.querySelector('.big'),sub=card.querySelector('.sub'),made=$('#made'),track=$('#track'),drops=$('#drops'),over=$('#over');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const star=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.200 4.800 1.500 7L12 17.600 5.700 21.200l1.500-7L2 9.400l7-.8z" fill="${on?'#ff9f1c':'none'}" stroke="#3d1027" stroke-width="1.600" stroke-linejoin="round"/></svg>`;
+const stars=n=>`<span class="st" role="img" aria-label="${n} of 3 stars">${[1,2,3].map(i=>star(i<=n)).join('')}</span>`;
+function open(m,title){mode=m;G=null;$('#home').hidden=true;$('#play').hidden=false;$('#play').className=m;$('#ttl').textContent=title;$('#hearts').innerHTML='';$('#score').textContent='';
+  over.hidden=true;track.innerHTML=drops.innerHTML='';track.hidden=m!=='lesson';card.hidden=m==='rain';$('#gnav').hidden=m!=='guide';made.hidden=m==='guide';$('#prog i').style.width='0';
+  buddy.className='';buddy.style.left='';buddy.innerHTML=bunny();drawKb();clearHint();$('#tip').textContent='';document.activeElement?.blur();scrollTo(0,0)}
+function goHome(){mode='';G=null;clearTimeout(hintT);$('#play').hidden=true;$('#home').hidden=false;home();scrollTo(0,0)}
+function panel(html){panelAt=performance.now();over.innerHTML=`<div role="dialog" aria-label="Result">${html}</div>`;over.hidden=false;clearHint();$('#tip').textContent='Rest your fingers on the home keys';over.querySelector('.go')?.focus({preventScroll:true})}
+function award(n){const had=Object.keys(WEAR).filter(k=>WEAR[k][1]<=S.cakes).length;S.cakes+=n;const now=Object.keys(WEAR).filter(k=>WEAR[k][1]<=S.cakes);save();return now.length>had?`<p>New in the closet: <b>${WEAR[now[now.length-1]][0]}</b></p>`:''}
+
+/* ---------- lesson ---------- */
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+function startLesson(id){
+  const L=LESSONS[S.lang].find(l=>l.id===id);open('lesson',L.n);let words;
+  if(L.keys){const ks=[...L.keys],prev=LESSONS[S.lang].slice(0,LESSONS[S.lang].indexOf(L)).flatMap(l=>[...(l.keys||'')]),reps=ks.length>5?2:3;
+    const mix=shuffle([...ks,...ks,...ks.slice(0,4),...shuffle(prev).slice(0,4)]);words=[...ks.flatMap(k=>Array(reps).fill([k])),...mix.map(k=>[k])]}
+  else words=L.all?L.words:shuffle(L.words).slice(0,8);
+  const steps=words.flatMap((w,wi)=>stepsOf(w[0],S.lang).map(s=>({...s,wi})));
+  G={L,words,steps,i:0,miss:0,bad:{},t0:0,clean:true};
+  track.innerHTML=steps.map((s,i)=>`<div class="stone" style="left:${i*92}px;${paint(s.wi)}">${s.ch===' '?'␣':esc(s.ch)}</div>`).join('');showStep();
+}
+function showStep(){
+  const s=G.steps[G.i];track.style.transform=`translateX(${-G.i*92}px)`;$('#prog i').style.width=G.i/G.steps.length*100+'%';
+  [...track.children].forEach((e,i)=>{e.classList.toggle('done',i<G.i);e.classList.toggle('cur',i===G.i)});
+  $('#score').textContent=`${G.i} / ${G.steps.length}`;if(!s)return endLesson();
+  const [w,mean]=G.words[s.wi];big.classList.toggle('long',w.length>6);
+  if(mean){big.innerHTML=[...w].map((c,i)=>`<span class="${i<s.ci?'ok':i===s.ci?'on':''}">${esc(c)}</span>`).join('');
+    made.textContent=[...w].slice(0,s.ci).join('')+partial([...w][s.ci],s.ki)||' ';sub.textContent=mean}
+  else{big.textContent=w;made.textContent='';sub.textContent=S.lang==='ko'?`sounds like ${SOUND[w]}`:G.i?'':'Press the glowing key'}
+  hint(s);
+}
+function lessonKey(hit,s,code){
+  G.t0||=performance.now();
+  if(hit){sOk();mood(buddy,'hop',300);const wi=s.wi,[w,m]=G.words[wi];G.i++;if(G.i%4===0)crumbs(...spot(),5);
+    if(m&&G.steps[G.i]?.wi!==wi)speak(w);showStep()}
+  else{G.miss++;G.bad[s.ch]=(G.bad[s.ch]||0)+1;sBad();flash(code,'bad',260);mood(buddy,'oops',420)}
+}
+function endLesson(){
+  const n=G.steps.length,acc=Math.round(n/(n+G.miss)*100),spd=Math.round(n/((performance.now()-G.t0)/60000)),st=acc>=95?3:acc>=82?2:1,L=G.L;
+  S.stars[L.id]=Math.max(S.stars[L.id]||0,st);const neu=award(n),bad=Object.entries(G.bad).sort((a,b)=>b[1]-a[1])[0];
+  const list=LESSONS[S.lang],nx=list[list.indexOf(L)+1];G.over=true;sWin();mood(buddy,'party',0);
+  panel(`${stars(st)}<h2>${['Good try!','Lovely hopping!','Perfect paws!'][st-1]}</h2><p>${acc}% correct, ${spd} keys a minute (타/분)</p><p>${n} rice cakes collected</p>${neu}${bad?`<p>Tricky key: <b class="jua">${bad[0]===' '?'Space':esc(bad[0])}</b>, ${FNAME[KEYS[REV[S.lang][bad[0]].code].f][0].toLowerCase()}</p>`:''}<div class="cta">${nx?`<button class="go" data-l="${nx.id}">Next: ${nx.n}</button>`:'<button class="go" data-r>Play rice cake rain</button>'}<button data-l="${L.id}">Again</button></div>`);
+}
+
+/* ---------- rice cake rain ---------- */
+const SPD={slow:15,normal:10.5,fast:7};
+function rainMenu(){
+  open('rain','Rice cake rain');mode='menu';
+  const seg=(key,opts)=>`<div class="seg" style="background:#3d102799;margin-top:10px">${opts.map(([v,t])=>`<button data-set="${key}:${v}" aria-pressed="${S[key]===v}">${t}</button>`).join('')}</div>`;
+  panel(`<h2>Rice cake rain</h2><p>Type what is on a rice cake and Dalkong catches it. Three can fall before the game ends.</p>${seg('kind',[['letters','Letters'],['words','Words']])}<br>${seg('speed',[['slow','Slow'],['normal','Normal'],['fast','Fast']])}<div class="cta"><button class="go" data-r2>Start</button></div>`);
+}
+function startRain(){
+  open('rain','Rice cake rain');
+  const seen=LESSONS[S.lang].filter((l,i)=>l.keys&&(i<2||S.stars[l.id])).flatMap(l=>[...l.keys]);
+  G={pool:S.kind==='words'?WORDS[S.lang].map(w=>w[0]):seen,items:[],lives:3,score:0,combo:0,next:0,last:performance.now(),lock:null,n:0};hearts();$('#score').textContent='0';
+}
+const hearts=()=>$('#hearts').innerHTML=`<span role="img" aria-label="${G.lives} lives left">${[1,2,3].map(i=>`<svg viewBox="0 0 24 24"><path d="M12 21C-4 10 5 0 12 7c7-7 16 3 0 14z" fill="${i<=G.lives?'#ff5b4a':'#0004'}"/></svg>`).join('')}</span>`;
+function label(it){it.el.innerHTML=it.steps.length>1?`${esc(it.w)}<small>${it.steps.map((s,i)=>i<it.i?`<s>${s.ch}</s>`:s.ch).join('')}</small>`:esc(it.w)}
+function aim(){const it=G.lock||[...G.items].sort((a,b)=>b.y-a.y)[0];G.items.forEach(o=>o.el.classList.toggle('aim',o===it));const key=it?it.w+it.i:'';if(key!==G.key){G.key=key;hint(it&&it.steps[it.i])}}
+function tickRain(now){
+  const dt=Math.min(.05,(now-G.last)/1000);G.last=now;if(G.over||G.pause)return;
+  const st=$('#stage'),H=st.clientHeight-70,Wd=st.clientWidth,wordy=S.kind==='words',dur=SPD[S.speed]*(wordy?1.5:1)/(1+G.score*.012);
+  G.next-=dt;if(!G.items.length)G.next=Math.min(G.next,.25);
+  if(G.next<=0&&G.items.length<(wordy?3:5)){G.next=dur*(wordy?.42:.27);
+    const free=G.pool.filter(w=>!G.items.some(o=>o.w===w));
+    if(free.length){const w=pick(free),el=document.createElement('div');el.className='drop';el.style.cssText=paint(G.n++);const it={w,el,steps:stepsOf(w,S.lang),i:0,y:-.15};label(it);drops.append(el);it.x=12+Math.random()*Math.max(10,Wd-el.offsetWidth-24);it.h=el.offsetHeight;it.wd=el.offsetWidth;G.items.push(it)}}
+  for(const it of [...G.items]){it.y+=dt/dur;it.el.style.transform=`translate(${it.x}px,${it.y*H-it.h/2}px)`;
+    if(it.y>=1){G.items=G.items.filter(o=>o!==it);if(G.lock===it)G.lock=null;G.lives--;G.combo=0;hearts();sBad();mood(buddy,'oops',420);it.el.classList.add('splat');it.el.style.transform+=' scale(1.5,.2)';setTimeout(()=>it.el.remove(),320);if(G.lives<=0)return endRain()}}
+  aim();
+}
+function rainKey(match,code){
+  const it=G.lock||[...G.items].sort((a,b)=>b.y-a.y).find(o=>match(o.steps[o.i]));
+  if(!it||!match(it.steps[it.i])){G.combo=0;sBad();flash(code,'bad',260);mood(buddy,'oops',420);return}
+  it.i++;sOk();
+  if(it.i<it.steps.length){G.lock=it;label(it);aim();return}
+  G.lock=null;G.items=G.items.filter(o=>o!==it);G.score++;G.combo++;$('#score').textContent=G.combo>2?`${G.score}, ${G.combo} in a row`:G.score;
+  buddy.style.left=it.x+it.wd/2+'px';mood(buddy,'hop',320);it.el.classList.add('yum');it.el.style.transform=`translate(${it.x}px,${$('#stage').clientHeight-130}px) scale(.3)`;
+  setTimeout(()=>{it.el.remove();crumbs(it.x+it.wd/2,$('#stage').clientHeight-90)},220);if(it.steps.length>1)speak(it.w);aim();
+}
+function endRain(){
+  G.over=true;const k=[S.lang,S.kind,S.speed].join('-'),old=S.best[k]||0,rec=G.score>old;if(rec)S.best[k]=G.score;const neu=award(G.score*(S.kind==='words'?3:1));
+  sWin();mood(buddy,'party',0);panel(`<h2>${rec?'New best!':'Yum, all done'}</h2><p>Dalkong caught <b class="jua">${G.score}</b>. Best is ${Math.max(old,G.score)}.</p>${neu}<div class="cta"><button class="go" data-r2>Play again</button><button data-r>Change speed</button></div>`);
+}
+function pause(on){if(mode!=='rain'||!G||G.over||!!G.pause===on)return;G.pause=on;if(on){G.key=null;panel('<h2>Paused</h2><p>The rice cakes will wait.</p><div class="cta"><button class="go" data-p>Keep playing</button></div>')}else{over.hidden=true;G.last=performance.now()}}
+
+/* ---------- finger guide ---------- */
+const bump=()=>S.lang==='ko'?'ㄹ (F) and ㅓ (J)':'F and J';
+const GUIDE=[
+ ()=>['Find the two bumps',`Without looking, feel for the little raised lines on ${bump()}. Your index fingers live there.`,[3,6]],
+ ()=>['Rest the other fingers',S.lang==='ko'?'Left hand sits on ㅁ ㄴ ㅇ ㄹ. Right hand sits on ㅓ ㅏ ㅣ and the ; key.':'Left hand sits on A S D F. Right hand sits on J K L and the ; key.',[0,1,2,3,6,7,8,9]],
+ ()=>['Thumbs on Space','Let both thumbs hover over the long bar. Curve your fingers as if holding a small round rice cake, with wrists loose and shoulders down.',[4,5]],
+ ()=>['Reach, tap, come home','One finger stretches to a key, then goes straight back. Watch the hands do it.',null],
+ ()=>['Now you try any key','Each key has the colour of its finger. Press anything and see who does the work.',[]]];
+let gi=0,demoT;
+function guide(n){
+  if(mode!=='guide'){open('guide','Where do my fingers go?');tips=HOME.map(p=>[p[0],p[1]+190])}
+  G={};gi=n;clearTimeout(demoT);clearHint();const [h,t,on]=GUIDE[n]();big.textContent=h;big.classList.add('long');sub.textContent=t;sub.style.maxWidth='34em';
+  $('#prog i').style.width=(n+1)/GUIDE.length*100+'%';$('#gprev').hidden=!n;$('#gnext').textContent=n===GUIDE.length-1?'Start lesson 1':'Next';$('#tip').textContent=`Step ${n+1} of ${GUIDE.length}`;mood(buddy,'hop',300);
+  if(on){active=on;on.forEach(f=>{const p=HOME[f];const c=Object.keys(KEYS).find(c=>KEYS[c].x===p[0]&&KEYS[c].y===p[1]);if(c)kEl(c).forEach(e=>e.classList.add('hint'))});
+    if(n===0)goal=HOME.map((p,i)=>on.includes(i)?[...p]:[p[0],p[1]+110])}
+  else{const seq=['KeyR','KeyU','KeyE','KeyM','KeyV','KeyO'];let i=0;const go=()=>{if(mode!=='guide'||gi!==3)return;
+    if(i%2===0){const c=seq[i/2%seq.length];hint({ch:KEYS[c][S.lang][S.lang==='ko'?0:1],code:c});setTimeout(()=>mode==='guide'&&gi===3&&flash(c,'down',160),420)}else clearHint();i++;demoT=setTimeout(go,i%2?1300:650)};go()}
+}
+
+/* ---------- input ---------- */
+function press(code,shift,tap){
+  if(!KEYS[code])return;flash(code,'down');if(KEYS[code].name)return;
+  const match=s=>s&&s.code===code&&(tap||!s.shift||shift);
+  if(mode==='lesson'&&G&&!G.over){const s=G.steps[G.i];lessonKey(match(s),s,code)}
+  else if(mode==='rain'&&G&&!G.over&&!G.pause)rainKey(match,code);
+  else if(mode==='guide'){sOk();if(gi===4){const k=KEYS[code];hint({ch:code==='Space'?' ':k[S.lang][S.lang==='en'&&/^Key/.test(code)?1:0],code});mood(buddy,'hop',300);clearTimeout(hintT);hintT=setTimeout(()=>mode==='guide'&&gi===4&&clearHint(),1300)}}
+}
+addEventListener('keydown',e=>{
+  if($('#play').hidden||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.code==='Escape'){if(mode==='rain'&&G&&!G.over)pause(!G.pause);else goHome();return}
+  /* leftover typing must not press the button that just appeared */
+  if(!over.hidden&&performance.now()-panelAt<600){e.preventDefault();return}
+  if(!over.hidden||!KEYS[e.code])return;
+  if(e.code==='Space'&&document.activeElement?.tagName==='BUTTON'&&mode==='guide')return;
+  e.preventDefault();if(!e.repeat)press(e.code,e.shiftKey)});
+kb.addEventListener('pointerdown',e=>{const k=e.target.closest('.k');if(k&&over.hidden)press(k.dataset.c,false,true)});
+addEventListener('blur',()=>pause(true));document.addEventListener('visibilitychange',()=>document.hidden&&pause(true));
+over.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if('l'in d)startLesson(d.l);else if('r'in d)rainMenu();else if('r2'in d)startRain();else if('p'in d)pause(false);
+  else if(d.set){const [k,v]=d.set.split(':');S[k]=v;save();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}});
+$('#back').onclick=goHome;$('#gprev').onclick=()=>guide(gi-1);
+$('#gnext').onclick=()=>gi===GUIDE.length-1?startLesson(LESSONS[S.lang][0].id):guide(gi+1);
+const sndText=()=>$('#snd').textContent=S.mute?'Sound off':'Sound on';
+$('#snd').onclick=e=>{S.mute=!S.mute;save();sndText();e.currentTarget.blur()};
+
+/* ---------- home ---------- */
+const LINES=['Hop hop, let\'s type!','안녕! I\'m Dalkong.','Rice cakes taste better after typing.','Slow paws are good paws.','Wrong key? Just hop again!'];
+function home(){
+  const list=LESSONS[S.lang],nx=list.find(l=>!S.stars[l.id])||list[list.length-1];
+  $('#lko').setAttribute('aria-pressed',S.lang==='ko');$('#len').setAttribute('aria-pressed',S.lang==='en');
+  $('#heroBunny').innerHTML=bunny();$('#say').textContent=pick(LINES);
+  $('#start').textContent=nx===list[0]?'Start lesson 1':`Lesson ${list.indexOf(nx)+1}: ${nx.n}`;$('#start').onclick=()=>startLesson(nx.id);
+  $('#path').innerHTML=list.map((l,i)=>`<button data-l="${l.id}" class="${l===nx?'next':''}" style="${paint(i)}"><b>${i+1}. ${l.n}</b><span>${l.keys?[...l.keys].join(' '):l.words.slice(0,l.all?1:3).map(w=>w[0]).join(', ')}</span>${stars(S.stars[l.id]||0)}</button>`).join('');
+  $('#purse').textContent=`You have collected ${S.cakes} rice cakes. Every key you type earns one.`;
+  $('#closet').innerHTML=Object.entries(WEAR).map(([k,[n,c]])=>`<button data-w="${k}" aria-pressed="${S.wear===k}" ${S.cakes<c?'disabled':''}>${n}<small>${S.cakes<c?`at ${c} rice cakes`:S.wear===k?'wearing':'try it on'}</small></button>`).join('');
+}
+$('#path').onclick=e=>{const b=e.target.closest('button');if(b)startLesson(b.dataset.l)};
+$('#closet').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.wear=b.dataset.w;save();home();mood($('#heroBunny'),'party',1100)};
+$('#heroBunny').onclick=()=>{$('#say').textContent=pick(LINES);sOk();mood($('#heroBunny'),'party',1100)};
+for(const l of ['ko','en'])$('#l'+l).onclick=()=>{S.lang=l;save();home()};
+$('#bGuide').onclick=()=>guide(0);$('#bRain').onclick=rainMenu;
+sndText();home();
+const loop=now=>{if(!$('#play').hidden){moveHands();if(mode==='rain'&&G)tickRain(now)}requestAnimationFrame(loop)};requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
